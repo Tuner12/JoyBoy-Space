@@ -1,0 +1,10 @@
+.build/
+*.app/
+.DS_Store
+__pycache__/
+
+# 自己的片单、抓取缓存和自己换的图标不进仓库
+/catalog/
+.cache/
+/custom-icon.*
+/Resources/三人组剧照.png

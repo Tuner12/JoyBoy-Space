@@ -1,0 +1,60 @@
+import Foundation
+
+public struct AppSettings: Codable, Equatable, Sendable {
+    public var libraryPath: String?
+    public var autoPlayNext = true
+    public var autoFullScreen = true
+    public var volume: Double = 1
+
+    public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        libraryPath = try c.decodeIfPresent(String.self, forKey: .libraryPath)
+        autoPlayNext = try c.decodeIfPresent(Bool.self, forKey: .autoPlayNext) ?? true
+        autoFullScreen = try c.decodeIfPresent(Bool.self, forKey: .autoFullScreen) ?? true
+        volume = try c.decodeIfPresent(Double.self, forKey: .volume) ?? 1
+    }
+}
+
+/// 所有本机数据都放在同一个文件夹里，片库硬盘上什么都不写。
+public struct AppPaths: Sendable {
+    public let root: URL
+    public init(root: URL) { self.root = root }
+
+    public static var standard: AppPaths {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return AppPaths(root: base.appendingPathComponent("JoyBoy Space", isDirectory: true))
+    }
+
+    public var settings: URL { root.appendingPathComponent("settings.json") }
+    public var progress: URL { root.appendingPathComponent("progress.json") }
+    /// 上次扫描的结果，硬盘没插时仍能看到片库。
+    public var libraryIndex: URL { root.appendingPathComponent("library.json") }
+    public var notes: URL { root.appendingPathComponent("notes.json") }
+    /// 片单。由 scripts/build-catalog.py 生成，软件不改它。
+    public var catalog: URL { root.appendingPathComponent("catalog.json") }
+    /// 用户在软件里点亮或取消的收藏。
+    public var favorites: URL { root.appendingPathComponent("favorites.json") }
+    public var catalogArt: URL { root.appendingPathComponent("artwork/catalog", isDirectory: true) }
+    public var mediaInfo: URL { root.appendingPathComponent("media-info.json") }
+    /// 自动生成的缩略图和封面，删掉会重新生成。
+    public var generatedArt: URL { root.appendingPathComponent("artwork/generated", isDirectory: true) }
+    /// 用户拖进来的海报，不要删。
+    public var customArt: URL { root.appendingPathComponent("artwork/custom", isDirectory: true) }
+}
+
+public enum JSONFile {
+    public static func load<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(T.self, from: data)
+    }
+
+    public static func save<T: Encodable>(_ value: T, to url: URL) {
+        let e = JSONEncoder()
+        e.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        guard let data = try? e.encode(value) else { return }
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? data.write(to: url, options: .atomic)
+    }
+}
