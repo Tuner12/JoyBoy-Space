@@ -93,7 +93,7 @@ struct DetailScreen<Extra: View>: View {
                     }
                 }
             } else {
-                Button { model.revealFolder(for: shelf) } label: { Label("打开片库文件夹", systemImage: "folder") }.buttonStyle(GlassButtonStyle(height: 48))
+                Button { model.revealFolder(for: shelf) } label: { Label(model.root == nil ? "选择片库文件夹…" : "打开片库文件夹", systemImage: "folder") }.buttonStyle(GlassButtonStyle(height: 48))
             }
             if let info, let item {
                 Text([info.resolutionLabel, info.isHDR ? "HDR" : nil, info.videoCodec].compactMap { $0 }.joined(separator: " ") + " · " + item.file.fileExtension.uppercased())
@@ -327,9 +327,16 @@ struct RelatedRail: View {
 
 /// 硬盘上还没有文件的一部：资料和同类影片。
 struct PosterOnlyView: View {
+    @EnvironmentObject private var model: AppModel
     let item: ShelfItem
     var body: some View {
-        DetailScreen(shelf: item, facts: [item.category.rawValue, item.year.map(String.init), item.entry?.minutes.map { "\($0) 分钟" }].compactMap { $0 }, item: nil, peek: 330) { RelatedRail(item: item) }
+        DetailScreen(shelf: item, facts: [item.category.rawValue, item.year.map(String.init), item.entry?.minutes.map { "\($0) 分钟" }].compactMap { $0 }, item: nil, peek: 330) {
+            VStack(alignment: .leading, spacing: 0) {
+                let cast = model.notes[item.id]?.cast ?? []
+                if !cast.isEmpty { CastRow(cast: cast).padding(.bottom, 56) }
+                RelatedRail(item: item)
+            }
+        }
     }
 }
 

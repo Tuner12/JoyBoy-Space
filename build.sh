@@ -33,6 +33,9 @@ else
 fi
 iconutil -c icns "$STAGE/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
 
+# 自带的片单、海报和资料。
+[[ -d Resources/library ]] && ditto Resources/library "$APP/Contents/Resources/library"
+
 xattr -cr "$APP"
 codesign --force --sign - --timestamp=none "$APP"   # 本地 ad-hoc 签名，不需要开发者账号
 codesign --verify --strict "$APP"

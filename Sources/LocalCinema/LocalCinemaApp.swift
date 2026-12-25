@@ -24,8 +24,8 @@ struct LocalCinemaApp: App {
             CommandMenu("片库") {
                 Button("刷新片库") { model.refresh() }
                     .keyboardShortcut("r")
-                    .disabled(model.settings.libraryPath == nil || model.isScanning)
-                Button("更换片库文件夹…") { model.chooseLibraryFolder() }
+                    .disabled(model.isScanning)
+                Button(model.root == nil ? "选择片库文件夹…" : "更换片库文件夹…") { model.chooseLibraryFolder() }
                     .keyboardShortcut("o")
                 Divider()
                 Toggle("自动播放下一集", isOn: $model.settings.autoPlayNext)

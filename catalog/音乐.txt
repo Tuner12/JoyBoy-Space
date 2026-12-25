@@ -1,0 +1,66 @@
+# 收藏|歌手|专辑|年份|流派|收藏里的歌（用、分隔）
+*|Avicii|True|2013|电子|
+*|Avicii|AVĪCI (01)|2017|电子|Without You
+*|Linkin Park|Hybrid Theory|2000|新金属|
+*|Linkin Park|Meteora|2003|新金属|
+*|Linkin Park|One More Light|2017|流行摇滚|One More Light
+*|Fort Minor|The Rising Tied|2005|另类说唱|
+*|Eminem|The Eminem Show|2002|说唱|Without Me
+*|Eminem|Music to Be Murdered By|2020|说唱|Godzilla
+*|Eminem|Curtain Call: The Hits|2005|说唱|Lose Yourself
+*|Juice WRLD|Goodbye & Good Riddance|2018|说唱|All Girls Are the Same
+*|Rihanna|Good Girl Gone Bad|2007|流行、R&B|Umbrella
+*|Green Day|American Idiot|2004|朋克|
+*|Green Day|Dookie|1994|朋克|
+*|Nirvana|Nevermind|1991|垃圾摇滚|
+*|Smashing Pumpkins|Siamese Dream|1993|另类摇滚|Today
+*|Oasis|(What's the Story) Morning Glory?|1995|英伦摇滚|Wonderwall
+*|The Cranberries|Everybody Else Is Doing It, So Why Can't We?|1993|另类摇滚|Dreams
+*|Van Halen|1984|1984|硬摇滚|
+*|Bob Dylan|Highway 61 Revisited|1965|民谣摇滚|
+*|Bob Dylan|The Freewheelin' Bob Dylan|1963|民谣|
+*|Amy Winehouse|Back to Black|2006|灵魂乐|
+*|sombr|I Barely Know Her|2025|独立流行|back to friends
+*|Daniel Caesar|Freudian|2017|R&B|
+*|Gracie Abrams|The Secret of Us|2024|流行|
+*|Taylor Swift|evermore|2020|独立民谣|champagne problems
+*|AURORA|All My Demons Greeting Me as a Friend|2016|流行|Runaway
+*|One Direction|Up All Night|2011|流行|What Makes You Beautiful
+*|Mariah Carey|E=MC²|2008|R&B|Bye Bye
+*|Avril Lavigne|Goodbye Lullaby|2011|流行摇滚|Everybody Hurts
+*|fun.|Some Nights|2012|独立流行|
+*|Kanye West|Donda|2021|说唱|Come to Life
+*|Lil Durk|Almost Healed|2023|说唱|All My Life
+*|A$AP Ferg|Still Striving|2017|说唱|Plain Jane
+*|Metro Boomin|Metro Boomin Presents Spider-Man: Across the Spider-Verse|2023|说唱、原声|Self Love
+*|Marshmello|Alone|2016|电子|Alone
+*|Marshmello & Bastille|Happier|2018|电子、流行|Happier
+*|Novo Amor|Bathing Beach|2017|独立民谣|Anchor
+*|Athletics|Who You Are Is Not Enough|2012|后摇、情绪摇滚|III (Find Yourself)
+*|Mei Semones|Animaru|2025|爵士、波萨诺瓦|Tora Moyo
+*|potsu|just friends|2017|Lo-Fi 嘻哈|
+*|LAUSSE THE CAT|The Mocking Stars|2025|爵士嘻哈|
+*|Southpacific|Constance|2000|太空摇滚|
+*|The Hellp|LL|2024|电子|
+*|88rising|Head in the Clouds Forever|2022|流行、说唱|California
+*|Toby Fox|UNDERTALE Soundtrack|2015|8-bit、原声|Bonetrousle、Enemy Approaching
+*|Lin-Manuel Miranda|Hamilton: An American Musical|2015|音乐剧|Satisfied
+*|Glen Hansard & Markéta Irglová|Once|2007|原声|Falling Slowly
+*|John Williams|Harry Potter and the Prisoner of Azkaban|2004|原声|Lumos! (Hedwig's Theme)
+*|RADWIMPS|君の名は。|2016|原声|かたわれ時、三葉のテーマ、デート
+*|放課後ティータイム|放課後ティータイムII|2010|动漫原声|
+*|赵雷|署前街少年|2022|民谣|我记得
+*|毛不易|平凡的一天|2018|民谣流行|平凡的一天
+*|張震嶽|OK|2007|流行摇滚|小宇
+*|方大同|梦想家|2024|R&B|Catch a Dream
+*|宋岳庭|Life's a Struggle|2003|说唱|Life's a Struggle
+*|my little airport|寂寞的星期五|2012|独立流行|土瓜湾情歌
+*|Chinese Football|Chinese Football|2015|情绪摇滚|地球上最后一个EMO男孩、帽子戏法、游戏结束
+*|v是兔子wishtoday|疼痛部|2025|中西部情绪|一个循环，冬天结束的时候、流水
+*|大粉乐队|献给永远的|2026|独立摇滚|献给永远的
+*|何欣穗|她的。發光搖擺|2002|独立流行|
+*|鹿先森乐队|所有的酒，都不如你|2016|流行摇滚|晚安
+*|Ellie Goulding & Juice WRLD|Hate Me|2019|流行、说唱|Hate Me
+*|Hayd|Changes|2021|独立流行|Head in the Clouds
+*|VØJ|Memory Reboot|2023|电子、Phonk|Memory Reboot
+*|Anson Seabra|Peter Pan Was Right|2022|独立流行|Peter Pan Was Right

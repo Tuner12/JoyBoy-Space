@@ -9,7 +9,7 @@ struct RootView: View {
             Theme.base.ignoresSafeArea()
             if let player = model.player {
                 PlayerView(controller: player).transition(.opacity)
-            } else if model.settings.libraryPath == nil {
+            } else if model.settings.libraryPath == nil, model.shelf.isEmpty {
                 WelcomeView()
             } else {
                 BrowseView().opacity(model.path.isEmpty ? 1 : 0).allowsHitTesting(model.path.isEmpty).accessibilityHidden(!model.path.isEmpty)

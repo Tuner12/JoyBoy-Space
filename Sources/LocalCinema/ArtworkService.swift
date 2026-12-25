@@ -63,7 +63,7 @@ struct ArtRequest: Hashable {
     static func thumbnail(_ e: Episode) -> ArtRequest { .init(ownerID: e.id, kind: .thumbnail, title: e.displayTitle, image: e.thumbnail, video: e.file) }
 }
 
-/// 图片的来源依次是：用户拖进来的、片库里的 poster.jpg 等、从视频截帧生成的。全部缓存在本机，不写回硬盘。
+/// 图片的来源依次是：用户拖进来的、片库里的 poster.jpg 等、软件自带的、片单的、从视频截帧生成的。全部缓存在本机，不写回硬盘。
 actor ArtworkService {
     private let paths: AppPaths
     private let memory = NSCache<NSString, CGImage>()
@@ -87,6 +87,7 @@ actor ArtworkService {
                 return image
             }
         }
+        if let url = bundledURL(request.ownerID, request.kind), let image = cached(url) { return image }
         if let id = request.catalogID, let image = catalogImage(id, request) { return image }
         // 没有剧照也没有视频可截时，把海报虚化了铺成背景。
         if request.kind == .backdrop, request.video == nil { return await blurredPoster(for: request, root: root) }
@@ -116,7 +117,7 @@ actor ArtworkService {
     func titleLogo(for item: ShelfItem, root: URL?) async -> TitleLogo? {
         let request = ArtRequest.logo(item)
         guard let image = await image(for: request, root: root) else { return nil }
-        let own = request.image != nil || FileManager.default.fileExists(atPath: customURL(request.ownerID, .logo).path)
+        let own = request.image != nil || [customURL(request.ownerID, .logo), bundledURL(request.ownerID, .logo)].contains { $0.map { FileManager.default.fileExists(atPath: $0.path) } ?? false }
         return TitleLogo(image: image, needsName: !own && item.entry?.titleFont != "官方")
     }
 
@@ -193,7 +194,9 @@ actor ArtworkService {
 
     // MARK: 文件
 
-    private func customURL(_ owner: String, _ kind: ArtKind) -> URL { paths.customArt.appendingPathComponent("\(Self.hash(owner))-\(kind.rawValue).\(kind.fileExtension)") }
+    private static func name(_ owner: String, _ kind: ArtKind) -> String { "\(hash(owner))-\(kind.rawValue).\(kind.fileExtension)" }
+    private func customURL(_ owner: String, _ kind: ArtKind) -> URL { paths.customArt.appendingPathComponent(Self.name(owner, kind)) }
+    private func bundledURL(_ owner: String, _ kind: ArtKind) -> URL? { paths.bundledArt?.appendingPathComponent(Self.name(owner, kind)) }
     private func generatedURL(_ key: String, _ kind: ArtKind = .poster) -> URL { paths.generatedArt.appendingPathComponent("\(Self.hash(key)).\(kind.fileExtension)") }
     private static func hash(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).prefix(12).map { String(format: "%02x", $0) }.joined() }
 

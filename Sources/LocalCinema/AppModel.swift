@@ -47,7 +47,7 @@ struct Notice: Identifiable, Equatable {
 
 @MainActor
 final class AppModel: ObservableObject {
-    static let shared = AppModel(paths: ProcessInfo.processInfo.environment["LOCALCINEMA_DATA_DIR"].map { AppPaths(root: URL(fileURLWithPath: $0)) } ?? .standard)
+    static let shared = AppModel(paths: ProcessInfo.processInfo.environment["LOCALCINEMA_DATA_DIR"].map { AppPaths(root: URL(fileURLWithPath: $0), bundled: AppPaths.builtIn) } ?? .standard)
     nonisolated static let suggestedPath = NSHomeDirectory() + "/Movies"
 
     enum Tab: Hashable {
@@ -89,6 +89,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var problem: LibraryError?
     @Published private(set) var progress: [String: WatchProgress] = [:]
     @Published private(set) var notes: [String: TitleNotes] = [:]
+    /// 软件自带的资料。用户改过的才存进数据文件夹。
+    private let bundledNotes: [String: TitleNotes]
     @Published private(set) var mediaInfo: [String: MediaInfo] = [:]
     /// 用户换了海报后加一，让图片重新加载。
     @Published private(set) var artRevision = 0
@@ -112,7 +114,8 @@ final class AppModel: ObservableObject {
         settings = JSONFile.load(AppSettings.self, from: paths.settings) ?? AppSettings()
         progressStore = ProgressStore(fileURL: paths.progress)
         progress = progressStore.all
-        notes = JSONFile.load([String: TitleNotes].self, from: paths.notes) ?? [:]
+        bundledNotes = paths.bundledNotes.flatMap { JSONFile.load([String: TitleNotes].self, from: $0) } ?? [:]
+        notes = bundledNotes.merging(JSONFile.load([String: TitleNotes].self, from: paths.notes) ?? [:]) { $1 }
         mediaInfo = JSONFile.load([String: MediaInfo].self, from: paths.mediaInfo) ?? [:]
         if let index = JSONFile.load(LibraryIndex.self, from: paths.libraryIndex), index.root == settings.libraryPath { library = index.library }
         favorites = JSONFile.load([String: Bool].self, from: paths.favorites) ?? [:]
@@ -401,8 +404,8 @@ final class AppModel: ObservableObject {
     }
 
     func saveNotes(_ value: TitleNotes, id: String) {
-        notes[id] = value.isEmpty ? nil : value
-        JSONFile.save(notes, to: paths.notes)
+        notes[id] = value.isEmpty ? bundledNotes[id] : value
+        JSONFile.save(notes.filter { bundledNotes[$0.key] != $0.value }, to: paths.notes)
     }
 }
 

@@ -84,7 +84,7 @@ struct TopBar: View {
             Toggle("自动播放下一集", isOn: $model.settings.autoPlayNext)
             Toggle("播放时自动全屏", isOn: $model.settings.autoFullScreen)
             Divider()
-            Button("更换片库文件夹…") { model.chooseLibraryFolder() }
+            Button(model.root == nil ? "选择片库文件夹…" : "更换片库文件夹…") { model.chooseLibraryFolder() }
             let unsupported = model.library.unsupportedFiles
             if !unsupported.isEmpty {
                 Menu("\(unsupported.count) 个文件格式不支持") { ForEach(unsupported.prefix(20), id: \.self) { Text(URL(fileURLWithPath: $0).lastPathComponent) } }

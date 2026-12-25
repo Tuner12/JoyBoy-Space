@@ -1,0 +1,8725 @@
+[
+ {
+  "id": "movie:一一 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "一一",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "杨德昌"
+  ],
+  "cast": [
+   "吴念真",
+   "金燕玲",
+   "李凯莉",
+   "张洋洋"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "台北的一家人，从一场婚礼走到一场葬礼。中年的父亲、初恋的女儿、爱拍别人后脑勺的儿子，各自看见一半的人生。",
+  "aliases": [
+   "Yi Yi"
+  ],
+  "imdbID": "tt0244316",
+  "tmdbID": 25538,
+  "imdb": 8.1,
+  "minutes": 174
+ },
+ {
+  "id": "movie:牯岭街少年杀人事件 (1991)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "牯岭街少年杀人事件",
+  "year": 1991,
+  "favorite": true,
+  "makers": [
+   "杨德昌"
+  ],
+  "cast": [
+   "张震",
+   "杨静怡",
+   "张国柱"
+  ],
+  "genres": [
+   "剧情",
+   "犯罪"
+  ],
+  "overview": "六十年代初的台北，中学生小四卷进帮派与初恋之间。时代的不安压在少年身上，终于有一天失了手。",
+  "aliases": [
+   "A Brighter Summer Day"
+  ],
+  "titleFont": "黑体",
+  "imdbID": "tt0101985",
+  "tmdbID": 15804,
+  "imdb": 8.2,
+  "minutes": 237
+ },
+ {
+  "id": "movie:恐怖分子 (1986)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "恐怖分子",
+  "year": 1986,
+  "favorite": false,
+  "makers": [
+   "杨德昌"
+  ],
+  "cast": [
+   "缪骞人",
+   "李立群",
+   "金士杰"
+  ],
+  "genres": [
+   "剧情",
+   "悬疑"
+  ],
+  "overview": "一通恶作剧电话，把写不出小说的作家、她的医生丈夫和一个拍照的少年连到了一起。",
+  "aliases": [
+   "The Terrorizers"
+  ],
+  "titleFont": "黑体",
+  "imdbID": "tt0091355",
+  "tmdbID": 78450,
+  "imdb": 7.7,
+  "minutes": 109
+ },
+ {
+  "id": "movie:独立时代 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "独立时代",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "杨德昌"
+  ],
+  "cast": [
+   "倪淑君",
+   "陈湘琪",
+   "王维明"
+  ],
+  "genres": [
+   "剧情",
+   "喜剧"
+  ],
+  "overview": "两天两夜，一群台北的白领在友情、生意和感情里互相误会，也慢慢看清自己。",
+  "aliases": [
+   "A Confucian Confusion"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0109685",
+  "tmdbID": 54233,
+  "imdb": 7.5,
+  "minutes": 129
+ },
+ {
+  "id": "movie:麻将 (1996)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "麻将",
+  "year": 1996,
+  "favorite": false,
+  "makers": [
+   "杨德昌"
+  ],
+  "cast": [
+   "唐从圣",
+   "张震",
+   "维吉妮·拉朵嫣"
+  ],
+  "genres": [
+   "剧情",
+   "喜剧"
+  ],
+  "overview": "四个混在一起的台北青年各有各的算盘，一个来找爱人的法国女孩打乱了他们的牌局。",
+  "aliases": [
+   "Mahjong"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0116962",
+  "tmdbID": 54421,
+  "imdb": 7.4,
+  "minutes": 121
+ },
+ {
+  "id": "movie:世界 (2004)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "世界",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "贾樟柯"
+  ],
+  "cast": [
+   "赵涛",
+   "成泰燊"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "北京世界公园里有缩小的巴黎和曼哈顿。在里面跳舞的小桃，却哪里也没有去过。",
+  "aliases": [
+   "The World"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0423176",
+  "tmdbID": 41292,
+  "imdb": 7.1,
+  "minutes": 140
+ },
+ {
+  "id": "movie:小武 (1997)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "小武",
+  "year": 1997,
+  "favorite": false,
+  "makers": [
+   "贾樟柯"
+  ],
+  "cast": [
+   "王宏伟",
+   "郝鸿建"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "汾阳的小偷小武，发现朋友、恋人和家人都在往前走，只有他留在原地。",
+  "aliases": [
+   "Pickpocket"
+  ],
+  "titleFont": "魏碑",
+  "titleColor": "#E9473B",
+  "imdbID": "tt0144020",
+  "tmdbID": 52103,
+  "imdb": 7.4,
+  "minutes": 113
+ },
+ {
+  "id": "movie:站台 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "站台",
+  "year": 2000,
+  "favorite": false,
+  "makers": [
+   "贾樟柯"
+  ],
+  "cast": [
+   "王宏伟",
+   "赵涛",
+   "梁景东"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "从文工团到走穴，一群汾阳年轻人用整个八十年代等一列没有来的火车。",
+  "aliases": [
+   "Platform"
+  ],
+  "titleFont": "黑体",
+  "titleColor": "#F0EDE4",
+  "imdbID": "tt0258885",
+  "tmdbID": 80427,
+  "imdb": 7.3,
+  "minutes": 155
+ },
+ {
+  "id": "movie:三峡好人 (2006)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "三峡好人",
+  "year": 2006,
+  "favorite": false,
+  "makers": [
+   "贾樟柯"
+  ],
+  "cast": [
+   "韩三明",
+   "赵涛"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "两个山西人先后来到将被淹没的奉节，一个找妻子，一个找丈夫。",
+  "aliases": [
+   "Still Life"
+  ],
+  "titleFont": "楷体",
+  "imdbID": "tt0859765",
+  "tmdbID": 2346,
+  "imdb": 7.3,
+  "minutes": 108
+ },
+ {
+  "id": "movie:山河故人 (2015)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "山河故人",
+  "year": 2015,
+  "favorite": false,
+  "makers": [
+   "贾樟柯"
+  ],
+  "cast": [
+   "赵涛",
+   "张译",
+   "董子健"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "1999、2014、2025，三个年份，一个女人和她爱过的人渐渐散到了世界各处。",
+  "aliases": [
+   "Mountains May Depart"
+  ],
+  "titleFont": "行楷",
+  "imdbID": "tt3740778",
+  "tmdbID": 314388,
+  "imdb": 6.9,
+  "minutes": 127
+ },
+ {
+  "id": "movie:悲情城市 (1989)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "悲情城市",
+  "year": 1989,
+  "favorite": false,
+  "makers": [
+   "侯孝贤"
+  ],
+  "cast": [
+   "梁朝伟",
+   "陈松勇",
+   "辛树芬"
+  ],
+  "genres": [
+   "剧情",
+   "历史"
+  ],
+  "overview": "日本投降后的台湾，林家四兄弟的命运被时局一个个带走。",
+  "aliases": [
+   "A City of Sadness"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0096908",
+  "tmdbID": 49982,
+  "imdb": 7.7,
+  "minutes": 158
+ },
+ {
+  "id": "movie:恋恋风尘 (1986)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "恋恋风尘",
+  "year": 1986,
+  "favorite": false,
+  "makers": [
+   "侯孝贤"
+  ],
+  "cast": [
+   "王晶文",
+   "辛树芬",
+   "李天禄"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "矿村长大的阿远和阿云一起去台北打工。他去当兵，信一封封寄出，人却走散了。",
+  "aliases": [
+   "Dust in the Wind"
+  ],
+  "titleFont": "行楷",
+  "imdbID": "tt0091406",
+  "tmdbID": 45996,
+  "imdb": 7.6,
+  "minutes": 109
+ },
+ {
+  "id": "movie:最好的时光 (2005)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "最好的时光",
+  "year": 2005,
+  "favorite": false,
+  "makers": [
+   "侯孝贤"
+  ],
+  "cast": [
+   "舒淇",
+   "张震"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "1966、1911、2005，同样的两个人，在三个时代里相爱三次。",
+  "aliases": [
+   "Three Times"
+  ],
+  "titleFont": "凌慧体",
+  "imdbID": "tt0459666",
+  "tmdbID": 11554,
+  "imdb": 6.9,
+  "minutes": 130
+ },
+ {
+  "id": "movie:花样年华 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "花样年华",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "王家卫"
+  ],
+  "cast": [
+   "梁朝伟",
+   "张曼玉"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "两个邻居发现各自的伴侣走到了一起。他们学着别人的样子相处，然后假装什么也没有发生。",
+  "aliases": [
+   "In the Mood for Love"
+  ],
+  "titleFont": "宋体",
+  "titleColor": "#FF6A55",
+  "imdbID": "tt0118694",
+  "tmdbID": 843,
+  "imdb": 8.0,
+  "minutes": 99
+ },
+ {
+  "id": "movie:春光乍泄 (1997)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "春光乍泄",
+  "year": 1997,
+  "favorite": true,
+  "makers": [
+   "王家卫"
+  ],
+  "cast": [
+   "张国荣",
+   "梁朝伟",
+   "张震"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "黎耀辉和何宝荣去阿根廷看瀑布，一次次分开，又一次次“从头来过”。",
+  "aliases": [
+   "Happy Together"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0118845",
+  "tmdbID": 18329,
+  "imdb": 7.6,
+  "minutes": 96
+ },
+ {
+  "id": "movie:重庆森林 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "重庆森林",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "王家卫"
+  ],
+  "cast": [
+   "林青霞",
+   "金城武",
+   "梁朝伟",
+   "王菲"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "两个失恋的警察，一罐过期的凤梨，还有一个总在放《加州梦》的快餐店女孩。",
+  "aliases": [
+   "Chungking Express"
+  ],
+  "titleFont": "黑体",
+  "titleColor": "#F3CF2E",
+  "imdbID": "tt0109424",
+  "tmdbID": 11104,
+  "imdb": 7.9,
+  "minutes": 102
+ },
+ {
+  "id": "movie:阿飞正传 (1990)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "阿飞正传",
+  "year": 1990,
+  "favorite": false,
+  "makers": [
+   "王家卫"
+  ],
+  "cast": [
+   "张国荣",
+   "张曼玉",
+   "刘嘉玲"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "他说自己是一只没有脚的鸟，一辈子只能落地一次。",
+  "aliases": [
+   "Days of Being Wild"
+  ],
+  "titleFont": "凌慧体",
+  "imdbID": "tt0101258",
+  "tmdbID": 18311,
+  "imdb": 7.4,
+  "minutes": 94
+ },
+ {
+  "id": "movie:东邪西毒 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "东邪西毒",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "王家卫"
+  ],
+  "cast": [
+   "张国荣",
+   "林青霞",
+   "梁朝伟",
+   "张曼玉"
+  ],
+  "genres": [
+   "剧情",
+   "武侠"
+  ],
+  "overview": "沙漠边上的小店里，欧阳锋替人找杀手，听完了所有人忘不掉的事。",
+  "aliases": [
+   "Ashes of Time"
+  ],
+  "titleFont": "行楷",
+  "titleColor": "#F0D9A0",
+  "imdbID": "tt0109688",
+  "tmdbID": 40751,
+  "imdb": 7.0,
+  "minutes": 98
+ },
+ {
+  "id": "movie:霸王别姬 (1993)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "霸王别姬",
+  "year": 1993,
+  "favorite": true,
+  "makers": [
+   "陈凯歌"
+  ],
+  "cast": [
+   "张国荣",
+   "张丰毅",
+   "巩俐"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "程蝶衣和段小楼唱了一辈子《霸王别姬》。台上不疯魔不成活，台下的时代也不肯放过他们。",
+  "aliases": [
+   "Farewell My Concubine"
+  ],
+  "titleFont": "魏碑",
+  "imdbID": "tt0106332",
+  "tmdbID": 10997,
+  "imdb": 8.1,
+  "minutes": 171
+ },
+ {
+  "id": "movie:大红灯笼高高挂 (1991)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "大红灯笼高高挂",
+  "year": 1991,
+  "favorite": true,
+  "makers": [
+   "张艺谋"
+  ],
+  "cast": [
+   "巩俐",
+   "何赛飞",
+   "曹翠芬"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "颂莲嫁进陈家做四太太。哪个院子点灯，哪个院子就得宠。",
+  "aliases": [
+   "Raise the Red Lantern"
+  ],
+  "titleFont": "隶书",
+  "titleColor": "#FFDFA8",
+  "imdbID": "tt0101640",
+  "tmdbID": 10404,
+  "imdb": 8.1,
+  "minutes": 125
+ },
+ {
+  "id": "movie:英雄 (2002)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "英雄",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "张艺谋"
+  ],
+  "cast": [
+   "李连杰",
+   "梁朝伟",
+   "张曼玉",
+   "陈道明"
+  ],
+  "genres": [
+   "动作",
+   "武侠"
+  ],
+  "overview": "无名带着三位刺客的兵器面见秦王，故事讲了三遍，每一遍都换一种颜色。",
+  "aliases": [
+   "Hero"
+  ],
+  "titleFont": "魏碑",
+  "titleColor": "#F1D48A",
+  "imdbID": "tt0299977",
+  "tmdbID": 79,
+  "imdb": 7.9,
+  "minutes": 99
+ },
+ {
+  "id": "movie:归来 (2014)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "归来",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "张艺谋"
+  ],
+  "cast": [
+   "陈道明",
+   "巩俐",
+   "张慧雯"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "陆焉识终于回了家，妻子却不认得他，仍然每月五号去车站等他。",
+  "aliases": [
+   "Coming Home"
+  ],
+  "titleFont": "楷体",
+  "imdbID": "tt3125472",
+  "tmdbID": 259943,
+  "imdb": 7.3,
+  "minutes": 111
+ },
+ {
+  "id": "movie:活着 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "活着",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "张艺谋"
+  ],
+  "cast": [
+   "葛优",
+   "巩俐"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "福贵输光家产之后，和妻子家珍在几十年的风浪里，把日子一天天过下去。",
+  "aliases": [
+   "To Live"
+  ],
+  "titleFont": "魏碑",
+  "titleColor": "#F2A72C",
+  "imdbID": "tt0110081",
+  "tmdbID": 31439,
+  "imdb": 8.3,
+  "minutes": 133
+ },
+ {
+  "id": "movie:卧虎藏龙 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "卧虎藏龙",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "李安"
+  ],
+  "cast": [
+   "周润发",
+   "杨紫琼",
+   "章子怡"
+  ],
+  "genres": [
+   "动作",
+   "武侠"
+  ],
+  "overview": "李慕白想放下青冥剑，剑却被人偷走。握紧拳头，里面什么也没有。",
+  "aliases": [
+   "Crouching Tiger, Hidden Dragon"
+  ],
+  "titleFont": "行楷",
+  "imdbID": "tt0190332",
+  "tmdbID": 146,
+  "imdb": 7.8,
+  "minutes": 120
+ },
+ {
+  "id": "movie:饮食男女 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "饮食男女",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "李安"
+  ],
+  "cast": [
+   "郎雄",
+   "吴倩莲",
+   "杨贵媚"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "退休大厨每周日做一大桌菜等三个女儿，谁都有话要说，谁都说不出口。",
+  "aliases": [
+   "Eat Drink Man Woman"
+  ],
+  "titleFont": "仿宋",
+  "titleColor": "#F1C644",
+  "imdbID": "tt0111797",
+  "tmdbID": 10451,
+  "imdb": 7.8,
+  "minutes": 123
+ },
+ {
+  "id": "movie:少林足球 (2001)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "少林足球",
+  "year": 2001,
+  "favorite": true,
+  "makers": [
+   "周星驰"
+  ],
+  "cast": [
+   "周星驰",
+   "赵薇",
+   "吴孟达"
+  ],
+  "genres": [
+   "喜剧",
+   "动作"
+  ],
+  "overview": "大力金刚腿五师兄想让全世界知道少林功夫好，于是和师兄弟们去踢球。",
+  "aliases": [
+   "Shaolin Soccer"
+  ],
+  "titleFont": "魏碑",
+  "titleColor": "#FFE07A",
+  "imdbID": "tt0286112",
+  "tmdbID": 11770,
+  "imdb": 7.3,
+  "minutes": 113
+ },
+ {
+  "id": "movie:功夫 (2004)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "功夫",
+  "year": 2004,
+  "favorite": false,
+  "makers": [
+   "周星驰"
+  ],
+  "cast": [
+   "周星驰",
+   "元秋",
+   "元华"
+  ],
+  "genres": [
+   "喜剧",
+   "动作"
+  ],
+  "overview": "小混混阿星想加入斧头帮，却惹上了住满高手的猪笼城寨。",
+  "aliases": [
+   "Kung Fu Hustle"
+  ],
+  "titleFont": "行楷",
+  "titleColor": "#F6B02E",
+  "imdbID": "tt0373074",
+  "tmdbID": 9470,
+  "imdb": 7.7,
+  "minutes": 99
+ },
+ {
+  "id": "movie:喜剧之王 (1999)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "喜剧之王",
+  "year": 1999,
+  "favorite": false,
+  "makers": [
+   "周星驰",
+   "李力持"
+  ],
+  "cast": [
+   "周星驰",
+   "张柏芝",
+   "莫文蔚"
+  ],
+  "genres": [
+   "喜剧",
+   "爱情"
+  ],
+  "overview": "尹天仇是个跑龙套的。其实，他是一个演员。",
+  "aliases": [
+   "King of Comedy"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0188766",
+  "tmdbID": 53168,
+  "imdb": 7.2,
+  "minutes": 89
+ },
+ {
+  "id": "movie:大话西游之大圣娶亲 (1995)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "大话西游之大圣娶亲",
+  "year": 1995,
+  "favorite": false,
+  "makers": [
+   "刘镇伟"
+  ],
+  "cast": [
+   "周星驰",
+   "朱茵",
+   "莫文蔚"
+  ],
+  "genres": [
+   "喜剧",
+   "奇幻"
+  ],
+  "overview": "至尊宝戴上金箍才能救她，戴上之后，就再也不能爱她。",
+  "aliases": [
+   "A Chinese Odyssey: Part 2 - Cinderella"
+  ],
+  "titleFont": "隶书",
+  "titleColor": "#F4D9A8",
+  "imdbID": "tt0114996",
+  "tmdbID": 21835,
+  "imdb": 7.8,
+  "minutes": 99
+ },
+ {
+  "id": "movie:无间道 (2002)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "无间道",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "刘伟强",
+   "麦兆辉"
+  ],
+  "cast": [
+   "刘德华",
+   "梁朝伟",
+   "黄秋生"
+  ],
+  "genres": [
+   "犯罪",
+   "悬疑"
+  ],
+  "overview": "警察里有黑帮的人，黑帮里有警察的人。两个人都想做回自己。",
+  "aliases": [
+   "Infernal Affairs"
+  ],
+  "titleFont": "黑体",
+  "titleColor": "#8FD3F0",
+  "imdbID": "tt0338564",
+  "tmdbID": 10775,
+  "imdb": 8.0,
+  "minutes": 101
+ },
+ {
+  "id": "movie:英雄本色 (1986)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "英雄本色",
+  "year": 1986,
+  "favorite": false,
+  "makers": [
+   "吴宇森"
+  ],
+  "cast": [
+   "周润发",
+   "狄龙",
+   "张国荣"
+  ],
+  "genres": [
+   "动作",
+   "犯罪"
+  ],
+  "overview": "小马哥等了三年，就是要等一个机会，不是证明自己了不起，是要拿回失去的东西。",
+  "aliases": [
+   "A Better Tomorrow"
+  ],
+  "titleFont": "黑体",
+  "imdbID": "tt0092263",
+  "tmdbID": 11471,
+  "imdb": 7.4,
+  "minutes": 95
+ },
+ {
+  "id": "movie:甜蜜蜜 (1996)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "甜蜜蜜",
+  "year": 1996,
+  "favorite": false,
+  "makers": [
+   "陈可辛"
+  ],
+  "cast": [
+   "张曼玉",
+   "黎明",
+   "曾志伟"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "两个到香港打拼的内地人，因为邓丽君的歌走近，又在十年里一次次错过。",
+  "aliases": [
+   "Comrades: Almost a Love Story"
+  ],
+  "titleFont": "翩翩体",
+  "titleColor": "#F6C987",
+  "imdbID": "tt0117905",
+  "tmdbID": 37185,
+  "imdb": 8.1,
+  "minutes": 118
+ },
+ {
+  "id": "movie:投名状 (2007)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "投名状",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "陈可辛"
+  ],
+  "cast": [
+   "李连杰",
+   "刘德华",
+   "金城武"
+  ],
+  "genres": [
+   "动作",
+   "战争"
+  ],
+  "overview": "乱世里三个男人结为兄弟，外人乱我兄弟者，必杀之。后来该死的人是兄弟。",
+  "aliases": [
+   "The Warlords"
+  ],
+  "titleFont": "魏碑",
+  "titleColor": "#DCC9A0",
+  "imdbID": "tt0913968",
+  "tmdbID": 14392,
+  "imdb": 7.0,
+  "minutes": 126
+ },
+ {
+  "id": "movie:让子弹飞 (2010)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "让子弹飞",
+  "year": 2010,
+  "favorite": false,
+  "makers": [
+   "姜文"
+  ],
+  "cast": [
+   "姜文",
+   "葛优",
+   "周润发"
+  ],
+  "genres": [
+   "喜剧",
+   "动作"
+  ],
+  "overview": "土匪张麻子冒充县长走进鹅城，要办三件事：公平，公平，还是公平。",
+  "aliases": [
+   "Let the Bullets Fly"
+  ],
+  "titleFont": "黑体",
+  "titleColor": "#EFC65A",
+  "imdbID": "tt1533117",
+  "tmdbID": 51533,
+  "imdb": 7.3,
+  "minutes": 132
+ },
+ {
+  "id": "movie:阳光灿烂的日子 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "阳光灿烂的日子",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "姜文"
+  ],
+  "cast": [
+   "夏雨",
+   "宁静",
+   "耿乐"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "七十年代的北京，没有大人管的夏天，马小军分不清哪些是记忆，哪些是想象。",
+  "aliases": [
+   "In the Heat of the Sun"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0111786",
+  "tmdbID": 161285,
+  "imdb": 8.0,
+  "minutes": 141
+ },
+ {
+  "id": "movie:鬼子来了 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "鬼子来了",
+  "year": 2000,
+  "favorite": false,
+  "makers": [
+   "姜文"
+  ],
+  "cast": [
+   "姜文",
+   "姜鸿波",
+   "香川照之"
+  ],
+  "genres": [
+   "剧情",
+   "战争"
+  ],
+  "overview": "半夜有人在马大三炕上扔下两个麻袋，里面装着一个日本兵和一个翻译官。",
+  "aliases": [
+   "Devils on the Doorstep"
+  ],
+  "titleFont": "黑体",
+  "imdbID": "tt0245929",
+  "tmdbID": 25838,
+  "imdb": 8.2,
+  "minutes": 139
+ },
+ {
+  "id": "movie:春风沉醉的夜晚 (2009)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "春风沉醉的夜晚",
+  "year": 2009,
+  "favorite": true,
+  "makers": [
+   "娄烨"
+  ],
+  "cast": [
+   "秦昊",
+   "陈思诚",
+   "谭卓"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "南京的春夜，一个私家侦探跟踪一段婚外情，最后把自己也跟了进去。",
+  "aliases": [
+   "Spring Fever"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt1422119",
+  "tmdbID": 117646,
+  "imdb": 6.4,
+  "minutes": 116
+ },
+ {
+  "id": "movie:苏州河 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "苏州河",
+  "year": 2000,
+  "favorite": false,
+  "makers": [
+   "娄烨"
+  ],
+  "cast": [
+   "周迅",
+   "贾宏声"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "马达在找跳进苏州河的牡丹。有个在鱼缸里扮美人鱼的女孩，长得和她一模一样。",
+  "aliases": [
+   "Suzhou River"
+  ],
+  "titleFont": "凌慧体",
+  "imdbID": "tt0234837",
+  "tmdbID": 11599,
+  "imdb": 7.4,
+  "minutes": 83
+ },
+ {
+  "id": "movie:蓝色大门 (2002)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "蓝色大门",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "易智言"
+  ],
+  "cast": [
+   "桂纶镁",
+   "陈柏霖"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "孟克柔替好友去认识张士豪。那个夏天过得很快，好像什么也没做，就过完了。",
+  "aliases": [
+   "Blue Gate Crossing"
+  ],
+  "titleFont": "翩翩体",
+  "titleColor": "#A9DCF4",
+  "imdbID": "tt0333764",
+  "tmdbID": 44708,
+  "imdb": 7.4,
+  "minutes": 85
+ },
+ {
+  "id": "movie:热带鱼 (1995)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "热带鱼",
+  "year": 1995,
+  "favorite": true,
+  "makers": [
+   "陈玉勋"
+  ],
+  "cast": [
+   "林嘉宏",
+   "文英",
+   "林正盛"
+  ],
+  "genres": [
+   "剧情",
+   "喜剧"
+  ],
+  "overview": "联考前夕，爱做白日梦的初中生被绑架到南部渔村，绑匪一家还帮他复习功课。",
+  "aliases": [
+   "Tropical Fish"
+  ],
+  "titleFont": "娃娃体",
+  "titleColor": "#8FE0D6",
+  "imdbID": "tt0117970",
+  "tmdbID": 83195,
+  "imdb": 7.6,
+  "minutes": 108
+ },
+ {
+  "id": "movie:双瞳 (2002)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "双瞳",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "陈国富"
+  ],
+  "cast": [
+   "梁家辉",
+   "大卫·摩斯",
+   "刘若英"
+  ],
+  "genres": [
+   "悬疑",
+   "恐怖"
+  ],
+  "overview": "一连串离奇命案指向古老的成仙传说，消沉的警察和美国探员联手追查。",
+  "aliases": [
+   "Double Vision"
+  ],
+  "titleFont": "宋体",
+  "imdbID": "tt0284066",
+  "tmdbID": 57100,
+  "imdb": 6.4,
+  "minutes": 112
+ },
+ {
+  "id": "movie:血观音 (2017)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "血观音",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "杨雅喆"
+  ],
+  "cast": [
+   "惠英红",
+   "吴可熙",
+   "文淇"
+  ],
+  "genres": [
+   "剧情",
+   "悬疑"
+  ],
+  "overview": "棠家三代女人周旋在权贵之间，每一句好听的话底下都有一笔账。",
+  "aliases": [
+   "The Bold, the Corrupt, and the Beautiful"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt7479784",
+  "tmdbID": 478804,
+  "imdb": 7.3,
+  "minutes": 112
+ },
+ {
+  "id": "movie:回光奏鸣曲 (2014)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "回光奏鸣曲",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "钱翔"
+  ],
+  "cast": [
+   "陈湘琪",
+   "董名香"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "丈夫不在、女儿不理的中年女工，在医院里慢慢照顾起一个素不相识的伤者。",
+  "aliases": [
+   "Exit"
+  ],
+  "titleFont": "凌慧体",
+  "imdbID": "tt3577190",
+  "tmdbID": 297248,
+  "imdb": 6.4,
+  "minutes": 94
+ },
+ {
+  "id": "movie:我们天上见 (2009)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "我们天上见",
+  "year": 2009,
+  "favorite": true,
+  "makers": [
+   "蒋雯丽"
+  ],
+  "cast": [
+   "朱旭",
+   "姚珺"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "七十年代的小城，外孙女跟着姥爷学着长大，姥爷慢慢学着告别。",
+  "aliases": [
+   "Lan"
+  ],
+  "titleFont": "手札体"
+ },
+ {
+  "id": "movie:出入平安 (2024)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "华语电影",
+  "title": "出入平安",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "刘江江"
+  ],
+  "cast": [
+   "肖央",
+   "吕星辰"
+  ],
+  "genres": [
+   "剧情",
+   "灾难"
+  ],
+  "overview": "1976年的唐山，地震让牢房和刑期都失去意义，死囚郑立棍面前只剩下救人。",
+  "aliases": [
+   "Give You A Candy",
+   "Give You a Candy"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt29803632",
+  "tmdbID": 1241918,
+  "imdb": 5.8,
+  "minutes": 134
+ },
+ {
+  "id": "movie:天然子结构 (2007)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "天然子结构",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "山下敦弘"
+  ],
+  "cast": [
+   "夏帆",
+   "冈田将生"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "全校只有六个学生的乡下，来了一个从东京转来的男生。",
+  "aliases": [
+   "A Gentle Breeze in the Village"
+  ],
+  "imdbID": "tt0997184",
+  "tmdbID": 83214,
+  "imdb": 7.2,
+  "minutes": 121
+ },
+ {
+  "id": "movie:横道世之介 (2013)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "横道世之介",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "冲田修一"
+  ],
+  "cast": [
+   "高良健吾",
+   "吉高由里子"
+  ],
+  "genres": [
+   "剧情",
+   "喜剧"
+  ],
+  "overview": "八十年代来东京上大学的世之介，普通得很，却让每个认识他的人想起来就会笑。",
+  "aliases": [
+   "A Story of Yonosuke"
+  ],
+  "imdbID": "tt2151915",
+  "tmdbID": 200145,
+  "imdb": 7.5,
+  "minutes": 160
+ },
+ {
+  "id": "movie:四月物语 (1998)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "四月物语",
+  "year": 1998,
+  "favorite": true,
+  "makers": [
+   "岩井俊二"
+  ],
+  "cast": [
+   "松隆子",
+   "田边诚一"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "榆野从北海道考到东京，雨下得很大，她终于借到了那把红伞。",
+  "aliases": [
+   "April Story"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0146271",
+  "tmdbID": 72933,
+  "imdb": 7.1,
+  "minutes": 67
+ },
+ {
+  "id": "movie:情书 (1995)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "情书",
+  "year": 1995,
+  "favorite": false,
+  "makers": [
+   "岩井俊二"
+  ],
+  "cast": [
+   "中山美穗",
+   "丰川悦司"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "寄给去世未婚夫的信，竟然收到了回信。回信的人，和他同名同姓。",
+  "aliases": [
+   "Love Letter"
+  ],
+  "imdbID": "tt0113703",
+  "tmdbID": 47002,
+  "imdb": 7.9,
+  "minutes": 117
+ },
+ {
+  "id": "movie:花与爱丽丝 (2004)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "花与爱丽丝",
+  "year": 2004,
+  "favorite": false,
+  "makers": [
+   "岩井俊二"
+  ],
+  "cast": [
+   "铃木杏",
+   "苍井优"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "两个好朋友骗一个男生说他失忆了，谎话越圆越大，友情也跟着晃了起来。",
+  "aliases": [
+   "Hana & Alice",
+   "Hana and Alice"
+  ],
+  "imdbID": "tt0407851",
+  "tmdbID": 27799,
+  "imdb": 7.2,
+  "minutes": 135
+ },
+ {
+  "id": "movie:步履不停 (2008)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "步履不停",
+  "year": 2008,
+  "favorite": false,
+  "makers": [
+   "是枝裕和"
+  ],
+  "cast": [
+   "阿部宽",
+   "夏川结衣",
+   "树木希林"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "哥哥的忌日，一家人聚在一起吃饭。人生总是有那么一点来不及。",
+  "aliases": [
+   "Still Walking"
+  ],
+  "imdbID": "tt1087578",
+  "tmdbID": 25050,
+  "imdb": 7.9,
+  "minutes": 114
+ },
+ {
+  "id": "movie:小偷家族 (2018)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "小偷家族",
+  "year": 2018,
+  "favorite": false,
+  "makers": [
+   "是枝裕和"
+  ],
+  "cast": [
+   "中川雅也",
+   "安藤樱",
+   "树木希林"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "没有血缘的几个人挤在一间旧屋里，靠小偷小摸过日子，也靠彼此取暖。",
+  "aliases": [
+   "Shoplifters"
+  ],
+  "imdbID": "tt8075192",
+  "tmdbID": 505192,
+  "imdb": 7.9,
+  "minutes": 120
+ },
+ {
+  "id": "movie:海街日记 (2015)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "海街日记",
+  "year": 2015,
+  "favorite": false,
+  "makers": [
+   "是枝裕和"
+  ],
+  "cast": [
+   "绫濑遥",
+   "长泽雅美",
+   "夏帆",
+   "广濑铃"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "三姐妹在父亲的葬礼上见到同父异母的妹妹，问她：要不要来镰仓一起住？",
+  "aliases": [
+   "Our Little Sister"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt3756788",
+  "tmdbID": 315846,
+  "imdb": 7.6,
+  "minutes": 127
+ },
+ {
+  "id": "movie:怪物 (2023)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "怪物",
+  "year": 2023,
+  "favorite": false,
+  "makers": [
+   "是枝裕和"
+  ],
+  "cast": [
+   "安藤樱",
+   "永山瑛太",
+   "黑川想矢"
+  ],
+  "genres": [
+   "剧情",
+   "悬疑"
+  ],
+  "overview": "同一件事，母亲、老师和孩子讲出三个版本。到底谁是怪物？",
+  "aliases": [
+   "Monster"
+  ],
+  "imdbID": "tt23736044",
+  "tmdbID": 1050035,
+  "imdb": 7.8,
+  "minutes": 125
+ },
+ {
+  "id": "movie:青之炎 (2003)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "青之炎",
+  "year": 2003,
+  "favorite": true,
+  "makers": [
+   "蜷川幸雄"
+  ],
+  "cast": [
+   "二宫和也",
+   "松浦亚弥",
+   "铃木杏"
+  ],
+  "genres": [
+   "剧情",
+   "犯罪"
+  ],
+  "overview": "十七岁的秀一骑着公路车上学，在车库里计划一场完美的犯罪，只为保护母亲和妹妹。",
+  "aliases": [
+   "Ao no hono-o",
+   "The Blue Light"
+  ],
+  "imdbID": "tt0400174",
+  "tmdbID": 55706,
+  "imdb": 7.2,
+  "minutes": 116
+ },
+ {
+  "id": "movie:啊，荒野 (2017)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "啊，荒野",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "岸善幸"
+  ],
+  "cast": [
+   "菅田将晖",
+   "梁益准"
+  ],
+  "genres": [
+   "剧情",
+   "运动"
+  ],
+  "overview": "新宿的两个失意青年走进同一家拳馆，一个靠恨出拳，一个想用拳头和人连接。",
+  "aliases": [
+   "Wilderness"
+  ],
+  "titleFont": "行楷",
+  "imdbID": "tt6469284",
+  "tmdbID": 446846,
+  "imdb": 6.5,
+  "minutes": 84
+ },
+ {
+  "id": "movie:鲭鱼罐头 (2022)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "鲭鱼罐头",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "金泽知树"
+  ],
+  "cast": [
+   "番家一路",
+   "原田琥之佑",
+   "草彅刚"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "1986年的长崎，两个五年级男生骑车翻山去看海豚，一起过了一个忘不掉的夏天。",
+  "aliases": [
+   "Sabakan"
+  ],
+  "titleFont": "娃娃体",
+  "titleColor": "#F3C64B",
+  "imdbID": "tt21819780",
+  "tmdbID": 971602,
+  "imdb": 7.1,
+  "minutes": 96
+ },
+ {
+  "id": "movie:昨日青春 (2024)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "昨日青春",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "空音央"
+  ],
+  "cast": [
+   "栗原飒人",
+   "日高由起刀"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "近未来的东京，学校装上了监控。两个玩音乐的好友，对世界的看法慢慢分了岔。",
+  "aliases": [
+   "Happyend"
+  ],
+  "imdbID": "tt29279903",
+  "tmdbID": 730251,
+  "imdb": 6.8,
+  "minutes": 113
+ },
+ {
+  "id": "movie:五个扑水的少年 (2001)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "五个扑水的少年",
+  "year": 2001,
+  "favorite": true,
+  "makers": [
+   "矢口史靖"
+  ],
+  "cast": [
+   "妻夫木聪",
+   "玉木宏"
+  ],
+  "genres": [
+   "喜剧",
+   "青春"
+  ],
+  "overview": "只剩五个人的男校游泳部，被赶鸭子上架，要在文化祭表演花样游泳。",
+  "aliases": [
+   "Waterboys"
+  ],
+  "titleFont": "圆体",
+  "titleColor": "#8CD3F5",
+  "imdbID": "tt0299213",
+  "tmdbID": 30839,
+  "imdb": 7.1,
+  "minutes": 90
+ },
+ {
+  "id": "movie:摇摆少女 (2004)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "摇摆少女",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "矢口史靖"
+  ],
+  "cast": [
+   "上野树里",
+   "贯地谷栞里"
+  ],
+  "genres": [
+   "喜剧",
+   "音乐"
+  ],
+  "overview": "为了逃掉暑假补课，一群乡下女生加入了爵士乐队，然后真的爱上了摇摆。",
+  "aliases": [
+   "Swing Girls"
+  ],
+  "imdbID": "tt0435434",
+  "tmdbID": 36592,
+  "imdb": 7.6,
+  "minutes": 105
+ },
+ {
+  "id": "movie:那年夏天，宁静的海 (1991)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "那年夏天，宁静的海",
+  "year": 1991,
+  "favorite": true,
+  "makers": [
+   "北野武"
+  ],
+  "cast": [
+   "真木藏人",
+   "大岛弘子"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "听不见的青年捡到一块破冲浪板，女友每天坐在沙滩上，替他叠好衣服。",
+  "aliases": [
+   "A Scene at the Sea"
+  ],
+  "imdbID": "tt0103704",
+  "tmdbID": 23606,
+  "imdb": 7.5,
+  "minutes": 101
+ },
+ {
+  "id": "movie:花火 (1997)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "花火",
+  "year": 1997,
+  "favorite": false,
+  "makers": [
+   "北野武"
+  ],
+  "cast": [
+   "北野武",
+   "岸本加世子"
+  ],
+  "genres": [
+   "剧情",
+   "犯罪"
+  ],
+  "overview": "辞职的刑警带着病重的妻子去旅行，话很少，海很蓝，结局早已决定。",
+  "aliases": [
+   "Fireworks"
+  ],
+  "imdbID": "tt0119250",
+  "tmdbID": 5910,
+  "imdb": 7.7,
+  "minutes": 103
+ },
+ {
+  "id": "movie:夏日时光机 (2005)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "夏日时光机",
+  "year": 2005,
+  "favorite": true,
+  "makers": [
+   "本广克行"
+  ],
+  "cast": [
+   "瑛太",
+   "上野树里"
+  ],
+  "genres": [
+   "喜剧",
+   "科幻"
+  ],
+  "overview": "空调遥控器坏了，刚好来了一台时光机，于是他们决定回到昨天去拿。",
+  "aliases": [
+   "Summer Time Machine Blues"
+  ],
+  "imdbID": "tt0498567",
+  "tmdbID": 26130,
+  "imdb": 7.1,
+  "minutes": 107
+ },
+ {
+  "id": "movie:东京物语 (1953)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "东京物语",
+  "year": 1953,
+  "favorite": false,
+  "makers": [
+   "小津安二郎"
+  ],
+  "cast": [
+   "笠智众",
+   "东山千荣子",
+   "原节子"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "老夫妇到东京看望儿女，儿女都很忙，只有守寡的儿媳请了一天假。",
+  "aliases": [
+   "Tokyo Story"
+  ],
+  "imdbID": "tt0046438",
+  "tmdbID": 18148,
+  "imdb": 8.1,
+  "minutes": 137
+ },
+ {
+  "id": "movie:七武士 (1954)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "七武士",
+  "year": 1954,
+  "favorite": false,
+  "makers": [
+   "黑泽明"
+  ],
+  "cast": [
+   "三船敏郎",
+   "志村乔"
+  ],
+  "genres": [
+   "动作",
+   "剧情"
+  ],
+  "overview": "村民用白米饭请来七个武士抵御山贼。仗打赢了，赢的是农民。",
+  "aliases": [
+   "Seven Samurai"
+  ],
+  "imdbID": "tt0047478",
+  "tmdbID": 346,
+  "imdb": 8.6,
+  "minutes": 207
+ },
+ {
+  "id": "movie:燕尾蝶 (1996)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "日本电影",
+  "title": "燕尾蝶",
+  "year": 1996,
+  "favorite": false,
+  "makers": [
+   "岩井俊二"
+  ],
+  "cast": [
+   "三上博史",
+   "Chara",
+   "伊藤步"
+  ],
+  "genres": [
+   "剧情",
+   "犯罪"
+  ],
+  "overview": "日元最强的年代，一群来淘金的异乡人在“円都”唱歌、造假钞，也做梦。",
+  "aliases": [
+   "Swallowtail Butterfly"
+  ],
+  "imdbID": "tt0117797",
+  "tmdbID": 8426,
+  "imdb": 7.5,
+  "minutes": 148
+ },
+ {
+  "id": "movie:燃烧 (2018)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "燃烧",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "李沧东"
+  ],
+  "cast": [
+   "刘亚仁",
+   "史蒂文·元",
+   "全钟瑞"
+  ],
+  "genres": [
+   "剧情",
+   "悬疑"
+  ],
+  "overview": "送货员钟秀重逢了儿时邻居，又认识了神秘富有的本。然后，她不见了。",
+  "aliases": [
+   "Burning"
+  ],
+  "imdbID": "tt7282468",
+  "tmdbID": 491584,
+  "imdb": 7.4,
+  "minutes": 148
+ },
+ {
+  "id": "movie:可能的爱情 (2026)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "可能的爱情",
+  "year": 2026,
+  "favorite": true,
+  "makers": [
+   "李沧东"
+  ],
+  "cast": [
+   "全度妍",
+   "薛景求",
+   "赵寅成",
+   "曹如晶"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "两对境况悬殊的夫妻走进彼此的生活，把各自婚姻里压着的东西照了出来。",
+  "aliases": [
+   "Possible Love"
+  ],
+  "imdbID": "tt37803364",
+  "tmdbID": 1483525,
+  "imdb": 7.7,
+  "minutes": 167
+ },
+ {
+  "id": "movie:诗 (2010)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "诗",
+  "year": 2010,
+  "favorite": false,
+  "makers": [
+   "李沧东"
+  ],
+  "cast": [
+   "尹静姬",
+   "安内相"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "六十多岁的美子开始学写诗，同时发现外孙做了一件可怕的事。",
+  "aliases": [
+   "Poetry"
+  ],
+  "imdbID": "tt1287878",
+  "tmdbID": 47909,
+  "imdb": 7.8,
+  "minutes": 139
+ },
+ {
+  "id": "movie:密阳 (2007)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "密阳",
+  "year": 2007,
+  "favorite": false,
+  "makers": [
+   "李沧东"
+  ],
+  "cast": [
+   "全度妍",
+   "宋康昊"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "带着儿子搬到亡夫故乡的女人，在失去一切之后，试着和上帝讲道理。",
+  "aliases": [
+   "Secret Sunshine"
+  ],
+  "imdbID": "tt0817225",
+  "tmdbID": 2015,
+  "imdb": 7.5,
+  "minutes": 143
+ },
+ {
+  "id": "movie:薄荷糖 (1999)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "薄荷糖",
+  "year": 1999,
+  "favorite": false,
+  "makers": [
+   "李沧东"
+  ],
+  "cast": [
+   "薛景求",
+   "文素利"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "他对着迎面而来的火车大喊“我要回去”，于是二十年的人生一段段往回倒。",
+  "aliases": [
+   "Peppermint Candy"
+  ],
+  "imdbID": "tt0247613",
+  "tmdbID": 41245,
+  "imdb": 7.6,
+  "minutes": 131
+ },
+ {
+  "id": "movie:杀人回忆 (2003)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "杀人回忆",
+  "year": 2003,
+  "favorite": false,
+  "makers": [
+   "奉俊昊"
+  ],
+  "cast": [
+   "宋康昊",
+   "金相庆"
+  ],
+  "genres": [
+   "犯罪",
+   "悬疑"
+  ],
+  "overview": "小镇上连环命案，两个刑警用尽办法，最后只记住了一张“很普通”的脸。",
+  "aliases": [
+   "Memories of Murder"
+  ],
+  "imdbID": "tt0353969",
+  "tmdbID": 11423,
+  "imdb": 8.1,
+  "minutes": 131
+ },
+ {
+  "id": "movie:寄生虫 (2019)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "韩国电影",
+  "title": "寄生虫",
+  "year": 2019,
+  "favorite": false,
+  "makers": [
+   "奉俊昊"
+  ],
+  "cast": [
+   "宋康昊",
+   "李善均",
+   "曹如晶"
+  ],
+  "genres": [
+   "剧情",
+   "惊悚"
+  ],
+  "overview": "住在半地下室的一家四口，一个接一个混进了山坡上的豪宅。",
+  "aliases": [
+   "Parasite"
+  ],
+  "imdbID": "tt6751668",
+  "tmdbID": 496243,
+  "imdb": 8.5,
+  "minutes": 133
+ },
+ {
+  "id": "movie:出租车司机 (1976)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "出租车司机",
+  "year": 1976,
+  "favorite": true,
+  "makers": [
+   "马丁·斯科塞斯"
+  ],
+  "cast": [
+   "罗伯特·德尼罗",
+   "朱迪·福斯特"
+  ],
+  "genres": [
+   "剧情",
+   "犯罪"
+  ],
+  "overview": "失眠的退伍兵崔维斯每晚开车穿过纽约，等一场大雨把街道冲干净。",
+  "aliases": [
+   "Taxi Driver"
+  ],
+  "imdbID": "tt0075314",
+  "tmdbID": 103,
+  "imdb": 8.2,
+  "minutes": 114
+ },
+ {
+  "id": "movie:发条橙 (1971)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "发条橙",
+  "year": 1971,
+  "favorite": true,
+  "makers": [
+   "斯坦利·库布里克"
+  ],
+  "cast": [
+   "马尔科姆·麦克道威尔"
+  ],
+  "genres": [
+   "剧情",
+   "科幻"
+  ],
+  "overview": "热爱贝多芬和暴力的亚历克斯接受了治疗，从此连选择作恶的能力都没有了。",
+  "aliases": [
+   "A Clockwork Orange"
+  ],
+  "imdbID": "tt0066921",
+  "tmdbID": 185,
+  "imdb": 8.2,
+  "minutes": 137
+ },
+ {
+  "id": "movie:低俗小说 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "低俗小说",
+  "year": 1994,
+  "favorite": true,
+  "makers": [
+   "昆汀·塔伦蒂诺"
+  ],
+  "cast": [
+   "约翰·特拉沃尔塔",
+   "乌玛·瑟曼",
+   "塞缪尔·杰克逊"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "杀手、拳手、老大的太太和一对抢匪，几条线打乱了顺序，最后绕回同一家餐馆。",
+  "aliases": [
+   "Pulp Fiction"
+  ],
+  "imdbID": "tt0110912",
+  "tmdbID": 680,
+  "imdb": 8.8,
+  "minutes": 154
+ },
+ {
+  "id": "movie:杀死比尔 (2003)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "杀死比尔",
+  "year": 2003,
+  "favorite": true,
+  "makers": [
+   "昆汀·塔伦蒂诺"
+  ],
+  "cast": [
+   "乌玛·瑟曼",
+   "刘玉玲"
+  ],
+  "genres": [
+   "动作",
+   "犯罪"
+  ],
+  "overview": "新娘在婚礼上中枪，昏迷四年后醒来，列出了一张名单。",
+  "aliases": [
+   "Kill Bill: Vol. 1"
+  ],
+  "imdbID": "tt0266697",
+  "tmdbID": 24,
+  "imdb": 8.2,
+  "minutes": 111
+ },
+ {
+  "id": "movie:被解救的姜戈 (2012)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "被解救的姜戈",
+  "year": 2012,
+  "favorite": true,
+  "makers": [
+   "昆汀·塔伦蒂诺"
+  ],
+  "cast": [
+   "杰米·福克斯",
+   "克里斯托弗·瓦尔兹",
+   "莱昂纳多·迪卡普里奥"
+  ],
+  "genres": [
+   "西部",
+   "动作"
+  ],
+  "overview": "重获自由的黑奴和赏金猎人搭档，一路杀到庄园去救妻子。",
+  "aliases": [
+   "Django Unchained"
+  ],
+  "imdbID": "tt1853728",
+  "tmdbID": 68718,
+  "imdb": 8.5,
+  "minutes": 165
+ },
+ {
+  "id": "movie:爱乐之城 (2016)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "爱乐之城",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "达米恩·查泽雷"
+  ],
+  "cast": [
+   "瑞恩·高斯林",
+   "艾玛·斯通"
+  ],
+  "genres": [
+   "爱情",
+   "音乐"
+  ],
+  "overview": "想当演员的她和想开爵士酒吧的他，在洛杉矶互相成全，然后各自成真。",
+  "aliases": [
+   "La La Land"
+  ],
+  "imdbID": "tt3783958",
+  "tmdbID": 313369,
+  "imdb": 8.0,
+  "minutes": 129
+ },
+ {
+  "id": "movie:搏击俱乐部 (1999)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "搏击俱乐部",
+  "year": 1999,
+  "favorite": true,
+  "makers": [
+   "大卫·芬奇"
+  ],
+  "cast": [
+   "爱德华·诺顿",
+   "布拉德·皮特"
+  ],
+  "genres": [
+   "剧情",
+   "惊悚"
+  ],
+  "overview": "失眠的上班族遇到卖肥皂的泰勒。第一条规则：不要谈论搏击俱乐部。",
+  "aliases": [
+   "Fight Club"
+  ],
+  "imdbID": "tt0137523",
+  "tmdbID": 550,
+  "imdb": 8.8,
+  "minutes": 139
+ },
+ {
+  "id": "movie:猜火车 (1996)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "猜火车",
+  "year": 1996,
+  "favorite": true,
+  "makers": [
+   "丹尼·博伊尔"
+  ],
+  "cast": [
+   "伊万·麦克格雷格",
+   "艾文·布莱纳"
+  ],
+  "genres": [
+   "剧情",
+   "犯罪"
+  ],
+  "overview": "选择生活，选择工作，选择他妈的大电视。瑞顿选择了别的东西。",
+  "aliases": [
+   "Trainspotting"
+  ],
+  "imdbID": "tt0117951",
+  "tmdbID": 627,
+  "imdb": 8.1,
+  "minutes": 94
+ },
+ {
+  "id": "movie:记忆碎片 (2000)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "记忆碎片",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "克里斯托弗·诺兰"
+  ],
+  "cast": [
+   "盖·皮尔斯",
+   "凯瑞-安·莫斯"
+  ],
+  "genres": [
+   "悬疑",
+   "惊悚"
+  ],
+  "overview": "只有几分钟记忆的男人，靠纹身和拍立得追查杀妻凶手，故事倒着讲。",
+  "aliases": [
+   "Memento"
+  ],
+  "imdbID": "tt0209144",
+  "tmdbID": 77,
+  "imdb": 8.4,
+  "minutes": 113
+ },
+ {
+  "id": "movie:盗梦空间 (2010)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "盗梦空间",
+  "year": 2010,
+  "favorite": false,
+  "makers": [
+   "克里斯托弗·诺兰"
+  ],
+  "cast": [
+   "莱昂纳多·迪卡普里奥",
+   "约瑟夫·高登-莱维特"
+  ],
+  "genres": [
+   "科幻",
+   "动作"
+  ],
+  "overview": "一队人潜进梦里的梦里的梦，不是为了偷东西，而是放进一个念头。",
+  "aliases": [
+   "Inception"
+  ],
+  "imdbID": "tt1375666",
+  "tmdbID": 27205,
+  "imdb": 8.8,
+  "minutes": 148
+ },
+ {
+  "id": "movie:星际穿越 (2014)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "星际穿越",
+  "year": 2014,
+  "favorite": false,
+  "makers": [
+   "克里斯托弗·诺兰"
+  ],
+  "cast": [
+   "马修·麦康纳",
+   "安妮·海瑟薇"
+  ],
+  "genres": [
+   "科幻",
+   "剧情"
+  ],
+  "overview": "父亲穿过虫洞去找新家，那边一小时，女儿这边已过了七年。",
+  "aliases": [
+   "Interstellar"
+  ],
+  "imdbID": "tt0816692",
+  "tmdbID": 157336,
+  "imdb": 8.7,
+  "minutes": 169
+ },
+ {
+  "id": "movie:海边的曼彻斯特 (2016)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "海边的曼彻斯特",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "肯尼思·洛纳根"
+  ],
+  "cast": [
+   "卡西·阿弗莱克",
+   "米歇尔·威廉姆斯"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "哥哥去世，李回到故乡照顾侄子。有些事，他真的走不出来。",
+  "aliases": [
+   "Manchester by the Sea"
+  ],
+  "imdbID": "tt4034228",
+  "tmdbID": 334541,
+  "imdb": 7.8,
+  "minutes": 138
+ },
+ {
+  "id": "movie:壁花少年 (2012)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "壁花少年",
+  "year": 2012,
+  "favorite": true,
+  "makers": [
+   "斯蒂芬·切波斯基"
+  ],
+  "cast": [
+   "罗根·勒曼",
+   "艾玛·沃森",
+   "埃兹拉·米勒"
+  ],
+  "genres": [
+   "剧情",
+   "青春"
+  ],
+  "overview": "我们只接受自己认为配得上的爱。车开出隧道的那一刻，他觉得自己是无限的。",
+  "aliases": [
+   "The Perks of Being a Wallflower"
+  ],
+  "imdbID": "tt1659337",
+  "tmdbID": 84892,
+  "imdb": 7.9,
+  "minutes": 103
+ },
+ {
+  "id": "movie:别让我走 (2010)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "别让我走",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "马克·罗曼尼克"
+  ],
+  "cast": [
+   "凯瑞·穆里根",
+   "安德鲁·加菲尔德",
+   "凯拉·奈特莉"
+  ],
+  "genres": [
+   "剧情",
+   "科幻"
+  ],
+  "overview": "寄宿学校里一起长大的三个孩子，慢慢明白自己生来就是为了捐出去。",
+  "aliases": [
+   "Never Let Me Go"
+  ],
+  "imdbID": "tt1334260",
+  "tmdbID": 42188,
+  "imdb": 7.1,
+  "minutes": 104
+ },
+ {
+  "id": "movie:降临 (2016)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "降临",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "丹尼斯·维伦纽瓦"
+  ],
+  "cast": [
+   "艾米·亚当斯",
+   "杰瑞米·雷纳"
+  ],
+  "genres": [
+   "科幻",
+   "剧情"
+  ],
+  "overview": "语言学家学会了外星人的圆形文字，也学会了用另一种方式看时间。",
+  "aliases": [
+   "Arrival"
+  ],
+  "imdbID": "tt2543164",
+  "tmdbID": 329865,
+  "imdb": 7.9,
+  "minutes": 116
+ },
+ {
+  "id": "movie:银翼杀手2049 (2017)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "银翼杀手2049",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "丹尼斯·维伦纽瓦"
+  ],
+  "cast": [
+   "瑞恩·高斯林",
+   "哈里森·福特",
+   "安娜·德·阿玛斯"
+  ],
+  "genres": [
+   "科幻",
+   "剧情"
+  ],
+  "overview": "复制人警探K发现一个本不该存在的秘密，开始怀疑自己是不是那个特别的人。",
+  "aliases": [
+   "Blade Runner 2049"
+  ],
+  "imdbID": "tt1856101",
+  "tmdbID": 335984,
+  "imdb": 8.0,
+  "minutes": 164
+ },
+ {
+  "id": "movie:湮灭 (2018)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "湮灭",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "亚历克斯·嘉兰"
+  ],
+  "cast": [
+   "娜塔莉·波特曼",
+   "奥斯卡·伊萨克"
+  ],
+  "genres": [
+   "科幻",
+   "惊悚"
+  ],
+  "overview": "五个女人走进“闪光”，里面的一切都在互相折射、改写。",
+  "aliases": [
+   "Annihilation"
+  ],
+  "imdbID": "tt2798920",
+  "tmdbID": 300668,
+  "imdb": 6.8,
+  "minutes": 115
+ },
+ {
+  "id": "movie:蝴蝶效应 (2004)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "蝴蝶效应",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "埃里克·布雷斯",
+   "J·麦凯伊·格鲁伯"
+  ],
+  "cast": [
+   "艾什顿·库彻",
+   "艾米·斯马特"
+  ],
+  "genres": [
+   "科幻",
+   "惊悚"
+  ],
+  "overview": "翻开旧日记就能回到过去。每改对一件事，就有别的事坏掉。",
+  "aliases": [
+   "The Butterfly Effect"
+  ],
+  "imdbID": "tt0289879",
+  "tmdbID": 1954,
+  "imdb": 7.6,
+  "minutes": 113
+ },
+ {
+  "id": "movie:彗星来的那一夜 (2013)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "彗星来的那一夜",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "詹姆斯·沃德·布柯特"
+  ],
+  "cast": [
+   "艾米丽·芭尔多尼",
+   "莫瑞·史特林"
+  ],
+  "genres": [
+   "科幻",
+   "悬疑"
+  ],
+  "overview": "彗星掠过的晚上，八个朋友在家吃饭，发现街那头的房子里也坐着他们自己。",
+  "aliases": [
+   "Coherence"
+  ],
+  "imdbID": "tt2866360",
+  "tmdbID": 220289,
+  "imdb": 7.1,
+  "minutes": 89
+ },
+ {
+  "id": "movie:看不见的客人 (2016)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "看不见的客人",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "奥里奥尔·保罗"
+  ],
+  "cast": [
+   "马里奥·卡萨斯",
+   "安娜·瓦格纳"
+  ],
+  "genres": [
+   "悬疑",
+   "犯罪"
+  ],
+  "overview": "企业家醒来，情人死在反锁的房间里。离开庭只剩三小时，律师要他说实话。",
+  "aliases": [
+   "The Invisible Guest"
+  ],
+  "titleFont": "黑体",
+  "imdbID": "tt4857264",
+  "tmdbID": 411088,
+  "imdb": 8.0,
+  "minutes": 107
+ },
+ {
+  "id": "movie:前目的地 (2014)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "前目的地",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "斯派瑞格兄弟"
+  ],
+  "cast": [
+   "伊桑·霍克",
+   "莎拉·斯努克"
+  ],
+  "genres": [
+   "科幻",
+   "悬疑"
+  ],
+  "overview": "时空特工最后一次任务，酒吧里有人给他讲了一个绝对想不到的故事。",
+  "aliases": [
+   "Predestination"
+  ],
+  "imdbID": "tt2397535",
+  "tmdbID": 206487,
+  "imdb": 7.4,
+  "minutes": 98
+ },
+ {
+  "id": "movie:潜水钟与蝴蝶 (2007)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "潜水钟与蝴蝶",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "朱利安·施纳贝尔"
+  ],
+  "cast": [
+   "马修·阿马立克"
+  ],
+  "genres": [
+   "剧情",
+   "传记"
+  ],
+  "overview": "全身瘫痪的主编只剩左眼能动，他用眨眼写完了一本书。",
+  "aliases": [
+   "The Diving Bell and the Butterfly"
+  ],
+  "imdbID": "tt0401383",
+  "tmdbID": 2013,
+  "imdb": 8.0,
+  "minutes": 112
+ },
+ {
+  "id": "movie:午夜巴黎 (2011)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "午夜巴黎",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "伍迪·艾伦"
+  ],
+  "cast": [
+   "欧文·威尔逊",
+   "玛丽昂·歌迪亚"
+  ],
+  "genres": [
+   "喜剧",
+   "奇幻"
+  ],
+  "overview": "午夜钟声一响，编剧吉尔就坐上老爷车，去和海明威、菲茨杰拉德喝酒。",
+  "aliases": [
+   "Midnight in Paris"
+  ],
+  "imdbID": "tt1605783",
+  "tmdbID": 59436,
+  "imdb": 7.6,
+  "minutes": 94
+ },
+ {
+  "id": "movie:夏天的故事 (1996)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "夏天的故事",
+  "year": 1996,
+  "favorite": true,
+  "makers": [
+   "埃里克·侯麦"
+  ],
+  "cast": [
+   "梅尔维尔·珀波",
+   "阿曼达·朗莱"
+  ],
+  "genres": [
+   "爱情",
+   "喜剧"
+  ],
+  "overview": "海边度假的加斯帕，约了三个女孩去同一座岛，一个也不想得罪。",
+  "aliases": [
+   "A Summer's Tale"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt0115940",
+  "tmdbID": 37563,
+  "imdb": 7.6,
+  "minutes": 114
+ },
+ {
+  "id": "movie:曾经 (2007)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "曾经",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "约翰·卡尼"
+  ],
+  "cast": [
+   "格伦·汉塞德",
+   "玛可塔·伊尔格洛娃"
+  ],
+  "genres": [
+   "音乐",
+   "爱情"
+  ],
+  "overview": "都柏林街头，修吸尘器的歌手遇到卖花的捷克女孩，一个星期录完了一张唱片。",
+  "aliases": [
+   "Once"
+  ],
+  "imdbID": "tt0907657",
+  "tmdbID": 5723,
+  "imdb": 7.8,
+  "minutes": 87
+ },
+ {
+  "id": "movie:漂亮女人 (1990)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "漂亮女人",
+  "year": 1990,
+  "favorite": true,
+  "makers": [
+   "盖瑞·马歇尔"
+  ],
+  "cast": [
+   "朱莉娅·罗伯茨",
+   "理查·基尔"
+  ],
+  "genres": [
+   "爱情",
+   "喜剧"
+  ],
+  "overview": "生意人请薇薇安陪他一周，结果先舍不得的是他自己。",
+  "aliases": [
+   "Pretty Woman"
+  ],
+  "imdbID": "tt0100405",
+  "tmdbID": 114,
+  "imdb": 7.1,
+  "minutes": 120
+ },
+ {
+  "id": "movie:着魔 (1981)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "着魔",
+  "year": 1981,
+  "favorite": true,
+  "makers": [
+   "安德烈·祖拉斯基"
+  ],
+  "cast": [
+   "伊莎贝尔·阿佳妮",
+   "山姆·尼尔"
+  ],
+  "genres": [
+   "恐怖",
+   "剧情"
+  ],
+  "overview": "冷战中的柏林，丈夫回家，妻子要走，而她藏着的东西不是人。",
+  "aliases": [
+   "Possession"
+  ],
+  "imdbID": "tt0082933",
+  "tmdbID": 21484,
+  "imdb": 7.2,
+  "minutes": 124
+ },
+ {
+  "id": "movie:火车梦 (2025)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "火车梦",
+  "year": 2025,
+  "favorite": true,
+  "makers": [
+   "克林特·本特利"
+  ],
+  "cast": [
+   "乔尔·埃哲顿",
+   "菲丽希缇·琼斯"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "二十世纪初的伐木工罗伯特，看着森林和铁路改变世界，也看着自己的一生过去。",
+  "aliases": [
+   "Train Dreams"
+  ],
+  "imdbID": "tt29768334",
+  "tmdbID": 1241983,
+  "imdb": 7.5,
+  "minutes": 102
+ },
+ {
+  "id": "movie:华尔街之狼 (2013)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "华尔街之狼",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "马丁·斯科塞斯"
+  ],
+  "cast": [
+   "莱昂纳多·迪卡普里奥",
+   "乔纳·希尔",
+   "玛格特·罗比"
+  ],
+  "genres": [
+   "喜剧",
+   "犯罪"
+  ],
+  "overview": "乔丹卖垃圾股发了大财，钱多到要绑在身上运走，然后一切都来算账。",
+  "aliases": [
+   "The Wolf of Wall Street"
+  ],
+  "imdbID": "tt0993846",
+  "tmdbID": 106646,
+  "imdb": 8.2,
+  "minutes": 180
+ },
+ {
+  "id": "movie:了不起的盖茨比 (2013)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "了不起的盖茨比",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "巴兹·鲁赫曼"
+  ],
+  "cast": [
+   "莱昂纳多·迪卡普里奥",
+   "凯瑞·穆里根",
+   "托比·马奎尔"
+  ],
+  "genres": [
+   "剧情",
+   "爱情"
+  ],
+  "overview": "盖茨比夜夜开宴会，只为等对岸那盏绿灯下的人来一次。",
+  "aliases": [
+   "The Great Gatsby"
+  ],
+  "imdbID": "tt1343092",
+  "tmdbID": 64682,
+  "imdb": 7.2,
+  "minutes": 143
+ },
+ {
+  "id": "movie:血染莎剧场 (1973)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "血染莎剧场",
+  "year": 1973,
+  "favorite": true,
+  "makers": [
+   "道格拉斯·希考克斯"
+  ],
+  "cast": [
+   "文森特·普莱斯",
+   "戴安娜·里格"
+  ],
+  "genres": [
+   "恐怖",
+   "喜剧"
+  ],
+  "overview": "被剧评人毁掉的莎剧演员假死归来，照着莎翁剧本里的死法一个个找上门。",
+  "aliases": [
+   "Theater of Blood"
+  ],
+  "imdbID": "tt0070791",
+  "tmdbID": 28498,
+  "imdb": 7.1,
+  "minutes": 104
+ },
+ {
+  "id": "movie:可怕的菲比斯博士 (1971)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "可怕的菲比斯博士",
+  "year": 1971,
+  "favorite": true,
+  "makers": [
+   "罗伯特·福斯特"
+  ],
+  "cast": [
+   "文森特·普莱斯",
+   "约瑟夫·科顿"
+  ],
+  "genres": [
+   "恐怖"
+  ],
+  "overview": "毁容的菲比斯博士用圣经里的灾祸，向没能救活妻子的医生们复仇。",
+  "aliases": [
+   "The Abominable Dr. Phibes"
+  ],
+  "imdbID": "tt0066740",
+  "tmdbID": 17965,
+  "imdb": 7.0,
+  "minutes": 95
+ },
+ {
+  "id": "movie:加勒比海盗：黑珍珠号的诅咒 (2003)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "加勒比海盗：黑珍珠号的诅咒",
+  "year": 2003,
+  "favorite": true,
+  "makers": [
+   "戈尔·维宾斯基"
+  ],
+  "cast": [
+   "约翰尼·德普",
+   "奥兰多·布鲁姆",
+   "凯拉·奈特莉"
+  ],
+  "genres": [
+   "冒险",
+   "奇幻"
+  ],
+  "overview": "没有船的杰克船长，要从一群月光下会变成骷髅的海盗手里抢回黑珍珠号。",
+  "aliases": [
+   "Pirates of the Caribbean: The Curse of the Black Pearl"
+  ],
+  "imdbID": "tt0325980",
+  "tmdbID": 22,
+  "imdb": 8.1,
+  "minutes": 143
+ },
+ {
+  "id": "movie:头号玩家 (2018)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "头号玩家",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "史蒂文·斯皮尔伯格"
+  ],
+  "cast": [
+   "泰伊·谢里丹",
+   "奥利维亚·库克"
+  ],
+  "genres": [
+   "科幻",
+   "冒险"
+  ],
+  "overview": "现实太糟，所有人都躲进“绿洲”。创始人死后，留下了三把钥匙和一个彩蛋。",
+  "aliases": [
+   "Ready Player One"
+  ],
+  "imdbID": "tt1677720",
+  "tmdbID": 333339,
+  "imdb": 7.4,
+  "minutes": 140
+ },
+ {
+  "id": "movie:速度与激情3：东京漂移 (2006)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "速度与激情3：东京漂移",
+  "year": 2006,
+  "favorite": true,
+  "makers": [
+   "林诣彬"
+  ],
+  "cast": [
+   "卢卡斯·布莱克",
+   "姜成镐",
+   "北川景子"
+  ],
+  "genres": [
+   "动作"
+  ],
+  "overview": "惹了祸的美国高中生被送到东京，在停车场里从零开始学漂移。",
+  "aliases": [
+   "The Fast and the Furious: Tokyo Drift"
+  ],
+  "imdbID": "tt0463985",
+  "tmdbID": 9615,
+  "imdb": 6.1,
+  "minutes": 104
+ },
+ {
+  "id": "movie:哈利·波特与魔法石 (2001)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "哈利·波特与魔法石",
+  "year": 2001,
+  "favorite": true,
+  "makers": [
+   "克里斯·哥伦布"
+  ],
+  "cast": [
+   "丹尼尔·雷德克里夫",
+   "艾玛·沃森",
+   "鲁伯特·格林特"
+  ],
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "住在楼梯间的男孩收到一封猫头鹰送来的信：你是个巫师，哈利。",
+  "aliases": [
+   "Harry Potter and the Sorcerer's Stone"
+  ],
+  "imdbID": "tt0241527",
+  "tmdbID": 671,
+  "imdb": 7.7,
+  "minutes": 152
+ },
+ {
+  "id": "movie:哈利·波特与阿兹卡班的囚徒 (2004)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "哈利·波特与阿兹卡班的囚徒",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "阿方索·卡隆"
+  ],
+  "cast": [
+   "丹尼尔·雷德克里夫",
+   "艾玛·沃森",
+   "加里·奥德曼"
+  ],
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "小天狼星越狱了，摄魂怪来到霍格沃茨。哈利学会了召唤守护神。",
+  "aliases": [
+   "Harry Potter and the Prisoner of Azkaban"
+  ],
+  "imdbID": "tt0304141",
+  "tmdbID": 673,
+  "imdb": 7.9,
+  "minutes": 141
+ },
+ {
+  "id": "movie:蜘蛛侠：英雄归来 (2017)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "蜘蛛侠：英雄归来",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "乔·沃茨"
+  ],
+  "cast": [
+   "汤姆·赫兰德",
+   "迈克尔·基顿",
+   "小罗伯特·唐尼"
+  ],
+  "genres": [
+   "动作",
+   "科幻"
+  ],
+  "overview": "十五岁的彼得想证明自己配得上钢铁侠给的战衣，先得过完高中这一关。",
+  "aliases": [
+   "Spider-Man: Homecoming"
+  ],
+  "imdbID": "tt2250912",
+  "tmdbID": 315635,
+  "imdb": 7.4,
+  "minutes": 133
+ },
+ {
+  "id": "movie:蜘蛛侠：崭新之日 (2026)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "蜘蛛侠：崭新之日",
+  "year": 2026,
+  "favorite": true,
+  "makers": [
+   "德斯汀·克里顿"
+  ],
+  "cast": [
+   "汤姆·赫兰德",
+   "赞达亚"
+  ],
+  "genres": [
+   "动作",
+   "科幻"
+  ],
+  "overview": "全世界都忘了彼得·帕克之后，他一个人继续当纽约的蜘蛛侠。",
+  "aliases": [
+   "Spider-Man: Brand New Day"
+  ],
+  "imdbID": "tt22084616",
+  "tmdbID": 969681,
+  "imdb": 8.0,
+  "minutes": 145
+ },
+ {
+  "id": "movie:蜘蛛侠：纵横宇宙 (2023)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "蜘蛛侠：纵横宇宙",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "乔伊姆·多斯·桑托斯",
+   "凯普·鲍尔斯",
+   "贾斯汀·K·汤普森"
+  ],
+  "cast": [
+   "沙梅克·摩尔",
+   "海莉·斯坦菲尔德"
+  ],
+  "genres": [
+   "动画",
+   "动作"
+  ],
+  "overview": "所有宇宙的蜘蛛侠都告诉迈尔斯命运不能改。他说，我偏要自己来写。",
+  "aliases": [
+   "Spider-Man: Across the Spider-Verse"
+  ],
+  "imdbID": "tt9362722",
+  "tmdbID": 569094,
+  "imdb": 8.5,
+  "minutes": 140
+ },
+ {
+  "id": "movie:复仇者联盟4：终局之战 (2019)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "复仇者联盟4：终局之战",
+  "year": 2019,
+  "favorite": true,
+  "makers": [
+   "安东尼·罗素",
+   "乔·罗素"
+  ],
+  "cast": [
+   "小罗伯特·唐尼",
+   "克里斯·埃文斯",
+   "斯嘉丽·约翰逊"
+  ],
+  "genres": [
+   "动作",
+   "科幻"
+  ],
+  "overview": "灭霸打了响指之后，剩下的人只有一次机会，把所有人带回来。爱你三千遍。",
+  "aliases": [
+   "Avengers: Endgame"
+  ],
+  "imdbID": "tt4154796",
+  "tmdbID": 299534,
+  "imdb": 8.4,
+  "minutes": 181
+ },
+ {
+  "id": "movie:14座高峰：一切皆有可能 (2021)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "14座高峰：一切皆有可能",
+  "year": 2021,
+  "favorite": true,
+  "makers": [
+   "托奎尔·琼斯"
+  ],
+  "cast": [
+   "尼尔马尔·普尔加"
+  ],
+  "genres": [
+   "纪录片"
+  ],
+  "overview": "尼泊尔登山者尼姆斯，要在七个月内登顶全部十四座八千米高峰。",
+  "aliases": [
+   "14 Peaks: Nothing Is Impossible"
+  ],
+  "imdbID": "tt14079374",
+  "tmdbID": 890825,
+  "imdb": 7.7,
+  "minutes": 101
+ },
+ {
+  "id": "movie:教父 (1972)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "教父",
+  "year": 1972,
+  "favorite": false,
+  "makers": [
+   "弗朗西斯·福特·科波拉"
+  ],
+  "cast": [
+   "马龙·白兰度",
+   "阿尔·帕西诺"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "最不想沾家族生意的小儿子迈克，最后关上了那扇门。",
+  "aliases": [
+   "The Godfather"
+  ],
+  "imdbID": "tt0068646",
+  "tmdbID": 238,
+  "imdb": 9.2,
+  "minutes": 175
+ },
+ {
+  "id": "movie:肖申克的救赎 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "肖申克的救赎",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "弗兰克·德拉邦特"
+  ],
+  "cast": [
+   "蒂姆·罗宾斯",
+   "摩根·弗里曼"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "银行家安迪用一把小石锤和将近二十年时间，把希望凿了出来。",
+  "aliases": [
+   "The Shawshank Redemption"
+  ],
+  "imdbID": "tt0111161",
+  "tmdbID": 278,
+  "imdb": 9.3,
+  "minutes": 142
+ },
+ {
+  "id": "movie:这个杀手不太冷 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "这个杀手不太冷",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "吕克·贝松"
+  ],
+  "cast": [
+   "让·雷诺",
+   "娜塔莉·波特曼",
+   "加里·奥德曼"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "只喝牛奶、养一盆植物的杀手，给隔壁的小女孩开了门。",
+  "aliases": [
+   "Léon: The Professional"
+  ],
+  "imdbID": "tt0110413",
+  "tmdbID": 101,
+  "imdb": 8.5,
+  "minutes": 111
+ },
+ {
+  "id": "movie:楚门的世界 (1998)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "楚门的世界",
+  "year": 1998,
+  "favorite": false,
+  "makers": [
+   "彼得·威尔"
+  ],
+  "cast": [
+   "金·凯瑞",
+   "艾德·哈里斯"
+  ],
+  "genres": [
+   "剧情",
+   "科幻"
+  ],
+  "overview": "楚门三十岁才发现，整个小镇都是摄影棚。假如再也见不到你，祝你早安、午安、晚安。",
+  "aliases": [
+   "The Truman Show"
+  ],
+  "imdbID": "tt0120382",
+  "tmdbID": 37165,
+  "imdb": 8.2,
+  "minutes": 103
+ },
+ {
+  "id": "movie:天堂电影院 (1988)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "天堂电影院",
+  "year": 1988,
+  "favorite": false,
+  "makers": [
+   "朱塞佩·托纳多雷"
+  ],
+  "cast": [
+   "菲利普·努瓦雷",
+   "萨瓦特利·卡西欧"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "西西里小镇的放映员教会了多多放电影，然后叫他走，别回头。",
+  "aliases": [
+   "Cinema Paradiso"
+  ],
+  "imdbID": "tt0095765",
+  "tmdbID": 11216,
+  "imdb": 8.5,
+  "minutes": 124
+ },
+ {
+  "id": "movie:爱在黎明破晓前 (1995)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "爱在黎明破晓前",
+  "year": 1995,
+  "favorite": false,
+  "makers": [
+   "理查德·林克莱特"
+  ],
+  "cast": [
+   "伊桑·霍克",
+   "朱莉·德尔佩"
+  ],
+  "genres": [
+   "爱情"
+  ],
+  "overview": "火车上聊得来的两个陌生人决定在维也纳下车，一直走到天亮。",
+  "aliases": [
+   "Before Sunrise"
+  ],
+  "imdbID": "tt0112471",
+  "tmdbID": 76,
+  "imdb": 8.1,
+  "minutes": 101
+ },
+ {
+  "id": "movie:海上钢琴师 (1998)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "海上钢琴师",
+  "year": 1998,
+  "favorite": false,
+  "makers": [
+   "朱塞佩·托纳多雷"
+  ],
+  "cast": [
+   "蒂姆·罗斯",
+   "普路特·泰勒·文斯"
+  ],
+  "genres": [
+   "剧情",
+   "音乐"
+  ],
+  "overview": "生在船上的天才，一生没有踏上陆地。琴键有尽头，城市没有。",
+  "aliases": [
+   "The Legend of 1900"
+  ],
+  "imdbID": "tt0120731",
+  "tmdbID": 10376,
+  "imdb": 8.0,
+  "minutes": 170
+ },
+ {
+  "id": "movie:阿甘正传 (1994)",
+  "kind": "movie",
+  "category": "电影",
+  "group": "欧美电影",
+  "title": "阿甘正传",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "罗伯特·泽米吉斯"
+  ],
+  "cast": [
+   "汤姆·汉克斯",
+   "罗宾·怀特"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "阿甘一直在跑，跑过了半部美国史，也一直在等珍妮。",
+  "aliases": [
+   "Forrest Gump"
+  ],
+  "imdbID": "tt0109830",
+  "tmdbID": 13,
+  "imdb": 8.8,
+  "minutes": 142
+ },
+ {
+  "id": "tv:悠长假期 (1996)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "悠长假期",
+  "year": 1996,
+  "favorite": true,
+  "makers": [
+   "北川悦吏子"
+  ],
+  "cast": [
+   "木村拓哉",
+   "山口智子",
+   "松隆子"
+  ],
+  "genres": [
+   "爱情",
+   "剧情"
+  ],
+  "overview": "婚礼当天被新郎放了鸽子的模特，跑到他的室友、失意的钢琴老师濑名家住了下来。",
+  "aliases": [
+   "Long Vacation"
+  ],
+  "imdbID": "tt0116910",
+  "tmdbID": 6100,
+  "imdb": 8.2,
+  "minutes": 45
+ },
+ {
+  "id": "tv:我存在的时间 (2014)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "我存在的时间",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "桥部敦子"
+  ],
+  "cast": [
+   "三浦春马",
+   "多部未华子"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "刚找到工作的拓人得知自己患了ALS，开始认真想剩下的时间该怎么活。",
+  "aliases": [
+   "The Hours of My Life"
+  ],
+  "titleFont": "翩翩体",
+  "imdbID": "tt3329352",
+  "tmdbID": 68183,
+  "imdb": 8.1,
+  "minutes": 54
+ },
+ {
+  "id": "tv:住宅区的两人 (2024)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "住宅区的两人",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "吉田纪子"
+  ],
+  "cast": [
+   "小泉今日子",
+   "小林聪美"
+  ],
+  "genres": [
+   "剧情",
+   "喜剧"
+  ],
+  "overview": "从小一起长大的两个五十多岁的女人，在老旧住宅区里吃饭、拌嘴、互相照应。",
+  "aliases": [
+   "The Two in a Housing Complex"
+  ],
+  "imdbID": "tt33310310",
+  "tmdbID": 255316,
+  "imdb": 7.8,
+  "minutes": 49
+ },
+ {
+  "id": "tv:重启人生 (2023)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "重启人生",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "笨蛋节奏"
+  ],
+  "cast": [
+   "安藤樱",
+   "夏帆",
+   "木南晴夏"
+  ],
+  "genres": [
+   "喜剧",
+   "奇幻"
+  ],
+  "overview": "意外去世的麻美下辈子要当食蚁兽。她不愿意，于是一遍遍重来，攒功德。",
+  "aliases": [
+   "Rebooting"
+  ],
+  "imdbID": "tt26134148",
+  "tmdbID": 215197,
+  "imdb": 8.5,
+  "minutes": 45
+ },
+ {
+  "id": "tv:铁证悬案：真实之门 (2016)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "铁证悬案：真实之门",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "波多野贵文"
+  ],
+  "cast": [
+   "吉田羊",
+   "永山绚斗",
+   "三浦友和"
+  ],
+  "genres": [
+   "犯罪",
+   "悬疑"
+  ],
+  "overview": "神奈川县警的女刑警石川百合，带队重开一桩桩被遗忘的旧案。",
+  "aliases": [
+   "Cold Case: Door of Truth",
+   "Cold Case: Shinjitsu no Tobira"
+  ],
+  "imdbID": "tt5653750",
+  "tmdbID": 69463,
+  "imdb": 7.1,
+  "minutes": 60
+ },
+ {
+  "id": "tv:东京爱情故事 (1991)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "东京爱情故事",
+  "year": 1991,
+  "favorite": false,
+  "makers": [
+   "坂元裕二"
+  ],
+  "cast": [
+   "铃木保奈美",
+   "织田裕二",
+   "江口洋介"
+  ],
+  "genres": [
+   "爱情"
+  ],
+  "overview": "赤名莉香笑着说：丸子，我们来恋爱吧。",
+  "aliases": [
+   "Tokyo Love Story"
+  ],
+  "imdbID": "tt0206518",
+  "tmdbID": 16069,
+  "imdb": 8.3,
+  "minutes": 45
+ },
+ {
+  "id": "tv:四重奏 (2017)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "四重奏",
+  "year": 2017,
+  "favorite": false,
+  "makers": [
+   "坂元裕二"
+  ],
+  "cast": [
+   "松隆子",
+   "满岛光",
+   "高桥一生",
+   "松田龙平"
+  ],
+  "genres": [
+   "剧情",
+   "悬疑"
+  ],
+  "overview": "四个业余演奏者在轻井泽合住组团，每个人都在单恋，也都说了谎。",
+  "aliases": [
+   "Quartet"
+  ],
+  "titleFont": "仿宋",
+  "imdbID": "tt6287398",
+  "tmdbID": 69857,
+  "imdb": 7.8,
+  "minutes": 45
+ },
+ {
+  "id": "tv:孤独的美食家 (2012)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "孤独的美食家",
+  "year": 2012,
+  "favorite": false,
+  "makers": [
+   "久住昌之",
+   "谷口治郎"
+  ],
+  "cast": [
+   "松重丰"
+  ],
+  "genres": [
+   "生活",
+   "美食"
+  ],
+  "overview": "跑业务的五郎，忙完总会突然停下来：肚子，饿了。",
+  "aliases": [
+   "The Solitary Gourmet"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt2146543",
+  "tmdbID": 55582,
+  "imdb": 8.1,
+  "minutes": 36
+ },
+ {
+  "id": "tv:半泽直树 (2013)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "日剧",
+  "title": "半泽直树",
+  "year": 2013,
+  "favorite": false,
+  "makers": [
+   "池井户润"
+  ],
+  "cast": [
+   "堺雅人",
+   "香川照之",
+   "上户彩"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "银行职员半泽直树的信条：以牙还牙，加倍奉还。",
+  "aliases": [
+   "Hanzawa Naoki"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt2930136",
+  "tmdbID": 55925,
+  "imdb": 8.4,
+  "minutes": 56
+ },
+ {
+  "id": "tv:治愈者 (2014)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "韩剧",
+  "title": "治愈者",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "宋智娜"
+  ],
+  "cast": [
+   "池昌旭",
+   "朴敏英",
+   "刘智泰"
+  ],
+  "genres": [
+   "动作",
+   "爱情"
+  ],
+  "overview": "代号Healer的夜间跑腿人接了一单，要去接近一个小报记者，才发现父辈的旧事连着他们。",
+  "aliases": [
+   "Healer"
+  ],
+  "imdbID": "tt4284216",
+  "tmdbID": 61670,
+  "imdb": 8.4,
+  "minutes": 62
+ },
+ {
+  "id": "tv:对不起，我爱你 (2004)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "韩剧",
+  "title": "对不起，我爱你",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "李庆熙"
+  ],
+  "cast": [
+   "苏志燮",
+   "林秀晶"
+  ],
+  "genres": [
+   "爱情",
+   "剧情"
+  ],
+  "overview": "脑袋里留着子弹的武赫回到韩国找生母，爱上了唯一对他好的人。",
+  "aliases": [
+   "I'm Sorry, I Love You"
+  ],
+  "imdbID": "tt0468618",
+  "tmdbID": 2265,
+  "imdb": 8.3,
+  "minutes": 60
+ },
+ {
+  "id": "tv:请回答1988 (2015)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "韩剧",
+  "title": "请回答1988",
+  "year": 2015,
+  "favorite": false,
+  "makers": [
+   "申源浩",
+   "李祐汀"
+  ],
+  "cast": [
+   "李惠利",
+   "朴宝剑",
+   "柳俊烈"
+  ],
+  "genres": [
+   "剧情",
+   "家庭"
+  ],
+  "overview": "双门洞的五个孩子和他们的爸妈，一条胡同里的吃饭、吵架和暗恋。",
+  "aliases": [
+   "Reply 1988"
+  ],
+  "imdbID": "tt5182866",
+  "tmdbID": 64010,
+  "imdb": 9.0,
+  "minutes": 95
+ },
+ {
+  "id": "tv:甄嬛传 (2011)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "甄嬛传",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "郑晓龙",
+   "流潋紫"
+  ],
+  "cast": [
+   "孙俪",
+   "陈建斌",
+   "蔡少芬"
+  ],
+  "genres": [
+   "古装",
+   "剧情"
+  ],
+  "overview": "甄嬛入宫时只想避开争斗，最后坐到了最高处，身边的人都不在了。",
+  "aliases": [
+   "Empresses in the Palace"
+  ],
+  "titleFont": "隶书",
+  "titleColor": "#F0CC66",
+  "imdbID": "tt2374683",
+  "tmdbID": 50878,
+  "imdb": 8.5,
+  "minutes": 90
+ },
+ {
+  "id": "tv:我的阿勒泰 (2024)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "我的阿勒泰",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "滕丛丛"
+  ],
+  "cast": [
+   "马伊琍",
+   "周依然",
+   "于适"
+  ],
+  "genres": [
+   "剧情",
+   "生活"
+  ],
+  "overview": "想当作家的文秀回到阿勒泰，和开小卖部的妈妈一起，去爱，去生活，去受伤。",
+  "aliases": [
+   "To the Wonder"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt27931200",
+  "tmdbID": 253747,
+  "imdb": 8.1,
+  "minutes": 45
+ },
+ {
+  "id": "tv:去有风的地方 (2023)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "去有风的地方",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "丁梓光",
+   "水阡墨"
+  ],
+  "cast": [
+   "刘亦菲",
+   "李现"
+  ],
+  "genres": [
+   "爱情",
+   "生活"
+  ],
+  "overview": "辞了职的许红豆去大理云苗村住三个月，慢慢把自己养了回来。",
+  "aliases": [
+   "Meet Yourself"
+  ],
+  "titleFont": "翩翩体",
+  "imdbID": "tt21233692",
+  "tmdbID": 216424,
+  "imdb": 8.2,
+  "minutes": 46
+ },
+ {
+  "id": "tv:神话 (2010)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "神话",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "蒋家骏"
+  ],
+  "cast": [
+   "胡歌",
+   "白冰",
+   "张世"
+  ],
+  "genres": [
+   "古装",
+   "奇幻"
+  ],
+  "overview": "小川被一只古盒送回秦朝，从厨子做到了大将军。",
+  "aliases": [
+   "The Myth"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt1682640",
+  "tmdbID": 79276,
+  "imdb": 7.0,
+  "minutes": 46
+ },
+ {
+  "id": "tv:过把瘾 (1994)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "过把瘾",
+  "year": 1994,
+  "favorite": true,
+  "makers": [
+   "赵宝刚"
+  ],
+  "cast": [
+   "王志文",
+   "江珊"
+  ],
+  "genres": [
+   "爱情",
+   "剧情"
+  ],
+  "overview": "方言和杜梅结了婚，爱得太用力，吵得也太用力。",
+  "aliases": [
+   "A Sentimental Story",
+   "Guo Ba Yin"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt1340810",
+  "tmdbID": 86471,
+  "imdb": 7.7,
+  "minutes": 46
+ },
+ {
+  "id": "tv:大秦帝国之裂变 (2009)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "大秦帝国之裂变",
+  "year": 2009,
+  "favorite": true,
+  "makers": [
+   "黄健中",
+   "延艺"
+  ],
+  "cast": [
+   "侯勇",
+   "王志飞",
+   "高圆圆"
+  ],
+  "genres": [
+   "历史"
+  ],
+  "overview": "弱小的秦国等来了卫鞅，徙木立信，从此一步步走向天下。",
+  "aliases": [
+   "The Qin Empire"
+  ],
+  "titleFont": "隶书",
+  "titleColor": "#D9BE8C",
+  "imdbID": "tt5293462",
+  "tmdbID": 32231,
+  "imdb": 8.0,
+  "minutes": 45
+ },
+ {
+  "id": "tv:济公 (1985)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "济公",
+  "year": 1985,
+  "favorite": true,
+  "makers": [
+   "张戈"
+  ],
+  "cast": [
+   "游本昌",
+   "吕凉"
+  ],
+  "genres": [
+   "古装",
+   "奇幻"
+  ],
+  "overview": "鞋儿破，帽儿破，身上的袈裟破。哪里有不平，哪里有他。",
+  "aliases": [
+   "Ji Gong"
+  ],
+  "titleFont": "行楷",
+  "titleColor": "#F2D16B",
+  "imdbID": "tt4747410",
+  "tmdbID": 87242,
+  "imdb": 7.6,
+  "minutes": 45
+ },
+ {
+  "id": "tv:火蓝刀锋 (2012)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "火蓝刀锋",
+  "year": 2012,
+  "favorite": true,
+  "makers": [
+   "赵宝刚"
+  ],
+  "cast": [
+   "杨志刚",
+   "陆鹏"
+  ],
+  "genres": [
+   "军旅"
+  ],
+  "overview": "渔民子弟蒋小鱼嘴上只想退伍，却一路练成了海军陆战队的兽营尖兵。",
+  "aliases": [
+   "Fire Blue Blade"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt28221398",
+  "tmdbID": 105648,
+  "imdb": 7.1
+ },
+ {
+  "id": "tv:西游记 (1986)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "西游记",
+  "year": 1986,
+  "favorite": false,
+  "makers": [
+   "杨洁"
+  ],
+  "cast": [
+   "六小龄童",
+   "迟重瑞",
+   "马德华",
+   "闫怀礼"
+  ],
+  "genres": [
+   "古装",
+   "奇幻"
+  ],
+  "overview": "师徒四人去西天取经，一走就是我们的整个童年。",
+  "aliases": [
+   "Journey to the West"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt1163129",
+  "tmdbID": 13923,
+  "imdb": 8.7,
+  "minutes": 45
+ },
+ {
+  "id": "tv:潜伏 (2009)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "国产剧",
+  "title": "潜伏",
+  "year": 2009,
+  "favorite": false,
+  "makers": [
+   "姜伟",
+   "付玮"
+  ],
+  "cast": [
+   "孙红雷",
+   "姚晨",
+   "沈傲君",
+   "祖峰"
+  ],
+  "genres": [
+   "谍战",
+   "剧情"
+  ],
+  "overview": "余则成潜伏在军统天津站，组织派来的假妻子翠平，却是个只会打枪的游击队长。",
+  "aliases": [
+   "Lurk"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt1430751",
+  "tmdbID": 21712,
+  "imdb": 8.5,
+  "minutes": 40
+ },
+ {
+  "id": "tv:黑道家族 (1999)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "黑道家族",
+  "year": 1999,
+  "favorite": true,
+  "makers": [
+   "大卫·切斯"
+  ],
+  "cast": [
+   "詹姆斯·甘多菲尼",
+   "伊迪·法可"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "新泽西的黑帮老大托尼·瑟普拉诺因为恐慌发作，走进了心理医生的办公室。",
+  "aliases": [
+   "The Sopranos"
+  ],
+  "imdbID": "tt0141842",
+  "tmdbID": 1398,
+  "imdb": 9.2,
+  "minutes": 54
+ },
+ {
+  "id": "tv:火线 (2002)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "火线",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "大卫·西蒙"
+  ],
+  "cast": [
+   "多米尼克·韦斯特",
+   "伊德里斯·艾尔巴"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "巴尔的摩的警察、毒贩、码头、学校和报社，一季一层，剖开一座城市。",
+  "aliases": [
+   "The Wire"
+  ],
+  "imdbID": "tt0306414",
+  "tmdbID": 1438,
+  "imdb": 9.3,
+  "minutes": 59
+ },
+ {
+  "id": "tv:绝命毒师 (2008)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "绝命毒师",
+  "year": 2008,
+  "favorite": true,
+  "makers": [
+   "文斯·吉里根"
+  ],
+  "cast": [
+   "布莱恩·科兰斯顿",
+   "亚伦·保尔"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "得了肺癌的化学老师说，做毒品是为了家人。",
+  "aliases": [
+   "Breaking Bad"
+  ],
+  "imdbID": "tt0903747",
+  "tmdbID": 1396,
+  "imdb": 9.5,
+  "minutes": 49
+ },
+ {
+  "id": "tv:风骚律师 (2015)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "风骚律师",
+  "year": 2015,
+  "favorite": true,
+  "makers": [
+   "文斯·吉里根",
+   "彼得·古德"
+  ],
+  "cast": [
+   "鲍勃·奥登科克",
+   "蕾亚·塞洪"
+  ],
+  "genres": [
+   "犯罪",
+   "剧情"
+  ],
+  "overview": "在成为索尔之前，他叫吉米，是个很会说话、也真想做好人的小律师。",
+  "aliases": [
+   "Better Call Saul"
+  ],
+  "imdbID": "tt3032476",
+  "tmdbID": 60059,
+  "imdb": 9.0,
+  "minutes": 50
+ },
+ {
+  "id": "tv:哈利·波特 (2026)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "哈利·波特",
+  "year": 2026,
+  "favorite": true,
+  "makers": [
+   "弗兰切丝卡·加德纳"
+  ],
+  "cast": [
+   "多米尼克·麦克劳克林",
+   "阿拉贝拉·斯坦顿",
+   "阿拉斯泰尔·斯托特"
+  ],
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "十一岁的哈利离开楼梯下的储物间，坐上开往霍格沃茨的列车。",
+  "aliases": [
+   "Harry Potter"
+  ],
+  "imdbID": "tt13918446",
+  "tmdbID": 224377,
+  "minutes": 61
+ },
+ {
+  "id": "tv:神探夏洛克 (2010)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "神探夏洛克",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "史蒂文·莫法特",
+   "马克·加蒂斯"
+  ],
+  "cast": [
+   "本尼迪克特·康伯巴奇",
+   "马丁·弗瑞曼"
+  ],
+  "genres": [
+   "犯罪",
+   "悬疑"
+  ],
+  "overview": "二十一世纪的贝克街221B，高功能反社会的侦探和刚从战场回来的军医合租。",
+  "aliases": [
+   "Sherlock"
+  ],
+  "imdbID": "tt1475582",
+  "tmdbID": 19885,
+  "imdb": 9.0,
+  "minutes": 88
+ },
+ {
+  "id": "tv:权力的游戏 (2011)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "权力的游戏",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "大卫·贝尼奥夫",
+   "D·B·威斯"
+  ],
+  "cast": [
+   "艾米莉亚·克拉克",
+   "基特·哈灵顿",
+   "麦茜·威廉姆斯"
+  ],
+  "genres": [
+   "奇幻",
+   "剧情"
+  ],
+  "overview": "凛冬将至。七国争着坐铁王座，长城外面的东西正在往南走。",
+  "aliases": [
+   "Game of Thrones"
+  ],
+  "imdbID": "tt0944947",
+  "tmdbID": 1399,
+  "imdb": 9.2,
+  "minutes": 57
+ },
+ {
+  "id": "tv:怪奇物语 (2016)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "怪奇物语",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "达菲兄弟"
+  ],
+  "cast": [
+   "米莉·波比·布朗",
+   "菲恩·伍法德",
+   "大卫·哈伯"
+  ],
+  "genres": [
+   "科幻",
+   "恐怖"
+  ],
+  "overview": "八十年代的小镇，威尔不见了，伙伴们在树林里遇到一个剃着光头的女孩。",
+  "aliases": [
+   "Stranger Things"
+  ],
+  "imdbID": "tt4574334",
+  "tmdbID": 66732,
+  "imdb": 8.6,
+  "minutes": 65
+ },
+ {
+  "id": "tv:生活大爆炸 (2007)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "生活大爆炸",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "查克·洛尔",
+   "比尔·普拉迪"
+  ],
+  "cast": [
+   "吉姆·帕森斯",
+   "约翰尼·盖尔克奇",
+   "卡蕾·措科"
+  ],
+  "genres": [
+   "喜剧"
+  ],
+  "overview": "两个物理学家的对门，搬来了想当演员的佩妮。",
+  "aliases": [
+   "The Big Bang Theory"
+  ],
+  "imdbID": "tt0898266",
+  "tmdbID": 1418,
+  "imdb": 8.1,
+  "minutes": 25
+ },
+ {
+  "id": "tv:我的天才女友 (2018)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "我的天才女友",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "萨维里奥·科斯坦佐"
+  ],
+  "cast": [
+   "玛格丽塔·马祖可",
+   "盖娅·吉拉切"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "那不勒斯的穷街区里，埃莱娜和莉拉用一辈子互相追赶，互相照见。",
+  "aliases": [
+   "My Brilliant Friend"
+  ],
+  "imdbID": "tt7278862",
+  "tmdbID": 78154,
+  "imdb": 8.6,
+  "minutes": 56
+ },
+ {
+  "id": "tv:奥丽芙·基特里奇 (2014)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "奥丽芙·基特里奇",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "丽莎·查罗登科"
+  ],
+  "cast": [
+   "弗兰西斯·麦克多蒙德",
+   "理查德·詹金斯"
+  ],
+  "genres": [
+   "剧情"
+  ],
+  "overview": "缅因州小镇的退休数学老师，嘴很硬，日子很长，慈悲都是锋利的。",
+  "aliases": [
+   "Olive Kitteridge"
+  ],
+  "imdbID": "tt3012698",
+  "tmdbID": 276842,
+  "imdb": 8.2,
+  "minutes": 59
+ },
+ {
+  "id": "tv:皮囊 (2007)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "皮囊",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "布莱恩·埃斯利",
+   "杰米·布里坦"
+  ],
+  "cast": [
+   "卡雅·斯考达里奥",
+   "尼古拉斯·霍尔特"
+  ],
+  "genres": [
+   "剧情",
+   "青春"
+  ],
+  "overview": "布里斯托的一群高中生，派对、药、性和孤独，每两年换一批人长大。",
+  "aliases": [
+   "Skins"
+  ],
+  "imdbID": "tt0840196",
+  "tmdbID": 900,
+  "imdb": 8.2,
+  "minutes": 1
+ },
+ {
+  "id": "tv:怪胎与书呆 (1999)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "怪胎与书呆",
+  "year": 1999,
+  "favorite": true,
+  "makers": [
+   "保罗·费格",
+   "贾德·阿帕图"
+  ],
+  "cast": [
+   "琳达·卡德里尼",
+   "詹姆斯·弗兰科",
+   "塞斯·罗根"
+  ],
+  "genres": [
+   "喜剧",
+   "剧情"
+  ],
+  "overview": "1980年的密歇根高中，好学生琳赛穿上军装外套，坐到了怪胎那一桌。",
+  "aliases": [
+   "Freaks and Geeks"
+  ],
+  "imdbID": "tt0193676",
+  "tmdbID": 2382,
+  "imdb": 8.7,
+  "minutes": 44
+ },
+ {
+  "id": "tv:行尸走肉 (2010)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "行尸走肉",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "弗兰克·德拉邦特"
+  ],
+  "cast": [
+   "安德鲁·林肯",
+   "史蒂文·元",
+   "诺曼·瑞杜斯"
+  ],
+  "genres": [
+   "恐怖",
+   "剧情"
+  ],
+  "overview": "警长瑞克从昏迷中醒来，世界已经归了行尸，活人比它们更难对付。",
+  "aliases": [
+   "The Walking Dead"
+  ],
+  "imdbID": "tt1520211",
+  "tmdbID": 1402,
+  "imdb": 8.1,
+  "minutes": 46
+ },
+ {
+  "id": "tv:人生切割术 (2022)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "人生切割术",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "丹·埃里克森"
+  ],
+  "cast": [
+   "亚当·斯科特",
+   "布里特·洛厄尔"
+  ],
+  "genres": [
+   "科幻",
+   "悬疑"
+  ],
+  "overview": "做了手术，上班的你不认识下班的你。只有一个问题：上班的那个你同意吗？",
+  "aliases": [
+   "Severance"
+  ],
+  "imdbID": "tt11280740",
+  "tmdbID": 95396,
+  "imdb": 8.6,
+  "minutes": 49
+ },
+ {
+  "id": "tv:流人 (2022)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "流人",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "威尔·史密斯"
+  ],
+  "cast": [
+   "加里·奥德曼",
+   "杰克·劳登"
+  ],
+  "genres": [
+   "谍战",
+   "惊悚"
+  ],
+  "overview": "犯了错的特工都被扔进泥沼屋，由又脏又毒舌的杰克逊·兰姆管着。",
+  "aliases": [
+   "Slow Horses"
+  ],
+  "imdbID": "tt5875444",
+  "tmdbID": 95480,
+  "imdb": 8.4,
+  "minutes": 46
+ },
+ {
+  "id": "tv:地堡 (2023)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "地堡",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "格拉汉姆·约斯特"
+  ],
+  "cast": [
+   "丽贝卡·弗格森",
+   "蒂姆·罗宾斯"
+  ],
+  "genres": [
+   "科幻",
+   "悬疑"
+  ],
+  "overview": "一万人住在地下一百多层，没人知道是谁建的，也没人能问外面是什么样。",
+  "aliases": [
+   "Silo"
+  ],
+  "imdbID": "tt14688458",
+  "tmdbID": 125988,
+  "imdb": 8.1,
+  "minutes": 51
+ },
+ {
+  "id": "tv:为全人类 (2019)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "为全人类",
+  "year": 2019,
+  "favorite": true,
+  "makers": [
+   "罗纳德·D·摩尔"
+  ],
+  "cast": [
+   "乔尔·金纳曼",
+   "莱恩·施密特"
+  ],
+  "genres": [
+   "科幻",
+   "剧情"
+  ],
+  "overview": "如果第一个登上月球的是苏联人，太空竞赛就永远不会停。",
+  "aliases": [
+   "For All Mankind"
+  ],
+  "imdbID": "tt7772588",
+  "tmdbID": 87917,
+  "imdb": 8.1,
+  "minutes": 59
+ },
+ {
+  "id": "tv:高智商潜能 (2021)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "高智商潜能",
+  "year": 2021,
+  "favorite": true,
+  "makers": [
+   "斯特凡·卡利耶"
+  ],
+  "cast": [
+   "奥黛丽·弗洛",
+   "梅迪·内布"
+  ],
+  "genres": [
+   "喜剧",
+   "犯罪"
+  ],
+  "overview": "智商160的清洁工莫甘在警局擦桌子时顺手破了案，从此成了警方顾问。",
+  "aliases": [
+   "HIP: High Intellectual Potential"
+  ],
+  "imdbID": "tt14060708",
+  "tmdbID": 112738,
+  "imdb": 7.6,
+  "minutes": 56
+ },
+ {
+  "id": "tv:百年孤独 (2024)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "百年孤独",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "亚历克斯·加西亚·洛佩兹",
+   "劳拉·莫拉"
+  ],
+  "cast": [
+   "克劳迪奥·卡塔诺",
+   "玛丽达·索托"
+  ],
+  "genres": [
+   "剧情",
+   "奇幻"
+  ],
+  "overview": "布恩迪亚一家在沼泽地里建起马孔多，此后七代人反复活着同一种孤独。",
+  "aliases": [
+   "One Hundred Years of Solitude"
+  ],
+  "imdbID": "tt9892936",
+  "tmdbID": 207333,
+  "imdb": 8.3,
+  "minutes": 67
+ },
+ {
+  "id": "tv:老友记 (1994)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "老友记",
+  "year": 1994,
+  "favorite": false,
+  "makers": [
+   "大卫·克莱恩",
+   "玛尔塔·考夫曼"
+  ],
+  "cast": [
+   "詹妮弗·安妮斯顿",
+   "柯特妮·考克斯",
+   "马修·派瑞"
+  ],
+  "genres": [
+   "喜剧"
+  ],
+  "overview": "穿着婚纱的瑞秋冲进中央公园咖啡馆，从此六个人再也没有散。",
+  "aliases": [
+   "Friends"
+  ],
+  "imdbID": "tt0108778",
+  "tmdbID": 1668,
+  "imdb": 8.8,
+  "minutes": 22
+ },
+ {
+  "id": "tv:真探 (2014)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "真探",
+  "year": 2014,
+  "favorite": false,
+  "makers": [
+   "尼克·皮佐拉托"
+  ],
+  "cast": [
+   "马修·麦康纳",
+   "伍迪·哈里森"
+  ],
+  "genres": [
+   "犯罪",
+   "悬疑"
+  ],
+  "overview": "两个路易斯安那的刑警，用十七年追一桩仪式杀人案，时间是一个平的圆。",
+  "aliases": [
+   "True Detective"
+  ],
+  "imdbID": "tt2356777",
+  "tmdbID": 46648,
+  "imdb": 8.8,
+  "minutes": 61
+ },
+ {
+  "id": "tv:黑镜 (2011)",
+  "kind": "series",
+  "category": "剧集",
+  "group": "欧美剧",
+  "title": "黑镜",
+  "year": 2011,
+  "favorite": false,
+  "makers": [
+   "查理·布鲁克"
+  ],
+  "cast": [
+   "丹尼尔·卡卢亚",
+   "布莱丝·达拉斯·霍华德"
+  ],
+  "genres": [
+   "科幻",
+   "惊悚"
+  ],
+  "overview": "每一集都是一个离我们很近的未来，屏幕关掉，里面是你的脸。",
+  "aliases": [
+   "Black Mirror"
+  ],
+  "imdbID": "tt2085059",
+  "tmdbID": 42009,
+  "imdb": 8.7,
+  "minutes": 59
+ },
+ {
+  "id": "tv:轻音少女 (2009)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "轻音少女",
+  "year": 2009,
+  "favorite": true,
+  "makers": [
+   "山田尚子"
+  ],
+  "studio": "京都动画",
+  "genres": [
+   "音乐",
+   "日常"
+  ],
+  "overview": "快要废部的轻音部凑齐了四个人，第一件事是喝茶吃蛋糕。",
+  "aliases": [
+   "K-ON!",
+   "K-On!",
+   "けいおん!"
+  ],
+  "imdbID": "tt1410218",
+  "tmdbID": 42253,
+  "imdb": 7.9,
+  "minutes": 24
+ },
+ {
+  "id": "tv:海贼王 (1999)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "海贼王",
+  "year": 1999,
+  "favorite": true,
+  "makers": [
+   "尾田荣一郎"
+  ],
+  "studio": "东映动画",
+  "genres": [
+   "冒险",
+   "热血"
+  ],
+  "overview": "戴草帽的路飞出海去找One Piece，他要成为海贼王。",
+  "aliases": [
+   "ONE PIECE",
+   "One Piece"
+  ],
+  "imdbID": "tt0388629",
+  "tmdbID": 37854,
+  "imdb": 9.0,
+  "minutes": 25
+ },
+ {
+  "id": "tv:龙珠 (1986)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "龙珠",
+  "year": 1986,
+  "favorite": true,
+  "makers": [
+   "鸟山明"
+  ],
+  "studio": "东映动画",
+  "genres": [
+   "冒险",
+   "热血"
+  ],
+  "overview": "山里长大的小悟空遇到布尔玛，一起去找七颗能实现愿望的龙珠。",
+  "aliases": [
+   "Dragon Ball",
+   "ドラゴンボール"
+  ],
+  "imdbID": "tt0088509",
+  "tmdbID": 12609,
+  "imdb": 8.5,
+  "minutes": 24
+ },
+ {
+  "id": "tv:龙珠z (1989)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "龙珠Z",
+  "year": 1989,
+  "favorite": true,
+  "makers": [
+   "鸟山明"
+  ],
+  "studio": "东映动画",
+  "genres": [
+   "战斗",
+   "热血"
+  ],
+  "overview": "赛亚人、弗利萨、人造人，悟空一次次把头发变成金色。",
+  "aliases": [
+   "Dragon Ball Z",
+   "ドラゴンボールZ"
+  ],
+  "imdbID": "tt0121220",
+  "tmdbID": 12971,
+  "imdb": 8.8,
+  "minutes": 24
+ },
+ {
+  "id": "tv:火影忍者 (2002)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "火影忍者",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "岸本齐史"
+  ],
+  "studio": "Pierrot",
+  "genres": [
+   "热血",
+   "冒险"
+  ],
+  "overview": "被全村嫌弃的吊车尾鸣人，大声说自己要当火影。",
+  "aliases": [
+   "NARUTO",
+   "NARUTO -ナルト-",
+   "Naruto"
+  ],
+  "imdbID": "tt0409591",
+  "tmdbID": 46260,
+  "imdb": 8.4,
+  "minutes": 24
+ },
+ {
+  "id": "tv:死神 (2004)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "死神",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "久保带人"
+  ],
+  "studio": "Pierrot",
+  "genres": [
+   "战斗",
+   "奇幻"
+  ],
+  "overview": "看得见鬼的高中生黑崎一护，从朽木露琪亚那里接过了死神的力量。",
+  "aliases": [
+   "BLEACH",
+   "Bleach"
+  ],
+  "imdbID": "tt0434665",
+  "tmdbID": 30984,
+  "imdb": 8.3,
+  "minutes": 32
+ },
+ {
+  "id": "tv:全职猎人 (2011)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "全职猎人",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "富坚义博"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "冒险",
+   "战斗"
+  ],
+  "overview": "小杰离开鲸鱼岛去考猎人执照，想看看父亲宁可丢下他也要去看的世界。",
+  "aliases": [
+   "HUNTER×HUNTER (2011)",
+   "Hunter X Hunter",
+   "Hunter x Hunter (2011)"
+  ],
+  "imdbID": "tt2098220",
+  "tmdbID": 46298,
+  "imdb": 9.0,
+  "minutes": 25
+ },
+ {
+  "id": "tv:新世纪福音战士 (1995)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "新世纪福音战士",
+  "year": 1995,
+  "favorite": true,
+  "makers": [
+   "庵野秀明"
+  ],
+  "studio": "GAINAX",
+  "genres": [
+   "科幻",
+   "心理"
+  ],
+  "overview": "十四岁的碇真嗣被多年不见的父亲叫来，任务是坐进那台巨大的机器人。",
+  "aliases": [
+   "Neon Genesis Evangelion",
+   "Shin Seiki Evangelion",
+   "新世紀エヴァンゲリオン"
+  ],
+  "imdbID": "tt0112159",
+  "tmdbID": 890,
+  "imdb": 8.5,
+  "minutes": 24
+ },
+ {
+  "id": "tv:银魂 (2006)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "银魂",
+  "year": 2006,
+  "favorite": true,
+  "makers": [
+   "空知英秋"
+  ],
+  "studio": "SUNRISE",
+  "genres": [
+   "喜剧",
+   "战斗"
+  ],
+  "overview": "被外星人占领的江户，天然卷武士开着万事屋，欠着房租，守着自己的武士道。",
+  "aliases": [
+   "Gintama",
+   "銀魂"
+  ],
+  "imdbID": "tt0988818",
+  "tmdbID": 57041,
+  "imdb": 8.7,
+  "minutes": 25
+ },
+ {
+  "id": "tv:咒术回战 (2020)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "咒术回战",
+  "year": 2020,
+  "favorite": true,
+  "makers": [
+   "芥见下下"
+  ],
+  "studio": "MAPPA",
+  "genres": [
+   "战斗",
+   "奇幻"
+  ],
+  "overview": "虎杖悠仁为了救人吞下一根诅咒之王的手指，成了宿傩的容器。",
+  "aliases": [
+   "JUJUTSU KAISEN",
+   "Jujutsu Kaisen",
+   "呪術廻戦"
+  ],
+  "imdbID": "tt12343534",
+  "tmdbID": 95479,
+  "imdb": 8.5,
+  "minutes": 24
+ },
+ {
+  "id": "tv:鬼灭之刃 (2019)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "鬼灭之刃",
+  "year": 2019,
+  "favorite": true,
+  "makers": [
+   "吾峠呼世晴"
+  ],
+  "studio": "ufotable",
+  "genres": [
+   "战斗",
+   "奇幻"
+  ],
+  "overview": "卖炭少年炭治郎失去家人，背着变成鬼的妹妹祢豆子踏上斩鬼的路。",
+  "aliases": [
+   "Demon Slayer: Kimetsu no Yaiba",
+   "Kimetsu no Yaiba",
+   "鬼滅の刃"
+  ],
+  "imdbID": "tt9335498",
+  "tmdbID": 85937,
+  "imdb": 8.5,
+  "minutes": 26
+ },
+ {
+  "id": "tv:排球少年 (2014)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "排球少年",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "古馆春一"
+  ],
+  "studio": "Production I.G",
+  "genres": [
+   "运动",
+   "热血"
+  ],
+  "overview": "个子不高但跳得很高的日向，和天才二传影山，从对手变成了搭档。",
+  "aliases": [
+   "HAIKYU!!",
+   "Haikyu!!",
+   "Haikyuu!!",
+   "ハイキュー!!"
+  ],
+  "imdbID": "tt3398540",
+  "tmdbID": 60863,
+  "imdb": 8.7,
+  "minutes": 24
+ },
+ {
+  "id": "tv:jojo的奇妙冒险：黄金之风 (2018)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "JOJO的奇妙冒险：黄金之风",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "荒木飞吕彦"
+  ],
+  "studio": "David Production",
+  "genres": [
+   "战斗",
+   "冒险"
+  ],
+  "overview": "那不勒斯的乔鲁诺有一个梦想：成为黑帮巨星，把街上的毒品清干净。",
+  "aliases": [
+   "JoJo no Kimyou na Bouken: Ougon no Kaze",
+   "JoJo's Bizarre Adventure",
+   "JoJo's Bizarre Adventure: Golden Wind",
+   "ジョジョの奇妙な冒険 黄金の風"
+  ],
+  "imdbID": "tt2359704",
+  "tmdbID": 45790,
+  "imdb": 8.6,
+  "minutes": 24
+ },
+ {
+  "id": "tv:电锯人 (2022)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "电锯人",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "藤本树"
+  ],
+  "studio": "MAPPA",
+  "genres": [
+   "战斗",
+   "黑暗"
+  ],
+  "overview": "背着父债的淀治和电锯恶魔波奇塔合体，他的梦想只是早饭能抹上果酱。",
+  "aliases": [
+   "Chainsaw Man",
+   "チェンソーマン"
+  ],
+  "imdbID": "tt13616990",
+  "tmdbID": 114410,
+  "imdb": 8.3,
+  "minutes": 24
+ },
+ {
+  "id": "tv:冰海战记 (2019)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "冰海战记",
+  "year": 2019,
+  "favorite": true,
+  "makers": [
+   "幸村诚"
+  ],
+  "studio": "WIT STUDIO",
+  "genres": [
+   "历史",
+   "战斗"
+  ],
+  "overview": "为父报仇的托尔芬在战场上长大，后来才听懂那句话：你没有敌人。",
+  "aliases": [
+   "VINLAND SAGA",
+   "Vinland Saga",
+   "ヴィンランド・サガ"
+  ],
+  "imdbID": "tt10233448",
+  "tmdbID": 88803,
+  "imdb": 8.9,
+  "minutes": 26
+ },
+ {
+  "id": "tv:葬送的芙莉莲 (2023)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "葬送的芙莉莲",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "山田钟人"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "打败魔王之后，长寿的精灵魔法使才开始去了解那个陪了她十年的人。",
+  "aliases": [
+   "Frieren: Beyond Journey's End",
+   "Frieren: Beyond Journey’s End",
+   "Sousou no Frieren",
+   "葬送のフリーレン"
+  ],
+  "imdbID": "tt22248376",
+  "tmdbID": 209867,
+  "imdb": 8.9,
+  "minutes": 25
+ },
+ {
+  "id": "tv:无职转生 (2021)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "无职转生",
+  "year": 2021,
+  "favorite": true,
+  "makers": [
+   "不讲道理的孙之手"
+  ],
+  "studio": "Studio Bind",
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "三十四岁的家里蹲转生到剑与魔法的世界，这一次，他想认真活一遍。",
+  "aliases": [
+   "Mushoku Tensei: Isekai Ittara Honki Dasu",
+   "Mushoku Tensei: Jobless Reincarnation",
+   "無職転生 ～異世界行ったら本気だす～"
+  ],
+  "imdbID": "tt13293588",
+  "tmdbID": 94664,
+  "imdb": 8.2,
+  "minutes": 24
+ },
+ {
+  "id": "tv:黑色四叶草 (2017)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "黑色四叶草",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "田畠裕基"
+  ],
+  "studio": "Pierrot",
+  "genres": [
+   "奇幻",
+   "热血"
+  ],
+  "overview": "没有魔力的孤儿亚斯塔，拿到了一本五叶的魔导书，他要当魔法帝。",
+  "aliases": [
+   "Black Clover",
+   "ブラッククローバー"
+  ],
+  "imdbID": "tt7441658",
+  "tmdbID": 73223,
+  "imdb": 8.2,
+  "minutes": 25
+ },
+ {
+  "id": "tv:clannad (2007)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "CLANNAD",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "石原立也",
+   "麻枝准"
+  ],
+  "studio": "京都动画",
+  "genres": [
+   "剧情",
+   "催泪"
+  ],
+  "overview": "不良少年冈崎朋也在开满樱花的坡道下，遇到了停住脚步的古河渚。",
+  "aliases": [
+   "ＣＬＡＮＮＡＤ -クラナド-"
+  ],
+  "imdbID": "tt1118804",
+  "tmdbID": 24835,
+  "imdb": 8.2,
+  "minutes": 30
+ },
+ {
+  "id": "tv:angel beats! (2010)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "Angel Beats!",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "麻枝准"
+  ],
+  "studio": "P.A.WORKS",
+  "genres": [
+   "剧情",
+   "校园"
+  ],
+  "overview": "醒来时音无已经死了，这里是死后的学校，有人递来一把枪：要不要加入我们？",
+  "imdbID": "tt1639109",
+  "tmdbID": 42942,
+  "imdb": 7.6,
+  "minutes": 25
+ },
+ {
+  "id": "tv:孤独摇滚！ (2022)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "孤独摇滚！",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "斋藤圭一郎"
+  ],
+  "studio": "CloverWorks",
+  "genres": [
+   "音乐",
+   "喜剧"
+  ],
+  "overview": "极度怕生的吉他高手后藤一里，被拉进了一支缺人的乐队。",
+  "aliases": [
+   "BOCCHI THE ROCK!",
+   "Bocchi the Rock!",
+   "ぼっち・ざ・ろっく！"
+  ],
+  "imdbID": "tt17158756",
+  "tmdbID": 119100,
+  "imdb": 8.3,
+  "minutes": 24
+ },
+ {
+  "id": "tv:bang dream! it's mygo!!!!! (2023)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "BanG Dream! It's MyGO!!!!!",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "柿本广大"
+  ],
+  "studio": "SANZIGEN",
+  "genres": [
+   "音乐",
+   "剧情"
+  ],
+  "overview": "解散的乐队留下一群受伤的人。迷路也没关系，就这样一起前进。",
+  "imdbID": "tt27479417",
+  "tmdbID": 224207,
+  "imdb": 7.6,
+  "minutes": 24
+ },
+ {
+  "id": "tv:girls band cry (2024)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "GIRLS BAND CRY",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "酒井和男"
+  ],
+  "studio": "东映动画",
+  "genres": [
+   "音乐",
+   "剧情"
+  ],
+  "overview": "退了学的仁菜一个人来到川崎，遇见了写出那首歌的桃香。",
+  "aliases": [
+   "ガールズバンドクライ"
+  ],
+  "imdbID": "tt31250134",
+  "tmdbID": 241928,
+  "imdb": 7.7,
+  "minutes": 24
+ },
+ {
+  "id": "tv:我心里危险的东西 (2023)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "我心里危险的东西",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "樱井纪雄"
+  ],
+  "studio": "新锐动画",
+  "genres": [
+   "恋爱",
+   "校园"
+  ],
+  "overview": "阴沉的市川总说自己想杀了班上最漂亮的山田，其实只是喜欢她。",
+  "aliases": [
+   "Boku no Kokoro no Yabai Yatsu",
+   "The Dangers in My Heart",
+   "僕の心のヤバイやつ"
+  ],
+  "imdbID": "tt21423786",
+  "tmdbID": 207250,
+  "imdb": 8.1,
+  "minutes": 23
+ },
+ {
+  "id": "tv:擅长捉弄人的高木同学 (2018)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "擅长捉弄人的高木同学",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "山本崇一朗"
+  ],
+  "studio": "新锐动画",
+  "genres": [
+   "恋爱",
+   "日常"
+  ],
+  "overview": "西片每天都发誓要捉弄回去，每天都输给坐在旁边的高木。",
+  "aliases": [
+   "Karakai Jouzu no Takagi-san",
+   "Teasing Master Takagi-san",
+   "からかい上手の高木さん"
+  ],
+  "imdbID": "tt7808344",
+  "tmdbID": 75865,
+  "imdb": 7.7,
+  "minutes": 24
+ },
+ {
+  "id": "tv:想要结束这场我爱你的游戏 (2026)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "想要结束这场我爱你的游戏",
+  "year": 2026,
+  "favorite": true,
+  "makers": [
+   "堂本裕贵"
+  ],
+  "genres": [
+   "恋爱",
+   "校园"
+  ],
+  "overview": "青梅竹马的两个人从小玩“我爱你”游戏，谁先害羞谁输，现在谁都不敢认真说。",
+  "aliases": [
+   "Aishiteru Game o Owarasetai",
+   "Aishiteru Game wo Owarasetai",
+   "I Want to End This Love Game",
+   "I Want to End this Love Game",
+   "愛してるゲームを終わらせたい"
+  ],
+  "imdbID": "tt39122671",
+  "tmdbID": 293697,
+  "minutes": 24
+ },
+ {
+  "id": "tv:悠哉日常大王 (2013)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "悠哉日常大王",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "川面真也"
+  ],
+  "studio": "SILVER LINK.",
+  "genres": [
+   "日常",
+   "治愈"
+  ],
+  "overview": "全校五个学生，一天五班公交。喵帕斯。",
+  "aliases": [
+   "Non Non Biyori",
+   "のんのんびより"
+  ],
+  "imdbID": "tt3114358",
+  "tmdbID": 66875,
+  "imdb": 7.8,
+  "minutes": 24
+ },
+ {
+  "id": "tv:玉子市场 (2013)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "玉子市场",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "山田尚子"
+  ],
+  "studio": "京都动画",
+  "genres": [
+   "日常",
+   "恋爱"
+  ],
+  "overview": "年糕店的女儿玉子，捡到了一只会说话的胖鸟。",
+  "aliases": [
+   "Tamako Market",
+   "たまこまーけっと"
+  ],
+  "imdbID": "tt2560604",
+  "tmdbID": 48561,
+  "imdb": 6.9,
+  "minutes": 25
+ },
+ {
+  "id": "movie:玉子爱情故事 (2014)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "玉子爱情故事",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "山田尚子"
+  ],
+  "studio": "京都动画",
+  "genres": [
+   "恋爱",
+   "青春"
+  ],
+  "overview": "高三那年，对门年糕店的饼藏终于对玉子说了喜欢，纸杯电话从此接不住了。",
+  "aliases": [
+   "Tamako -love story-",
+   "Tamako Love Story",
+   "たまこラブストーリー"
+  ],
+  "imdbID": "tt3413018",
+  "tmdbID": 257475,
+  "imdb": 7.1,
+  "minutes": 83
+ },
+ {
+  "id": "tv:境界的彼方 (2013)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "境界的彼方",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "石立太一"
+  ],
+  "studio": "京都动画",
+  "genres": [
+   "奇幻",
+   "恋爱"
+  ],
+  "overview": "半妖少年遇到能操纵血液的眼镜少女栗山未来，第一次见面她就捅了他一剑。",
+  "aliases": [
+   "Beyond the Boundary",
+   "Kyoukai no Kanata",
+   "境界の彼方"
+  ],
+  "imdbID": "tt3114376",
+  "tmdbID": 61695,
+  "imdb": 7.2,
+  "minutes": 25
+ },
+ {
+  "id": "tv:某科学的超电磁炮 (2009)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "某科学的超电磁炮",
+  "year": 2009,
+  "favorite": true,
+  "makers": [
+   "长井龙雪"
+  ],
+  "studio": "J.C.STAFF",
+  "genres": [
+   "科幻",
+   "校园"
+  ],
+  "overview": "学园都市排第三的超能力者御坂美琴，弹出一枚硬币就是一发炮弹。",
+  "aliases": [
+   "A Certain Scientific Railgun",
+   "Toaru Kagaku no Railgun",
+   "とある科学の超電磁砲"
+  ],
+  "imdbID": "tt1515996",
+  "tmdbID": 30977,
+  "imdb": 7.4,
+  "minutes": 25
+ },
+ {
+  "id": "tv:fate/zero (2011)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "Fate/Zero",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "虚渊玄"
+  ],
+  "studio": "ufotable",
+  "genres": [
+   "战斗",
+   "奇幻"
+  ],
+  "overview": "第四次圣杯战争，七名魔术师召唤七位英灵，只有一个愿望能实现。",
+  "imdbID": "tt2051178",
+  "tmdbID": 45845,
+  "imdb": 8.2,
+  "minutes": 24
+ },
+ {
+  "id": "tv:命运之夜：无限剑制 (2014)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "命运之夜：无限剑制",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "三浦贵博"
+  ],
+  "studio": "ufotable",
+  "genres": [
+   "战斗",
+   "奇幻"
+  ],
+  "overview": "卫宫士郎想成为正义的伙伴，而他的敌人，是走到了这条路尽头的那个自己。",
+  "aliases": [
+   "Fate/stay night [Unlimited Blade Works]",
+   "Fate/stay night: Unlimited Blade Works"
+  ],
+  "imdbID": "tt3621796",
+  "tmdbID": 61415,
+  "imdb": 8.0,
+  "minutes": 26
+ },
+ {
+  "id": "tv:游戏人生 (2014)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "游戏人生",
+  "year": 2014,
+  "favorite": true,
+  "makers": [
+   "石冢敦子"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "奇幻",
+   "智斗"
+  ],
+  "overview": "从没输过的宅男宅女兄妹“空白”，被召唤到一切都用游戏决定的世界。",
+  "aliases": [
+   "No Game No Life",
+   "No Game, No Life",
+   "ノーゲーム・ノーライフ"
+  ],
+  "imdbID": "tt3431758",
+  "tmdbID": 60808,
+  "imdb": 7.5,
+  "minutes": 25
+ },
+ {
+  "id": "tv:噬魂师 (2008)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "噬魂师",
+  "year": 2008,
+  "favorite": true,
+  "makers": [
+   "大久保笃"
+  ],
+  "studio": "BONES",
+  "genres": [
+   "战斗",
+   "奇幻"
+  ],
+  "overview": "死神武器专门学校里，玛卡和会变成镰刀的索尔搭档，收集灵魂。",
+  "aliases": [
+   "Soul Eater",
+   "ソウルイーター"
+  ],
+  "imdbID": "tt1214085",
+  "tmdbID": 37305,
+  "imdb": 7.7,
+  "minutes": 40
+ },
+ {
+  "id": "tv:漂流少年 (2021)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "漂流少年",
+  "year": 2021,
+  "favorite": true,
+  "makers": [
+   "夏目真悟"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "科幻",
+   "青春"
+  ],
+  "overview": "暑假里，整所学校突然漂到了异世界，三十六个学生得自己想办法回去。",
+  "aliases": [
+   "Sonny Boy"
+  ],
+  "imdbID": "tt14642342",
+  "tmdbID": 124396,
+  "imdb": 7.7,
+  "minutes": 24
+ },
+ {
+  "id": "tv:海月姬 (2010)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "海月姬",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "东村明子"
+  ],
+  "studio": "Brain's Base",
+  "genres": [
+   "喜剧",
+   "恋爱"
+  ],
+  "overview": "迷恋水母的宅女月海住在只有宅女的公寓，某晚遇到一个漂亮的“女孩”，是男的。",
+  "aliases": [
+   "Kuragehime",
+   "Princess Jellyfish",
+   "海月姫"
+  ],
+  "imdbID": "tt1746043",
+  "tmdbID": 37580,
+  "imdb": 7.7,
+  "minutes": 22
+ },
+ {
+  "id": "tv:四叠半神话大系 (2010)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "四叠半神话大系",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "汤浅政明"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "青春",
+   "奇幻"
+  ],
+  "overview": "“我”总觉得选错了社团，于是一次次重来，寻找玫瑰色的大学生活。",
+  "aliases": [
+   "The Tatami Galaxy",
+   "Yojouhan Shinwa Taikei",
+   "四畳半神話大系"
+  ],
+  "imdbID": "tt1847445",
+  "tmdbID": 36243,
+  "imdb": 8.4,
+  "minutes": 259
+ },
+ {
+  "id": "tv:四叠半时光机 (2022)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "四叠半时光机",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "夏目真悟"
+  ],
+  "studio": "Science SARU",
+  "genres": [
+   "喜剧",
+   "科幻"
+  ],
+  "overview": "四叠半公寓唯一的空调遥控器泡了可乐，而时光机恰好就停在走廊上。",
+  "aliases": [
+   "Tatami Time Machine Blues",
+   "The Tatami Time Machine Blues",
+   "Yojouhan Time Machine Blues",
+   "四畳半タイムマシンブルース"
+  ],
+  "imdbID": "tt15684222",
+  "tmdbID": 130996,
+  "imdb": 7.5
+ },
+ {
+  "id": "tv:flcl (2000)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "FLCL",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "鹤卷和哉"
+  ],
+  "studio": "GAINAX",
+  "genres": [
+   "科幻",
+   "青春"
+  ],
+  "overview": "骑着黄色伟士牌的女人用贝斯砸中了直太，从此他额头上会长出机器人。",
+  "aliases": [
+   "フリクリ"
+  ],
+  "imdbID": "tt0279077",
+  "tmdbID": 5895,
+  "imdb": 8.0,
+  "minutes": 24
+ },
+ {
+  "id": "tv:关于邻家的天使大人 (2023)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "关于邻家的天使大人",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "佐伯さん"
+  ],
+  "studio": "project No.9",
+  "genres": [
+   "恋爱",
+   "日常"
+  ],
+  "overview": "藤宫周在雨里把伞给了邻居椎名真昼，她从此开始管他吃饭。",
+  "aliases": [
+   "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken",
+   "The Angel Next Door Spoils Me Rotten",
+   "お隣の天使様にいつの間にか駄目人間にされていた件"
+  ],
+  "imdbID": "tt19064770",
+  "tmdbID": 154743,
+  "imdb": 7.7,
+  "minutes": 24
+ },
+ {
+  "id": "tv:刺客伍六七 (2018)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "刺客伍六七",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "何小疯"
+  ],
+  "studio": "啊哈娱乐",
+  "genres": [
+   "喜剧",
+   "战斗"
+  ],
+  "overview": "失忆的发型师伍六七在小鸡岛上兼职当刺客，收费很低，成功率更低。",
+  "aliases": [
+   "Cike Wu Liuqi",
+   "Scissor Seven"
+  ],
+  "imdbID": "tt10384610",
+  "tmdbID": 79141,
+  "imdb": 8.4,
+  "minutes": 16
+ },
+ {
+  "id": "tv:凡人修仙传 (2020)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "凡人修仙传",
+  "year": 2020,
+  "favorite": true,
+  "makers": [
+   "忘语"
+  ],
+  "studio": "万维猫动画",
+  "genres": [
+   "仙侠"
+  ],
+  "overview": "资质平平的山村少年韩立，靠谨慎和一个神秘小瓶，一步步走上修仙路。",
+  "aliases": [
+   "A Mortal's Journey",
+   "A Record Of Mortal's Journey To Immortality",
+   "Fanren Xiu Xian Zhuan"
+  ],
+  "titleFont": "官方",
+  "imdbID": "tt12879782",
+  "tmdbID": 106449,
+  "imdb": 8.6,
+  "minutes": 20
+ },
+ {
+  "id": "tv:恶魔的破坏 (2024)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "恶魔的破坏",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "浅野一二O"
+  ],
+  "studio": "Production +h.",
+  "genres": [
+   "科幻",
+   "青春"
+  ],
+  "overview": "巨大飞碟停在东京上空已经三年，门出和凰兰照样上学、打游戏、吵吵闹闹。",
+  "aliases": [
+   "DEAD DEAD DEMONS DEDEDEDE DESTRUCTION",
+   "Dead Dead Demon's Dededededestruction",
+   "Dead Dead Demons Dededede Destruction",
+   "デッドデッドデーモンズデデデデデストラクション"
+  ],
+  "imdbID": "tt32420174",
+  "tmdbID": 254987,
+  "imdb": 7.6,
+  "minutes": 24
+ },
+ {
+  "id": "movie:蓦然回首 (2024)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "蓦然回首",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "藤本树"
+  ],
+  "studio": "Studio DURIAN",
+  "genres": [
+   "剧情",
+   "青春"
+  ],
+  "overview": "藤野一直以为自己画得最好，直到看见不上学的京本画的四格漫画。",
+  "aliases": [
+   "LOOK BACK",
+   "Look Back",
+   "ルックバック"
+  ],
+  "imdbID": "tt31711040",
+  "tmdbID": 1244492,
+  "imdb": 7.8,
+  "minutes": 58
+ },
+ {
+  "id": "movie:听到涛声 (1993)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "听到涛声",
+  "year": 1993,
+  "favorite": true,
+  "makers": [
+   "望月智充"
+  ],
+  "studio": "吉卜力工作室",
+  "genres": [
+   "青春",
+   "恋爱"
+  ],
+  "overview": "高知的高中，从东京转来的里伽子，搅乱了杜崎拓和好友的夏天。",
+  "aliases": [
+   "Ocean Waves",
+   "Umi ga Kikoeru",
+   "海がきこえる"
+  ],
+  "imdbID": "tt0108432",
+  "tmdbID": 21057,
+  "imdb": 6.6,
+  "minutes": 72
+ },
+ {
+  "id": "movie:夏日大作战 (2009)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "夏日大作战",
+  "year": 2009,
+  "favorite": true,
+  "makers": [
+   "细田守"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "科幻",
+   "家庭"
+  ],
+  "overview": "健二去学姐家冒充男友，却和她的一大家人一起，用花牌拯救世界。",
+  "aliases": [
+   "Summer Wars",
+   "サマーウォーズ"
+  ],
+  "imdbID": "tt1474276",
+  "tmdbID": 28874,
+  "imdb": 7.4,
+  "minutes": 114
+ },
+ {
+  "id": "movie:穿越时空的少女 (2006)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "穿越时空的少女",
+  "year": 2006,
+  "favorite": true,
+  "makers": [
+   "细田守"
+  ],
+  "studio": "MADHOUSE",
+  "genres": [
+   "科幻",
+   "青春"
+  ],
+  "overview": "真琴得到了跳回过去的能力，先拿来吃布丁、唱卡拉OK，然后才想到珍惜。",
+  "aliases": [
+   "The Girl Who Leapt Through Time",
+   "Toki wo Kakeru Shoujo",
+   "時をかける少女"
+  ],
+  "imdbID": "tt0808506",
+  "tmdbID": 14069,
+  "imdb": 7.6,
+  "minutes": 98
+ },
+ {
+  "id": "movie:海兽之子 (2019)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "海兽之子",
+  "year": 2019,
+  "favorite": true,
+  "makers": [
+   "渡边步"
+  ],
+  "studio": "STUDIO 4℃",
+  "genres": [
+   "奇幻"
+  ],
+  "overview": "暑假里，琉花在水族馆遇到被儒艮养大的两个男孩，海里正在准备一场祭典。",
+  "aliases": [
+   "Children of the Sea",
+   "Kaijuu no Kodomo",
+   "海獣の子供"
+  ],
+  "imdbID": "tt9850064",
+  "tmdbID": 585077,
+  "imdb": 6.5,
+  "minutes": 111
+ },
+ {
+  "id": "movie:百米。 (2025)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "百米。",
+  "year": 2025,
+  "favorite": true,
+  "makers": [
+   "岩井泽健治"
+  ],
+  "studio": "Rock'n Roll Mountain",
+  "genres": [
+   "运动"
+  ],
+  "overview": "天生跑得快的富樫，教转学生小宫怎么跑。十秒，用掉了他们的一生。",
+  "aliases": [
+   "100 METERS",
+   "100 Meters",
+   "Hyakuemu.",
+   "ひゃくえむ。"
+  ],
+  "imdbID": "tt32600395",
+  "tmdbID": 1295026,
+  "imdb": 7.6,
+  "minutes": 107
+ },
+ {
+  "id": "movie:你的名字。 (2016)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "你的名字。",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "新海诚"
+  ],
+  "studio": "CoMix Wave Films",
+  "genres": [
+   "恋爱",
+   "奇幻"
+  ],
+  "overview": "东京的泷和山里的三叶在梦里交换身体，等他去找她，才发现隔着的不是距离。",
+  "aliases": [
+   "Kimi no Na wa.",
+   "Your Name.",
+   "君の名は。"
+  ],
+  "imdbID": "tt5311514",
+  "tmdbID": 372058,
+  "imdb": 8.4,
+  "minutes": 106
+ },
+ {
+  "id": "movie:秒速5厘米 (2007)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "秒速5厘米",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "新海诚"
+  ],
+  "studio": "CoMix Wave Films",
+  "genres": [
+   "恋爱"
+  ],
+  "overview": "樱花落下的速度是每秒五厘米。那么，要用怎样的速度，才能走到你身边？",
+  "aliases": [
+   "5 Centimeters per Second",
+   "Byousoku 5 Centimeter",
+   "秒速５センチメートル"
+  ],
+  "imdbID": "tt0983213",
+  "tmdbID": 38142,
+  "imdb": 7.4,
+  "minutes": 63
+ },
+ {
+  "id": "movie:千与千寻 (2001)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "千与千寻",
+  "year": 2001,
+  "favorite": false,
+  "makers": [
+   "宫崎骏"
+  ],
+  "studio": "吉卜力工作室",
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "千寻误入神明的浴场，被夺走了名字。不要忘记自己叫什么，才回得了家。",
+  "aliases": [
+   "Sen to Chihiro no Kamikakushi",
+   "Spirited Away",
+   "千と千尋の神隠し"
+  ],
+  "imdbID": "tt0245429",
+  "tmdbID": 129,
+  "imdb": 8.6,
+  "minutes": 125
+ },
+ {
+  "id": "movie:哈尔的移动城堡 (2004)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "哈尔的移动城堡",
+  "year": 2004,
+  "favorite": false,
+  "makers": [
+   "宫崎骏"
+  ],
+  "studio": "吉卜力工作室",
+  "genres": [
+   "奇幻",
+   "爱情"
+  ],
+  "overview": "被诅咒变成老太太的苏菲，走进了一座会走路的城堡。",
+  "aliases": [
+   "Howl no Ugoku Shiro",
+   "Howl's Moving Castle",
+   "Howl‘s Moving Castle",
+   "ハウルの動く城"
+  ],
+  "imdbID": "tt0347149",
+  "tmdbID": 4935,
+  "imdb": 8.2,
+  "minutes": 119
+ },
+ {
+  "id": "movie:龙猫 (1988)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "龙猫",
+  "year": 1988,
+  "favorite": false,
+  "makers": [
+   "宫崎骏"
+  ],
+  "studio": "吉卜力工作室",
+  "genres": [
+   "奇幻",
+   "家庭"
+  ],
+  "overview": "搬到乡下的两姐妹，在大樟树底下找到了睡觉的龙猫。",
+  "aliases": [
+   "My Neighbor Totoro",
+   "Tonari no Totoro",
+   "となりのトトロ"
+  ],
+  "imdbID": "tt0096283",
+  "tmdbID": 8392,
+  "imdb": 8.1,
+  "minutes": 86
+ },
+ {
+  "id": "movie:幽灵公主 (1997)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "幽灵公主",
+  "year": 1997,
+  "favorite": false,
+  "makers": [
+   "宫崎骏"
+  ],
+  "studio": "吉卜力工作室",
+  "genres": [
+   "奇幻",
+   "冒险"
+  ],
+  "overview": "被诅咒的阿席达卡来到森林和铁镇之间，遇见了被狼养大的小桑。",
+  "aliases": [
+   "Mononoke-hime",
+   "Princess Mononoke",
+   "もののけ姫"
+  ],
+  "imdbID": "tt0119698",
+  "tmdbID": 128,
+  "imdb": 8.3,
+  "minutes": 134
+ },
+ {
+  "id": "movie:天空之城 (1986)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "天空之城",
+  "year": 1986,
+  "favorite": false,
+  "makers": [
+   "宫崎骏"
+  ],
+  "studio": "吉卜力工作室",
+  "genres": [
+   "冒险",
+   "奇幻"
+  ],
+  "overview": "矿工少年巴鲁接住了从天上慢慢落下来的希达，一起去找传说中的拉普达。",
+  "aliases": [
+   "Castle in the Sky",
+   "Tenkuu no Shiro Laputa",
+   "天空の城ラピュタ"
+  ],
+  "imdbID": "tt0092067",
+  "tmdbID": 10515,
+  "imdb": 8.0,
+  "minutes": 125
+ },
+ {
+  "id": "movie:攻壳机动队 (1995)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "攻壳机动队",
+  "year": 1995,
+  "favorite": false,
+  "makers": [
+   "押井守"
+  ],
+  "studio": "Production I.G",
+  "genres": [
+   "科幻"
+  ],
+  "overview": "全身义体的草薙素子追查黑客“傀儡师”，也在追问自己的灵魂到底算不算自己的。",
+  "aliases": [
+   "GHOST IN THE SHELL / 攻殻機動隊",
+   "GHOST IN THE SHELL: Koukaku Kidoutai",
+   "Ghost in the Shell"
+  ],
+  "imdbID": "tt0113568",
+  "tmdbID": 9323,
+  "imdb": 7.9,
+  "minutes": 83
+ },
+ {
+  "id": "movie:灌篮高手 (2022)",
+  "kind": "movie",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "灌篮高手",
+  "year": 2022,
+  "favorite": false,
+  "makers": [
+   "井上雄彦"
+  ],
+  "studio": "东映动画",
+  "genres": [
+   "运动",
+   "热血"
+  ],
+  "overview": "湘北对山王，全国大赛最难的一场球，这一次由控卫宫城良田来讲。",
+  "aliases": [
+   "THE FIRST SLAM DUNK",
+   "The First Slam Dunk"
+  ],
+  "imdbID": "tt15242330",
+  "tmdbID": 783675,
+  "imdb": 8.0,
+  "minutes": 125
+ },
+ {
+  "id": "tv:星际牛仔 (1998)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "星际牛仔",
+  "year": 1998,
+  "favorite": false,
+  "makers": [
+   "渡边信一郎"
+  ],
+  "studio": "SUNRISE",
+  "genres": [
+   "科幻",
+   "冒险"
+  ],
+  "overview": "2071年的赏金猎人斯派克，飞船里总是没钱吃肉。See you, space cowboy.",
+  "aliases": [
+   "Cowboy Bebop",
+   "カウボーイビバップ"
+  ],
+  "imdbID": "tt0213338",
+  "tmdbID": 30991,
+  "imdb": 8.9,
+  "minutes": 24
+ },
+ {
+  "id": "tv:钢之炼金术师fa (2009)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "钢之炼金术师FA",
+  "year": 2009,
+  "favorite": false,
+  "makers": [
+   "荒川弘"
+  ],
+  "studio": "BONES",
+  "genres": [
+   "冒险",
+   "奇幻"
+  ],
+  "overview": "想复活母亲的兄弟俩付出了身体的代价，为了拿回来，他们去找贤者之石。",
+  "aliases": [
+   "Fullmetal Alchemist: Brotherhood",
+   "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+   "鋼の錬金術師 FULLMETAL ALCHEMIST"
+  ],
+  "imdbID": "tt1355642",
+  "tmdbID": 31911,
+  "imdb": 9.1,
+  "minutes": 54
+ },
+ {
+  "id": "tv:进击的巨人 (2013)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "进击的巨人",
+  "year": 2013,
+  "favorite": false,
+  "makers": [
+   "谏山创"
+  ],
+  "studio": "WIT STUDIO",
+  "genres": [
+   "战斗",
+   "黑暗"
+  ],
+  "overview": "墙破了的那一天，人类想起了被巨人支配的恐惧。",
+  "aliases": [
+   "Attack on Titan",
+   "Shingeki no Kyojin",
+   "進撃の巨人"
+  ],
+  "imdbID": "tt2560140",
+  "tmdbID": 1429,
+  "imdb": 9.1,
+  "minutes": 25
+ },
+ {
+  "id": "tv:命运石之门 (2011)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "命运石之门",
+  "year": 2011,
+  "favorite": false,
+  "makers": [
+   "志仓千代丸"
+  ],
+  "studio": "WHITE FOX",
+  "genres": [
+   "科幻",
+   "悬疑"
+  ],
+  "overview": "自称疯狂科学家的冈部，用微波炉把短信发回了过去。El Psy Kongroo.",
+  "aliases": [
+   "Steins; Gate",
+   "Steins;Gate",
+   "シュタインズ・ゲート"
+  ],
+  "titleFont": "宋体",
+  "titleColor": "#E9EEF2",
+  "imdbID": "tt1910272",
+  "tmdbID": 42509,
+  "imdb": 8.8,
+  "minutes": 25
+ },
+ {
+  "id": "tv:虫师 (2005)",
+  "kind": "series",
+  "category": "动漫",
+  "group": "动漫",
+  "title": "虫师",
+  "year": 2005,
+  "favorite": false,
+  "makers": [
+   "漆原友纪"
+  ],
+  "studio": "ARTLAND",
+  "genres": [
+   "奇幻",
+   "治愈"
+  ],
+  "overview": "银古背着木箱在山间行走，替被“虫”困扰的人们想办法。",
+  "aliases": [
+   "MUSHI-SHI",
+   "Mushi-Shi",
+   "Mushishi",
+   "蟲師"
+  ],
+  "imdbID": "tt0807832",
+  "tmdbID": 26867,
+  "imdb": 8.5,
+  "minutes": 25
+ },
+ {
+  "id": "album:avicii - true",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "True",
+  "year": 2013,
+  "favorite": true,
+  "makers": [
+   "Avicii"
+  ],
+  "genres": [
+   "电子"
+  ],
+  "tracks": [
+   "Wake Me Up",
+   "You Make Me",
+   "Hey Brother",
+   "Addicted to You",
+   "Dear Boy",
+   "Liar Liar",
+   "Shame on Me",
+   "Lay Me Down",
+   "Hope There's Someone",
+   "Heart Upon My Sleeve"
+  ]
+ },
+ {
+  "id": "album:avicii - avīci (01)",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "AVĪCI (01)",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "Avicii"
+  ],
+  "genres": [
+   "电子"
+  ],
+  "songs": [
+   "Without You"
+  ],
+  "tracks": [
+   "Friend of Mine",
+   "Lonely Together",
+   "You Be Love",
+   "Without You",
+   "What Would I Change It To",
+   "So Much Better (Avicii remix)"
+  ]
+ },
+ {
+  "id": "album:linkin park - hybrid theory",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Hybrid Theory",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "Linkin Park"
+  ],
+  "genres": [
+   "新金属"
+  ],
+  "tracks": [
+   "Papercut",
+   "One Step Closer",
+   "With You",
+   "Points of Authority",
+   "Crawling",
+   "Runaway",
+   "By Myself",
+   "In the End",
+   "A Place for My Head",
+   "Forgotten",
+   "Cure for the Itch",
+   "Pushing Me Away"
+  ]
+ },
+ {
+  "id": "album:linkin park - meteora",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Meteora",
+  "year": 2003,
+  "favorite": true,
+  "makers": [
+   "Linkin Park"
+  ],
+  "genres": [
+   "新金属"
+  ],
+  "tracks": [
+   "Foreword",
+   "Don’t Stay",
+   "Somewhere I Belong",
+   "Lying From You",
+   "Hit the Floor",
+   "Easier to Run",
+   "Faint",
+   "Figure.09",
+   "Breaking the Habit",
+   "From the Inside",
+   "Nobody’s Listening",
+   "Session",
+   "Numb"
+  ]
+ },
+ {
+  "id": "album:linkin park - one more light",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "One More Light",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "Linkin Park"
+  ],
+  "genres": [
+   "流行摇滚"
+  ],
+  "songs": [
+   "One More Light"
+  ],
+  "tracks": [
+   "Nobody Can Save Me",
+   "Good Goodbye",
+   "Talking to Myself",
+   "Battle Symphony",
+   "Invisible",
+   "Heavy",
+   "Sorry for Now",
+   "Halfway Right",
+   "One More Light",
+   "Sharp Edges"
+  ]
+ },
+ {
+  "id": "album:fort minor - the rising tied",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "The Rising Tied",
+  "year": 2005,
+  "favorite": true,
+  "makers": [
+   "Fort Minor"
+  ],
+  "genres": [
+   "另类说唱"
+  ],
+  "tracks": [
+   "Introduction",
+   "Remember the Name",
+   "Right Now",
+   "Petrified",
+   "Feel Like Home",
+   "Where’d You Go",
+   "In Stereo",
+   "Back Home",
+   "Cigarettes",
+   "Believe Me",
+   "Get Me Gone",
+   "High Road",
+   "Kenji",
+   "Red to Black",
+   "The Battle",
+   "Slip Out the Back",
+   "[silence]",
+   "[silence]",
+   "Be Somebody",
+   "There They Go",
+   "The Hard Way",
+   "Studio Footage",
+   "Interview Footage",
+   "“Believe Me“ Video and Making Of…",
+   "Mike Shinoda Meeting Jay-Z",
+   "Mike Shinoda Painting Cover Artwork"
+  ]
+ },
+ {
+  "id": "album:eminem - the eminem show",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "The Eminem Show",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "Eminem"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "Without Me"
+  ],
+  "tracks": [
+   "Curtains Up (skit)",
+   "White America",
+   "Business",
+   "Cleanin’ Out My Closet",
+   "Square Dance",
+   "The Kiss (skit)",
+   "Soldier",
+   "Say Goodbye Hollywood",
+   "Drips",
+   "Without Me",
+   "Paul Rosenberg (skit)",
+   "Sing for the Moment",
+   "Superman",
+   "Hailie’s Song",
+   "Steve Berman (skit)",
+   "When the Music Stops",
+   "Say What You Say",
+   "Till I Collapse",
+   "My Dad’s Gone Crazy",
+   "Curtains Close (skit)"
+  ]
+ },
+ {
+  "id": "album:eminem - music to be murdered by",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Music to Be Murdered By",
+  "year": 2020,
+  "favorite": true,
+  "makers": [
+   "Eminem"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "Godzilla"
+  ],
+  "tracks": [
+   "Premonition (intro)",
+   "Unaccommodating",
+   "You Gon’ Learn",
+   "Alfred (interlude)",
+   "Those Kinda Nights",
+   "In Too Deep",
+   "Godzilla",
+   "Darkness",
+   "Leaving Heaven",
+   "Yah Yah",
+   "Stepdad (intro)",
+   "Stepdad",
+   "Marsh",
+   "Never Love Again",
+   "Little Engine",
+   "Lock It Up",
+   "Farewell",
+   "No Regrets",
+   "I Will",
+   "Alfred (outro)"
+  ]
+ },
+ {
+  "id": "album:eminem - curtain call: the hits",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Curtain Call: The Hits",
+  "year": 2005,
+  "favorite": true,
+  "makers": [
+   "Eminem"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "Lose Yourself"
+  ],
+  "tracks": [
+   "My Name Is",
+   "The Way I Am",
+   "Stan",
+   "Lose Yourself",
+   "Shake That",
+   "Sing for the Moment",
+   "Without Me",
+   "Like Toy Soldiers",
+   "The Real Slim Shady",
+   "Mockingbird",
+   "Guilty Conscience",
+   "Cleanin’ Out My Closet",
+   "Just Lose It",
+   "When I’m Gone",
+   "Stan (live at 43rd Grammy Awards)"
+  ]
+ },
+ {
+  "id": "album:juice wrld - goodbye & good riddance",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Goodbye & Good Riddance",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "Juice WRLD"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "All Girls Are the Same"
+  ],
+  "tracks": [
+   "Intro",
+   "All Girls Are the Same",
+   "Lucid Dreams",
+   "Lean Wit Me",
+   "I’m Still",
+   "Betrayal (skit)",
+   "Candles",
+   "Scared of Love",
+   "Used To",
+   "Karma (skit)",
+   "Hurt Me",
+   "Black & White",
+   "Long Gone",
+   "End of the Road",
+   "I’ll Be Fine"
+  ]
+ },
+ {
+  "id": "album:rihanna - good girl gone bad",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Good Girl Gone Bad",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "Rihanna"
+  ],
+  "genres": [
+   "流行",
+   "R&B"
+  ],
+  "songs": [
+   "Umbrella"
+  ],
+  "tracks": [
+   "Umbrella",
+   "Push Up on Me",
+   "Don't Stop the Music",
+   "Breakin' Dishes",
+   "Shut Up and Drive",
+   "Hate That I Love You",
+   "Say It",
+   "Sell Me Candy",
+   "Lemme Get That",
+   "Rehab",
+   "Question Existing",
+   "Good Girl Gone Bad",
+   "Umbrella (The Lindbergh Palace remix)"
+  ]
+ },
+ {
+  "id": "album:green day - american idiot",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "American Idiot",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "Green Day"
+  ],
+  "genres": [
+   "朋克"
+  ],
+  "tracks": [
+   "American Idiot",
+   "Too Much Too Soon"
+  ]
+ },
+ {
+  "id": "album:green day - dookie",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Dookie",
+  "year": 1994,
+  "favorite": true,
+  "makers": [
+   "Green Day"
+  ],
+  "genres": [
+   "朋克"
+  ],
+  "tracks": [
+   "Burnout",
+   "Having a Blast",
+   "Chump",
+   "Longview",
+   "Welcome to Paradise",
+   "Pulling Teeth",
+   "Basket Case",
+   "She",
+   "Sassafras Roots",
+   "When I Come Around",
+   "Coming Clean",
+   "Emenius Sleepus",
+   "In the End",
+   "F.O.D. / All by Myself"
+  ]
+ },
+ {
+  "id": "album:nirvana - nevermind",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Nevermind",
+  "year": 1991,
+  "favorite": true,
+  "makers": [
+   "Nirvana"
+  ],
+  "genres": [
+   "垃圾摇滚"
+  ],
+  "tracks": [
+   "Smells Like Teen Spirit",
+   "In Bloom",
+   "Come as You Are",
+   "Breed",
+   "Lithium",
+   "Polly",
+   "Territorial Pissings",
+   "Drain You",
+   "Lounge Act",
+   "Stay Away",
+   "On a Plain",
+   "Something in the Way"
+  ]
+ },
+ {
+  "id": "album:smashing pumpkins - siamese dream",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Siamese Dream",
+  "year": 1993,
+  "favorite": true,
+  "makers": [
+   "Smashing Pumpkins"
+  ],
+  "genres": [
+   "另类摇滚"
+  ],
+  "songs": [
+   "Today"
+  ],
+  "tracks": [
+   "Cherub Rock",
+   "Quiet",
+   "Today",
+   "Hummer",
+   "Rocket",
+   "Disarm",
+   "Soma",
+   "Geek U.S.A.",
+   "Mayonaise",
+   "Spaceboy",
+   "Silverfuck",
+   "Sweet Sweet",
+   "Luna"
+  ]
+ },
+ {
+  "id": "album:oasis - (what's the story) morning glory?",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "(What's the Story) Morning Glory?",
+  "year": 1995,
+  "favorite": true,
+  "makers": [
+   "Oasis"
+  ],
+  "genres": [
+   "英伦摇滚"
+  ],
+  "songs": [
+   "Wonderwall"
+  ],
+  "tracks": [
+   "Acquiesce",
+   "It’s Good to Be Free",
+   "Wonderwall"
+  ]
+ },
+ {
+  "id": "album:the cranberries - everybody else is doing it, so why can't we?",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Everybody Else Is Doing It, So Why Can't We?",
+  "year": 1993,
+  "favorite": true,
+  "makers": [
+   "The Cranberries"
+  ],
+  "genres": [
+   "另类摇滚"
+  ],
+  "songs": [
+   "Dreams"
+  ],
+  "tracks": [
+   "I Still Do",
+   "Dreams",
+   "Sunday",
+   "Pretty",
+   "Waltzing Back",
+   "Not Sorry",
+   "Linger",
+   "Wanted",
+   "Still Can’t…",
+   "I Will Always",
+   "How",
+   "Put Me Down"
+  ]
+ },
+ {
+  "id": "album:van halen - 1984",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "1984",
+  "year": 1984,
+  "favorite": true,
+  "makers": [
+   "Van Halen"
+  ],
+  "genres": [
+   "硬摇滚"
+  ],
+  "tracks": [
+   "1984",
+   "Jump",
+   "Panama",
+   "Top Jimmy",
+   "Drop Dead Legs",
+   "Hot for Teacher",
+   "I’ll Wait",
+   "Girl Gone Bad",
+   "House of Pain"
+  ]
+ },
+ {
+  "id": "album:bob dylan - highway 61 revisited",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Highway 61 Revisited",
+  "year": 1965,
+  "favorite": true,
+  "makers": [
+   "Bob Dylan"
+  ],
+  "genres": [
+   "民谣摇滚"
+  ],
+  "tracks": [
+   "Like a Rolling Stone",
+   "Tombstone Blues",
+   "It Takes a Lot to Laugh, It Takes a Train to Cry",
+   "From a Buick 6",
+   "Ballad of a Thin Man",
+   "Queen Jane Approximately",
+   "Highway 61 Revisited",
+   "Just Like Tom Thumb’s Blues",
+   "Desolation Row"
+  ]
+ },
+ {
+  "id": "album:bob dylan - the freewheelin' bob dylan",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "The Freewheelin' Bob Dylan",
+  "year": 1963,
+  "favorite": true,
+  "makers": [
+   "Bob Dylan"
+  ],
+  "genres": [
+   "民谣"
+  ],
+  "tracks": [
+   "Blowin' In The Wind",
+   "Girl From The North Country",
+   "Masters Of War",
+   "Down The Highway",
+   "Bob Dylan's Blues",
+   "A Hard Rain's A-Gonna Fall",
+   "Don't Think Twice, It's All Right",
+   "Bob Dylan's Dream",
+   "Oxford Town",
+   "Talking World War III Blues",
+   "Corrina, Corrina",
+   "Honey, Just Allow Me One More Chance",
+   "I Shall Be Free"
+  ]
+ },
+ {
+  "id": "album:amy winehouse - back to black",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Back to Black",
+  "year": 2006,
+  "favorite": true,
+  "makers": [
+   "Amy Winehouse"
+  ],
+  "genres": [
+   "灵魂乐"
+  ],
+  "tracks": [
+   "Rehab",
+   "You Know I’m No Good",
+   "Me & Mr Jones",
+   "Just Friends",
+   "Back to Black",
+   "Love Is a Losing Game",
+   "Tears Dry on Their Own",
+   "Wake Up Alone",
+   "Some Unholy War",
+   "He Can Only Hold Her"
+  ]
+ },
+ {
+  "id": "album:sombr - i barely know her",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "I Barely Know Her",
+  "year": 2025,
+  "favorite": true,
+  "makers": [
+   "sombr"
+  ],
+  "genres": [
+   "独立流行"
+  ],
+  "songs": [
+   "back to friends"
+  ],
+  "tracks": [
+   "crushing",
+   "12 to 12",
+   "i wish i knew how to quit you",
+   "back to friends",
+   "canal street",
+   "dime",
+   "undressed",
+   "come closer",
+   "we never dated",
+   "under the mat"
+  ]
+ },
+ {
+  "id": "album:daniel caesar - freudian",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Freudian",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "Daniel Caesar"
+  ],
+  "genres": [
+   "R&B"
+  ],
+  "tracks": [
+   "Get You",
+   "Best Part",
+   "Hold Me Down",
+   "Neu Roses (Transgressor’s Song)",
+   "Loose",
+   "We Find Love",
+   "Blessed",
+   "Take Me Away",
+   "Transform",
+   "Freudian"
+  ]
+ },
+ {
+  "id": "album:gracie abrams - the secret of us",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "The Secret of Us",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "Gracie Abrams"
+  ],
+  "genres": [
+   "流行"
+  ],
+  "tracks": [
+   "Felt Good About You",
+   "Risk",
+   "Blowing Smoke",
+   "I Love You, I'm Sorry",
+   "us.",
+   "Let It Happen",
+   "Tough Love",
+   "I Knew It, I Know You",
+   "Gave You I Gave You I",
+   "Normal Thing",
+   "Good Luck Charlie",
+   "Free Now",
+   "Close to You"
+  ]
+ },
+ {
+  "id": "album:taylor swift - evermore",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "evermore",
+  "year": 2020,
+  "favorite": true,
+  "makers": [
+   "Taylor Swift"
+  ],
+  "genres": [
+   "独立民谣"
+  ],
+  "songs": [
+   "champagne problems"
+  ],
+  "tracks": [
+   "willow",
+   "champagne problems",
+   "gold rush",
+   "’tis the damn season",
+   "tolerate it",
+   "no body, no crime",
+   "happiness",
+   "dorothea",
+   "coney island",
+   "ivy",
+   "cowboy like me",
+   "long story short",
+   "marjorie",
+   "closure",
+   "evermore"
+  ]
+ },
+ {
+  "id": "album:aurora - all my demons greeting me as a friend",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "All My Demons Greeting Me as a Friend",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "AURORA"
+  ],
+  "genres": [
+   "流行"
+  ],
+  "songs": [
+   "Runaway"
+  ],
+  "tracks": [
+   "Runaway",
+   "Conqueror",
+   "Running With the Wolves",
+   "Lucky",
+   "Winter Bird",
+   "I Went Too Far",
+   "Through the Eyes of a Child",
+   "Warrior",
+   "Murder Song",
+   "Home",
+   "Under the Water",
+   "Black Water Lilies"
+  ]
+ },
+ {
+  "id": "album:one direction - up all night",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Up All Night",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "One Direction"
+  ],
+  "genres": [
+   "流行"
+  ],
+  "songs": [
+   "What Makes You Beautiful"
+  ],
+  "tracks": [
+   "What Makes You Beautiful",
+   "Gotta Be You",
+   "One Thing",
+   "More Than This",
+   "Up All Night",
+   "I Wish",
+   "Tell Me a Lie",
+   "Taken",
+   "I Want",
+   "Everything About You",
+   "Same Mistakes",
+   "Save You Tonight",
+   "Stole My Heart"
+  ]
+ },
+ {
+  "id": "album:mariah carey - e=mc²",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "E=MC²",
+  "year": 2008,
+  "favorite": true,
+  "makers": [
+   "Mariah Carey"
+  ],
+  "genres": [
+   "R&B"
+  ],
+  "songs": [
+   "Bye Bye"
+  ],
+  "tracks": [
+   "Migrate",
+   "Touch My Body",
+   "Cruise Control",
+   "I Stay in Love",
+   "Side Effects",
+   "I’m That Chick",
+   "Love Story",
+   "I’ll Be Lovin’ U Long Time",
+   "Last Kiss",
+   "Thanx 4 Nothin’",
+   "O.O.C.",
+   "For the Record",
+   "Bye Bye",
+   "I Wish You Well"
+  ]
+ },
+ {
+  "id": "album:avril lavigne - goodbye lullaby",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Goodbye Lullaby",
+  "year": 2011,
+  "favorite": true,
+  "makers": [
+   "Avril Lavigne"
+  ],
+  "genres": [
+   "流行摇滚"
+  ],
+  "songs": [
+   "Everybody Hurts"
+  ],
+  "tracks": [
+   "Black Star",
+   "What the Hell",
+   "Push",
+   "Wish You Were Here",
+   "Smile",
+   "Stop Standing There",
+   "I Love You",
+   "Everybody Hurts",
+   "Not Enough",
+   "4 Real",
+   "Darlin",
+   "Remember When",
+   "Goodbye",
+   "Alice"
+  ]
+ },
+ {
+  "id": "album:fun. - some nights",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Some Nights",
+  "year": 2012,
+  "favorite": true,
+  "makers": [
+   "fun."
+  ],
+  "genres": [
+   "独立流行"
+  ],
+  "tracks": [
+   "Some Nights (clean radio edit)"
+  ]
+ },
+ {
+  "id": "album:kanye west - donda",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Donda",
+  "year": 2021,
+  "favorite": true,
+  "makers": [
+   "Kanye West"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "Come to Life"
+  ],
+  "tracks": [
+   "Donda Chant",
+   "Jail",
+   "God Breathed",
+   "Off the Grid",
+   "Hurricane",
+   "Praise God",
+   "Jonah",
+   "Ok Ok",
+   "Junya",
+   "Believe What I Say",
+   "24",
+   "Remote Control",
+   "Moon",
+   "Heaven and Hell",
+   "Donda",
+   "Keep My Spirit Alive",
+   "Jesus Lord",
+   "New Again",
+   "Tell the Vision",
+   "Lord I Need You",
+   "Pure Souls",
+   "Come to Life",
+   "No Child Left Behind",
+   "Jail, Pt. 2",
+   "Ok Ok, Pt. 2",
+   "Junya, Pt. 2",
+   "Jesus Lord, Pt. 2"
+  ]
+ },
+ {
+  "id": "album:lil durk - almost healed",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Almost Healed",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "Lil Durk"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "All My Life"
+  ],
+  "tracks": [
+   "Therapy Session",
+   "Pelle Coat",
+   "All My Life",
+   "Never Again",
+   "Put Em on Ice",
+   "Big Dawg",
+   "Never Imagined",
+   "Sad Songs",
+   "Before Fajr",
+   "War Bout It",
+   "You Got Em",
+   "Grandson",
+   "300 Urus",
+   "Same Side",
+   "B12",
+   "At This Point We Stuck",
+   "Cross the Globe",
+   "Dru Hill",
+   "Belt2Ass",
+   "Stand by Me",
+   "Moment of Truth"
+  ]
+ },
+ {
+  "id": "album:a$ap ferg - still striving",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Still Striving",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "A$AP Ferg"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "Plain Jane"
+  ],
+  "tracks": [
+   "Trap and a Dream",
+   "Rubber Band Man",
+   "Olympian",
+   "Aww Yeah",
+   "What Do You Do",
+   "Coach Cartier",
+   "Mad Man",
+   "Plain Jane",
+   "Nasty (Who Dat)",
+   "The Mattress (remix)",
+   "One Night Savage",
+   "East Coast (remix)",
+   "Nandos",
+   "Tango"
+  ]
+ },
+ {
+  "id": "album:metro boomin - metro boomin presents spider-man: across the spider-verse",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Metro Boomin Presents Spider-Man: Across the Spider-Verse",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "Metro Boomin"
+  ],
+  "genres": [
+   "说唱",
+   "原声"
+  ],
+  "songs": [
+   "Self Love"
+  ],
+  "tracks": [
+   "Annihilate",
+   "Am I Dreaming",
+   "All the Way Live",
+   "Danger (Spider)",
+   "Hummingbird",
+   "Calling",
+   "Silk and Cologne (Spider‐Verse remix)",
+   "Link Up (Spider‐Verse remix)",
+   "Self Love",
+   "Home",
+   "Nonviolent Communication",
+   "Givin’ Up (Not the One)",
+   "Nas Morales"
+  ]
+ },
+ {
+  "id": "album:marshmello - alone",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Alone",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "Marshmello"
+  ],
+  "genres": [
+   "电子"
+  ],
+  "songs": [
+   "Alone"
+  ],
+  "tracks": [
+   "Alone"
+  ]
+ },
+ {
+  "id": "album:marshmello & bastille - happier",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Happier",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "Marshmello & Bastille"
+  ],
+  "genres": [
+   "电子",
+   "流行"
+  ],
+  "songs": [
+   "Happier"
+  ],
+  "tracks": [
+   "Happier"
+  ]
+ },
+ {
+  "id": "album:novo amor - bathing beach",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Bathing Beach",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "Novo Amor"
+  ],
+  "genres": [
+   "独立民谣"
+  ],
+  "songs": [
+   "Anchor"
+  ],
+  "tracks": [
+   "Carry You",
+   "Colourway",
+   "Anchor",
+   "Embody Me"
+  ]
+ },
+ {
+  "id": "album:athletics - who you are is not enough",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Who You Are Is Not Enough",
+  "year": 2012,
+  "favorite": true,
+  "makers": [
+   "Athletics"
+  ],
+  "genres": [
+   "后摇",
+   "情绪摇滚"
+  ],
+  "songs": [
+   "III (Find Yourself)"
+  ],
+  "tracks": [
+   "I",
+   "II",
+   "III",
+   "IV",
+   "V",
+   "I (Find Yourself)",
+   "II (Find Yourself)",
+   "III (Find Yourself)",
+   "IV (Find Yourself)",
+   "V (Find Yourself)"
+  ]
+ },
+ {
+  "id": "album:mei semones - animaru",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Animaru",
+  "year": 2025,
+  "favorite": true,
+  "makers": [
+   "Mei Semones"
+  ],
+  "genres": [
+   "爵士",
+   "波萨诺瓦"
+  ],
+  "songs": [
+   "Tora Moyo"
+  ],
+  "tracks": [
+   "Dumb Feeling",
+   "Dangomushi",
+   "Tora Moyo",
+   "I can do what I want",
+   "Animaru",
+   "Donguri",
+   "Norwegian Shag",
+   "Rat With Wings",
+   "Zarigani",
+   "Sasayaku Sakebu",
+   "Itsumo"
+  ]
+ },
+ {
+  "id": "album:potsu - just friends",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "just friends",
+  "year": 2017,
+  "favorite": true,
+  "makers": [
+   "potsu"
+  ],
+  "genres": [
+   "Lo-Fi 嘻哈"
+  ],
+  "tracks": [
+   "bird",
+   "fresh air",
+   "drowsy",
+   "heatwave",
+   "letting go",
+   "gazebo",
+   "lookin up",
+   "im in space",
+   "take me there",
+   "basement",
+   "upswingin",
+   "i dont wanna",
+   "gogo",
+   "moment's notice",
+   "faded",
+   "moonglow",
+   "going home",
+   "just friends",
+   "food court",
+   "swell",
+   "lean back",
+   "tunnel vision",
+   "whirl"
+  ]
+ },
+ {
+  "id": "album:lausse the cat - the mocking stars",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "The Mocking Stars",
+  "year": 2025,
+  "favorite": true,
+  "makers": [
+   "LAUSSE THE CAT"
+  ],
+  "genres": [
+   "爵士嘻哈"
+  ],
+  "tracks": [
+   "Blue Bossa",
+   "I.D.W.G.A.J",
+   "The Midnight Hour",
+   "A Dour Sun",
+   "The Mocking Stars",
+   "Space Cadet Cat",
+   "Cackles of the Mad",
+   "Tea Party",
+   "Keep On Walking",
+   "Moonlight Waltz",
+   "Peonies for Breakfast",
+   "Lotus Blossom"
+  ]
+ },
+ {
+  "id": "album:southpacific - constance",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Constance",
+  "year": 2000,
+  "favorite": true,
+  "makers": [
+   "Southpacific"
+  ],
+  "genres": [
+   "太空摇滚"
+  ],
+  "tracks": [
+   "Blue Lotus",
+   "Parallel Lines",
+   "E10 @ 182",
+   "Alamo",
+   "Analogue 9",
+   "Round (Forget What You Feel)",
+   "Built to Last",
+   "A Better Life Since",
+   "Stay Ahead, Far Behind",
+   "Pintail Gate",
+   "Automata",
+   "Instrumental",
+   "Telegraph Hill",
+   "Aria"
+  ]
+ },
+ {
+  "id": "album:the hellp - ll",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "LL",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "The Hellp"
+  ],
+  "genres": [
+   "电子"
+  ],
+  "tracks": [
+   "U",
+   "Go Somewhere",
+   "Colorado",
+   "Rllynice",
+   "Caustic",
+   "LL",
+   "Stunn",
+   "Halo",
+   "Sinamen",
+   "Ether",
+   "9_21",
+   "Shadow",
+   "Kill4me",
+   "Distribution"
+  ]
+ },
+ {
+  "id": "album:88rising - head in the clouds forever",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Head in the Clouds Forever",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "88rising"
+  ],
+  "genres": [
+   "流行",
+   "说唱"
+  ],
+  "songs": [
+   "California"
+  ],
+  "tracks": [
+   "Best Lover",
+   "froyo",
+   "T",
+   "California"
+  ]
+ },
+ {
+  "id": "album:toby fox - undertale soundtrack",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "UNDERTALE Soundtrack",
+  "year": 2015,
+  "favorite": true,
+  "makers": [
+   "Toby Fox"
+  ],
+  "genres": [
+   "8-bit",
+   "原声"
+  ],
+  "songs": [
+   "Bonetrousle",
+   "Enemy Approaching"
+  ],
+  "tracks": [
+   "Once Upon a Time",
+   "Start Menu",
+   "Your Best Friend",
+   "Fallen Down",
+   "Ruins",
+   "Uwa!! So Temperate♫",
+   "Anticipation",
+   "Unnecessary Tension",
+   "Enemy Approaching",
+   "Ghost Fight",
+   "Determination",
+   "Home",
+   "Home (music box)",
+   "Heartache",
+   "sans.",
+   "Nyeh Heh Heh!",
+   "Snowy",
+   "Uwa!! So Holiday♫",
+   "Dogbass",
+   "Mysterious Place",
+   "Dogsong",
+   "Snowdin Town",
+   "Shop",
+   "Bonetrousle",
+   "Dating Start!",
+   "Dating Tense!",
+   "Dating Fight!",
+   "Premonition",
+   "Danger Mystery",
+   "Undyne",
+   "Waterfall",
+   "Run!",
+   "Quiet Water",
+   "Memory",
+   "Bird That Carries You Over a Disproportionately Small Gap",
+   "Dummy!",
+   "Pathetic House",
+   "Spooktune",
+   "Spookwave",
+   "Ghouliday",
+   "Chill",
+   "Thundersnail",
+   "Temmie Village",
+   "Tem Shop",
+   "NGAHHH!!",
+   "Spear of Justice",
+   "Ooo",
+   "Alphys",
+   "It’s Showtime!",
+   "Metal Crusher",
+   "Another Medium",
+   "Uwa!! So HEATS!!♫",
+   "Stronger Monsters",
+   "Hotel",
+   "Can You Really Call This a Hotel, I Didn’t Receive a Mint on My Pillow or Anything",
+   "Confession",
+   "Live Report",
+   "Death Report",
+   "Spider Dance",
+   "Wrong Enemy!?",
+   "Oh! One True Love",
+   "Oh! Dungeon",
+   "It’s Raining Somewhere Else",
+   "CORE Approach",
+   "CORE",
+   "Last Episode!",
+   "Oh My…",
+   "Death by Glamour",
+   "For the Fans",
+   "Long Elevator",
+   "Undertale",
+   "Song That Might Play When You Fight Sans",
+   "The Choice",
+   "Small Shock",
+   "Barrier",
+   "Bergentrückung",
+   "ASGORE",
+   "You Idiot",
+   "Your Best Nightmare",
+   "Finale",
+   "An Ending",
+   "She’s Playing Piano",
+   "Here We Are",
+   "Amalgam",
+   "Fallen Down (reprise)",
+   "Don’t Give Up",
+   "Hopes and Dreams",
+   "Burn in Despair!",
+   "SAVE the World",
+   "His Theme",
+   "Final Power",
+   "Reunited",
+   "Menu (full)",
+   "Respite",
+   "Bring It In, Guys!",
+   "Last Goodbye",
+   "But the Earth Refused to Die",
+   "Battle Against a True Hero",
+   "Power of “NEO”",
+   "MEGALOVANIA",
+   "Good Night"
+  ]
+ },
+ {
+  "id": "album:lin-manuel miranda - hamilton: an american musical",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Hamilton: An American Musical",
+  "year": 2015,
+  "favorite": true,
+  "makers": [
+   "Lin-Manuel Miranda"
+  ],
+  "genres": [
+   "音乐剧"
+  ],
+  "songs": [
+   "Satisfied"
+  ],
+  "tracks": [
+   "Alexander Hamilton",
+   "Aaron Burr, Sir",
+   "My Shot",
+   "The Story of Tonight",
+   "The Schuyler Sisters",
+   "Farmer Refuted",
+   "You'll Be Back",
+   "Right Hand Man",
+   "A Winter's Ball",
+   "Helpless",
+   "Satisfied",
+   "The Story of Tonight (reprise)",
+   "Wait for It",
+   "Stay Alive",
+   "Ten Duel Commandments",
+   "Meet Me Inside",
+   "That Would Be Enough",
+   "Guns and Ships",
+   "History Has Its Eyes on You",
+   "Yorktown (The World Turned Upside Down)",
+   "What Comes Next?",
+   "Dear Theodosia",
+   "Non-Stop",
+   "What'd I Miss",
+   "Cabinet Battle #1",
+   "Take a Break",
+   "Say No to This",
+   "The Room Where It Happens",
+   "Schuyler Defeated",
+   "Cabinet Battle #2",
+   "Washington on Your Side",
+   "One Last Time",
+   "I Know Him",
+   "The Adams Administration",
+   "We Know",
+   "Hurricane",
+   "The Reynolds Pamphlet",
+   "Burn",
+   "Blow Us All Away",
+   "Stay Alive (reprise)",
+   "It's Quiet Uptown",
+   "The Election of 1800",
+   "Your Obedient Servant",
+   "Best of Wives and Best of Women",
+   "The World Was Wide Enough",
+   "Who Lives, Who Dies, Who Tells Your Story"
+  ]
+ },
+ {
+  "id": "album:glen hansard & markéta irglová - once",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Once",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "Glen Hansard & Markéta Irglová"
+  ],
+  "genres": [
+   "原声"
+  ],
+  "songs": [
+   "Falling Slowly"
+  ],
+  "tracks": [
+   "Falling Slowly",
+   "If You Want Me",
+   "Broken Hearted Hoover Fixer Sucker Guy",
+   "When Your Mind’s Made Up",
+   "Lies",
+   "Gold",
+   "The Hill",
+   "Fallen From the Sky",
+   "Leave",
+   "Trying to Pull Myself Away",
+   "All the Way Down",
+   "Once",
+   "Say It to Me Now"
+  ]
+ },
+ {
+  "id": "album:john williams - harry potter and the prisoner of azkaban",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Harry Potter and the Prisoner of Azkaban",
+  "year": 2004,
+  "favorite": true,
+  "makers": [
+   "John Williams"
+  ],
+  "genres": [
+   "原声"
+  ],
+  "songs": [
+   "Lumos! (Hedwig's Theme)"
+  ],
+  "tracks": [
+   "Lumos! (Hedwig’s Theme)",
+   "Aunt Marge’s Waltz",
+   "The Knight Bus",
+   "Apparition on the Train",
+   "Double Trouble",
+   "Buckbeak’s Flight",
+   "A Window to the Past",
+   "The Whomping Willow / The Snowball Fight",
+   "Secrets of the Castle",
+   "The Portrait Gallery",
+   "Hagrid the Professor",
+   "Monster Books / Boggarts!",
+   "Quidditch, Third Year",
+   "Lupin’s Transformation and Chasing Scabbers",
+   "The Patronus Light",
+   "The Werewolf Scene",
+   "Saving Buckbeak",
+   "Forward to Time Past",
+   "The Dementors Converge",
+   "Finale",
+   "Mischief Managed!"
+  ]
+ },
+ {
+  "id": "album:radwimps - 君の名は。",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "君の名は。",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "RADWIMPS"
+  ],
+  "genres": [
+   "原声"
+  ],
+  "songs": [
+   "かたわれ時",
+   "三葉のテーマ",
+   "デート"
+  ],
+  "tracks": [
+   "夢灯籠",
+   "三葉の通学",
+   "糸守高校",
+   "はじめての、東京",
+   "憧れカフェ",
+   "奥寺先輩のテーマ",
+   "ふたりの異変",
+   "前前前世 (movie ver.)",
+   "御神体",
+   "デート",
+   "秋祭り",
+   "記憶を呼び起こす瀧",
+   "飛騨探訪",
+   "消えた町",
+   "図書館",
+   "旅館の夜",
+   "御神体へ再び",
+   "口噛み酒トリップ",
+   "作戦会議",
+   "町長説得",
+   "三葉のテーマ",
+   "見えないふたり",
+   "かたわれ時",
+   "スパークル (movie ver.)",
+   "デート2",
+   "なんでもないや (movie edit.)",
+   "なんでもないや (movie ver.)"
+  ]
+ },
+ {
+  "id": "album:放課後ティータイム - 放課後ティータイムii",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "放課後ティータイムII",
+  "year": 2010,
+  "favorite": true,
+  "makers": [
+   "放課後ティータイム"
+  ],
+  "genres": [
+   "动漫原声"
+  ],
+  "tracks": [
+   "Ichigo Parfait ga Tomaranai",
+   "Pure Pure Heart",
+   "Honey Sweet Tea Time",
+   "Samidare 20 Love",
+   "Gohan wa Okazu",
+   "Tokimeki Sugar",
+   "Fuyu no Hi",
+   "U&I",
+   "Tenshi ni Furetayo!",
+   "Interlude",
+   "Ho-Kago Tea Time",
+   "Introduction",
+   "Fuwa Fuwa Time (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Curry Nochi Rice (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Watashi no Koi wa Hotchkiss (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Fude Pen ~Ball Pen~ (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Pure Pure Heart (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Ichigo Parfait ga Tomaranai (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Honey Sweet Tea Time (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Tokimeki Sugar (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Fuyu no Hi (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Samidare 20 Love (Ep. 23 \"Ho-Kago!\" Mix)",
+   "Gohan wa Okazu (Ep. 23 \"Ho-Kago!\" Mix)",
+   "U&I (Ep. 23 \"Ho-Kago!\" Mix)"
+  ]
+ },
+ {
+  "id": "album:赵雷 - 署前街少年",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "署前街少年",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "赵雷"
+  ],
+  "genres": [
+   "民谣"
+  ],
+  "songs": [
+   "我记得"
+  ],
+  "tracks": [
+   "阿卜杜拉",
+   "小雨中",
+   "少女",
+   "凌晨计程车",
+   "我记得",
+   "船长",
+   "程艾影",
+   "小行迹",
+   "三里屯的夜",
+   "署前街少年"
+  ]
+ },
+ {
+  "id": "album:毛不易 - 平凡的一天",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "平凡的一天",
+  "year": 2018,
+  "favorite": true,
+  "makers": [
+   "毛不易"
+  ],
+  "genres": [
+   "民谣流行"
+  ],
+  "songs": [
+   "平凡的一天"
+  ],
+  "tracks": [
+   "平凡的一天",
+   "给你给我",
+   "哎哟",
+   "一荤一素",
+   "南一道街",
+   "想你想你",
+   "像我这样的人",
+   "借",
+   "盛夏",
+   "消愁",
+   "芬芳一生",
+   "如果有一天我变得很有钱",
+   "给你给我 (ver. 2)",
+   "一荤一素 (ver. 2)",
+   "平凡的一天 (伴奏版)",
+   "给你给我 (伴奏版)",
+   "哎哟 (伴奏版)",
+   "一荤一素 (伴奏版)",
+   "南一道街 (伴奏版)",
+   "想你想你 (伴奏版)",
+   "像我这样的人 (伴奏版)",
+   "借 (伴奏版)",
+   "盛夏 (伴奏版)",
+   "消愁 (伴奏版)",
+   "芬芳一生 (伴奏版)",
+   "如果有一天我变得很有钱 (伴奏版)"
+  ]
+ },
+ {
+  "id": "album:張震嶽 - ok",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "OK",
+  "year": 2007,
+  "favorite": true,
+  "makers": [
+   "張震嶽"
+  ],
+  "genres": [
+   "流行摇滚"
+  ],
+  "songs": [
+   "小宇"
+  ],
+  "tracks": [
+   "思念是一種病",
+   "你說有個女孩",
+   "路口",
+   "很難",
+   "OK",
+   "孤獨的夜哨",
+   "再見",
+   "小宇",
+   "就讓這首歌",
+   "小星星",
+   "再見 (真情版)"
+  ]
+ },
+ {
+  "id": "album:方大同 - 梦想家",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "梦想家",
+  "year": 2024,
+  "favorite": true,
+  "makers": [
+   "方大同"
+  ],
+  "genres": [
+   "R&B"
+  ],
+  "songs": [
+   "Catch a Dream"
+  ],
+  "tracks": [
+   "XZMHXDXH",
+   "江湖中人",
+   "GF",
+   "Tango",
+   "才二十三",
+   "誰知愛是什麼",
+   "我不是農人",
+   "那沙漠里的水",
+   "回留",
+   "沒啥好說",
+   "Catch a Dream"
+  ]
+ },
+ {
+  "id": "album:宋岳庭 - life's a struggle",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Life's a Struggle",
+  "year": 2003,
+  "favorite": true,
+  "makers": [
+   "宋岳庭"
+  ],
+  "genres": [
+   "说唱"
+  ],
+  "songs": [
+   "Life's a Struggle"
+  ],
+  "tracks": [
+   "Intro",
+   "Life From L.A.",
+   "Trigger Effect",
+   "Love Song",
+   "太陽照在你臉上",
+   "Yeah...",
+   "Taiwan Pop Sucks, 2000",
+   "怎麼辦",
+   "Shang Guh",
+   "Beats From a Dusty Box",
+   "好無聊",
+   "Crum 6",
+   "Life's a Struggle",
+   "Interlude",
+   "Daydream",
+   "Outro",
+   "Life's a Struggle (Remix)",
+   "讓我自己飛",
+   "Toy Story"
+  ]
+ },
+ {
+  "id": "album:my little airport - 寂寞的星期五",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "寂寞的星期五",
+  "year": 2012,
+  "favorite": true,
+  "makers": [
+   "my little airport"
+  ],
+  "genres": [
+   "独立流行"
+  ],
+  "songs": [
+   "土瓜湾情歌"
+  ],
+  "tracks": [
+   "我們一起離開吧",
+   "回到中學的暑假",
+   "牛頭角青年",
+   "How Can You Fall In Love With A Guy Who Doesn’t Know Gainsbourg?",
+   "印度",
+   "My Little Angel",
+   "憂傷的嫖客",
+   "爺就是一名辭職撚",
+   "廣州足浴一夜",
+   "大象",
+   "寂寞的星期五",
+   "菊花的味道",
+   "去信和賣碟",
+   "羅曼蒂克",
+   "Re:迷惘的人生",
+   "Love Is Not A Romantic Song",
+   "悼二零一二年的夏",
+   "土瓜湾情歌"
+  ]
+ },
+ {
+  "id": "album:chinese football - chinese football",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Chinese Football",
+  "year": 2015,
+  "favorite": true,
+  "makers": [
+   "Chinese Football"
+  ],
+  "genres": [
+   "情绪摇滚"
+  ],
+  "songs": [
+   "地球上最后一个EMO男孩",
+   "帽子戏法",
+   "游戏结束"
+  ],
+  "tracks": [
+   "游戏开始",
+   "守门员",
+   "飞鱼转身",
+   "400米",
+   "不是人人都能穿十号球衣",
+   "世界悲",
+   "游戏暂停",
+   "地球上最后一个EMO男孩",
+   "红牌罚下",
+   "帽子戏法",
+   "再见米卢",
+   "盲人摸象",
+   "游戏结束"
+  ]
+ },
+ {
+  "id": "album:v是兔子wishtoday - 疼痛部",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "疼痛部",
+  "year": 2025,
+  "favorite": true,
+  "makers": [
+   "v是兔子wishtoday"
+  ],
+  "genres": [
+   "中西部情绪"
+  ],
+  "songs": [
+   "一个循环，冬天结束的时候",
+   "流水"
+  ],
+  "tracks": [
+   "intro",
+   "怯懦",
+   "超人少女",
+   "coneyislandbaby cover loureed(maybe)",
+   "广岛之恋还有哥伦比亚可乐是我们一起看的最后一场演出",
+   "桂花",
+   "合唱团，阴郁的夜晚",
+   "用受伤眼神瞪着持续以长大背叛时间里的什么根本东西的，我们",
+   "******",
+   "一个循环，冬天结束的时候",
+   "流水"
+  ]
+ },
+ {
+  "id": "album:大粉乐队 - 献给永远的",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "献给永远的",
+  "year": 2026,
+  "favorite": true,
+  "makers": [
+   "大粉乐队"
+  ],
+  "genres": [
+   "独立摇滚"
+  ],
+  "songs": [
+   "献给永远的"
+  ]
+ },
+ {
+  "id": "album:何欣穗 - 她的。發光搖擺",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "她的。發光搖擺",
+  "year": 2002,
+  "favorite": true,
+  "makers": [
+   "何欣穗"
+  ],
+  "genres": [
+   "独立流行"
+  ],
+  "tracks": [
+   "Famous",
+   "於是",
+   "我的歌詞",
+   "現在怎麼辦？",
+   "Sometimes",
+   "詭計",
+   "Light My Fire",
+   "根本",
+   "諷刺",
+   "MR.RIGHT",
+   "I want my life back",
+   "黃色太空衣",
+   "給女兒"
+  ]
+ },
+ {
+  "id": "album:鹿先森乐队 - 所有的酒，都不如你",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "所有的酒，都不如你",
+  "year": 2016,
+  "favorite": true,
+  "makers": [
+   "鹿先森乐队"
+  ],
+  "genres": [
+   "流行摇滚"
+  ],
+  "songs": [
+   "晚安"
+  ],
+  "tracks": [
+   "失眠",
+   "春风十里",
+   "愿长夜里有人陪你说话",
+   "Time",
+   "风云日记",
+   "你喜欢海却不喜欢山",
+   "我们拥抱亲吻相爱的人",
+   "很久以前",
+   "晚安"
+  ]
+ },
+ {
+  "id": "album:ellie goulding & juice wrld - hate me",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Hate Me",
+  "year": 2019,
+  "favorite": true,
+  "makers": [
+   "Ellie Goulding & Juice WRLD"
+  ],
+  "genres": [
+   "流行",
+   "说唱"
+  ],
+  "songs": [
+   "Hate Me"
+  ],
+  "tracks": [
+   "Hate Me"
+  ]
+ },
+ {
+  "id": "album:hayd - changes",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Changes",
+  "year": 2021,
+  "favorite": true,
+  "makers": [
+   "Hayd"
+  ],
+  "genres": [
+   "独立流行"
+  ],
+  "songs": [
+   "Head in the Clouds"
+  ],
+  "tracks": [
+   "Closure",
+   "Head In The Clouds",
+   "The Idea Of You",
+   "Faces",
+   "Airplane Mode",
+   "Changes"
+  ]
+ },
+ {
+  "id": "album:vøj - memory reboot",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Memory Reboot",
+  "year": 2023,
+  "favorite": true,
+  "makers": [
+   "VØJ"
+  ],
+  "genres": [
+   "电子",
+   "Phonk"
+  ],
+  "songs": [
+   "Memory Reboot"
+  ],
+  "tracks": [
+   "Memory Reboot"
+  ]
+ },
+ {
+  "id": "album:anson seabra - peter pan was right",
+  "kind": "album",
+  "category": "音乐",
+  "group": "音乐",
+  "title": "Peter Pan Was Right",
+  "year": 2022,
+  "favorite": true,
+  "makers": [
+   "Anson Seabra"
+  ],
+  "genres": [
+   "独立流行"
+  ],
+  "songs": [
+   "Peter Pan Was Right"
+  ],
+  "tracks": [
+   "Peter Pan was right"
+  ]
+ }
+]

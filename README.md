@@ -4,6 +4,8 @@
 
 ![首页](screenshots/home.jpg)
 
+自带将近三百部作品的海报和资料，下载构建后打开就是截图里的这面海报墙。影片和音乐要自己准备。
+
 一个原生的 Mac 软件，用 SwiftUI 和 AVKit 写成。没有账号，没有服务器，软件本身不联网，片库硬盘始终只读。需要 macOS 14 或更新的系统。
 
 ## 首页
@@ -63,7 +65,7 @@ ditto "JoyBoy Space.app" "/Applications/JoyBoy Space.app"
 
 ### 1. 选片库文件夹
 
-第一次打开时选一个文件夹，里面放“电影”“电视剧”“音乐”中的任意几个：
+没有片源也能直接逛。有片源的话，在右上角的齿轮里选一个文件夹，里面放“电影”“电视剧”“音乐”中的任意几个：
 
 ```
 电影/片名 (年份)/片名 (年份).mp4
@@ -79,18 +81,19 @@ ditto "JoyBoy Space.app" "/Applications/JoyBoy Space.app"
 - 同文件夹里的 `poster.jpg`、`folder.jpg`、`cover.jpg`、`backdrop.jpg`、`logo.png` 会直接使用。没有海报时，从视频里截一帧。
 - 把图片拖到海报上可以换海报。拖到详情页时，竖图当海报，横图当背景。
 
-### 2. 做自己的片单
+### 2. 改片单
 
-还没有文件的影剧和音乐，也可以先把海报摆上去。以后把文件放进片库，片名和年份对得上，那张海报就能直接播放。
+软件自带将近三百部影剧、动漫和专辑的海报、剧照、片名艺术字和简介，下载后不用另外准备。把片源放进片库，片名和年份对得上，那张海报就能直接播放。
+
+想换成自己喜欢的，就改 `catalog/` 里的电影、剧集、动漫、音乐四个文本文件。每行一条，用 `|` 分隔，第一行写着每一列是什么，第一列写 `*` 表示收藏。改完运行：
 
 ```bash
-cp -R catalog.example catalog
 python3 scripts/build-catalog.py
 ```
 
-`catalog/` 里的电影、剧集、动漫、音乐四个文本文件就是片单。每行一条，用 `|` 分隔，第一行写着每一列是什么，第一列写 `*` 表示收藏。改完再运行一次脚本，然后在软件里按 ⌘R。`catalog/` 不会提交到仓库。
+然后在软件里按 ⌘R。结果存在本机的数据文件夹里，从这时起软件只用你自己的这一份，不再用自带的。第一次运行要重新下载全部图片，会比较久。想把自己的片单也打进软件，再运行 `python3 scripts/pack-library.py`，然后重新构建。
 
-只有这个脚本会联网，而且只在你运行它的时候。影视资料来自 Cinemeta，动漫来自 AniList，音乐来自 MusicBrainz 和 Cover Art Archive，都不用账号。脚本最后会列出没找到或需要核对的条目。影视搜错时，把英文名那一列换成 IMDb 编号（`tt` 开头）；动漫写成“AniList 搜索名@IMDb 编号”。
+只有 `build-catalog.py` 会联网，而且只在你运行它的时候。影视资料来自 Cinemeta，动漫来自 AniList，音乐来自 MusicBrainz 和 Cover Art Archive，都不用账号。脚本最后会列出没找到或需要核对的条目。影视搜错时，把英文名那一列换成 IMDb 编号（`tt` 开头）；动漫写成“AniList 搜索名@IMDb 编号”。
 
 片名默认用官方的片名艺术字，深色的会自动提亮。没有艺术字的，按类型配一种字体。想自己指定，就写在 `catalog/标题.txt` 里：`片名|字体|颜色|剧照`。字体可以写宋体、黑体、楷体、行楷、隶书、细隶、魏碑、圆体、娃娃体、手札体、翩翩体、凌慧体、雅痞、仿宋，都是 macOS 自带的，没装的会退回宋体。
 
@@ -128,7 +131,7 @@ python3 scripts/import-from-jellyfin.py
 | `progress.json`、`marks.json`、`favorites.json` | 观看进度、标记和收藏，不要删 |
 | `notes.json` | 简介、类型、评分和演职人员，手填的也在这里，不要删 |
 | `artwork/custom/` | 自己换的图，还有从 Jellyfin 复制来的，不要删 |
-| `catalog.json`、`artwork/catalog/` | 片单脚本生成的，删了可以再跑一次 |
+| `catalog.json`、`artwork/catalog/` | 片单脚本生成的，删掉就变回软件自带的 |
 | `artwork/generated/`、`library.json`、`media-info.json` | 缓存，删了会重新生成 |
 
 ### 换图标
@@ -141,10 +144,13 @@ python3 scripts/import-from-jellyfin.py
 
 - `Sources/LocalCinemaCore`：扫描、文件名解析、片单、搜索、观看进度、`hev1` 兼容读取。没有界面代码。
 - `Sources/LocalCinema`：界面、视频播放器和音乐播放。
+- `Resources/library`：自带的片单、图片和资料。
 - `Tests`：核心库的测试，用 `swift test` 运行。
 
 关于 `hev1`：不少 MP4 把 HEVC 视频标成 `hev1`，而苹果的播放框架只认 `hvc1`，会直接拒绝打开。`HEVCTagPatch` 和 `MediaAsset` 在读进内存时替换这 4 个字节，画面仍由硬件解码，硬盘上的文件不变。
 
 ## 许可
 
-代码用 [MIT 许可](LICENSE)。仓库里不带任何影片、音乐和海报。截图里的画面、海报、片名艺术字和封面版权归各自的权利人，只用来展示软件的样子。
+代码用 [MIT 许可](LICENSE)，只包括代码。仓库里没有影片和音乐。
+
+`Resources/library/` 和截图里的海报、剧照、片名艺术字、专辑封面和人物照片，版权归各自的权利人，不在 MIT 许可范围内，只用来展示个人片单。权利人如果希望撤下某张图片，请提 issue，会尽快删除。

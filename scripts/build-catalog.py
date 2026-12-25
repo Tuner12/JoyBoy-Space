@@ -2,7 +2,7 @@
 """把 catalog/ 里的片单变成软件能显示的条目：查资料、取海报和封面，存到 JoyBoy Space 的数据文件夹。
 
 软件本身不联网，联网的只有这个脚本，而且只在你运行它的时候。用的都是免账号的公开接口：
-影视 Cinemeta，动漫 AniList，音乐 MusicBrainz 和 Cover Art Archive。取来的图片版权归原作者，只供自己看，不要传到别处。
+影视 Cinemeta，动漫 AniList，音乐 MusicBrainz 和 Cover Art Archive。取来的图片版权归各自的权利人。
 
 片单是用 | 分隔的文本，每行一条，第一列写 * 表示收藏。改完再运行一次就行，已经有的图片不会重复下载。
 搜不到或搜错时，把英文名那一列换成 IMDb 编号（tt 开头）；动漫写成“AniList 搜索名@IMDb 编号”。

@@ -39,7 +39,7 @@ struct AlbumView: View {
                     VStack(alignment: .leading, spacing: 22) {
                         Artwork(request: .poster(item)).frame(width: 340, height: 340).modifier(CardFrame())
                         if files.isEmpty {
-                            Button { model.revealFolder(for: item) } label: { Label("打开片库文件夹", systemImage: "folder") }.buttonStyle(GlassButtonStyle(height: 48))
+                            Button { model.revealFolder(for: item) } label: { Label(model.root == nil ? "选择片库文件夹…" : "打开片库文件夹", systemImage: "folder") }.buttonStyle(GlassButtonStyle(height: 48))
                         } else {
                             Button { model.playMusic(item) } label: { Label("播放", systemImage: "play.fill") }.buttonStyle(PlayButtonStyle()).disabled(model.problem != nil)
                         }
