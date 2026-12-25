@@ -91,7 +91,26 @@ def cinemeta(kind, english, year):
     return (fetch_json(f"{CINEMETA}/meta/{kind}/{imdb}.json") or {}).get("meta") or {"id": imdb}
 
 
+titles = {cells[0]: cells[1:] for cells in rows("标题", 4)}
+
+
+def add_title(entry, imdb):
+    """片名用官方艺术字，还是用 标题.txt 里指定的字体。"""
+    font, color, _ = titles.get(entry["title"], ("", "", ""))
+    if font: entry["titleFont"] = font
+    if color: entry["titleColor"] = color
+    if font in ("", "官方"): save_image(f"{METAHUB}/logo/medium/{imdb}/img", entry["id"], "logo", 800)
+    else: (art / f"{hashlib.sha256(entry['id'].encode()).digest()[:12].hex()}-logo.png").unlink(missing_ok=True)
+
+
+def add_backdrop(entry, imdb):
+    """横幅剧照。剧照上印着片名的不要，软件会改用虚化的海报。"""
+    if titles.get(entry["title"], ("", "", ""))[2] == "虚化": (art / f"{hashlib.sha256(entry['id'].encode()).digest()[:12].hex()}-backdrop.jpg").unlink(missing_ok=True)
+    else: save_image(f"{METAHUB}/background/medium/{imdb}/img", entry["id"], "backdrop", 1920)
+
+
 def add_cinemeta(entry, meta):
+    add_title(entry, meta["id"])
     entry["imdbID"] = meta["id"]
     if meta.get("moviedb_id"): entry["tmdbID"] = int(meta["moviedb_id"])
     if meta.get("imdbRating"): entry["imdb"] = float(meta["imdbRating"])
@@ -108,8 +127,10 @@ def film(cells, kind, category):
         add_cinemeta(entry, meta)
         base = meta["id"]
         if not save_image(f"{METAHUB}/poster/large/{base}/img", entry["id"], "poster", 1170): problems.append(f"没有海报：{title}")
-        save_image(f"{METAHUB}/background/medium/{base}/img", entry["id"], "backdrop", 1920)
-    else: problems.append(f"没找到：{title}（{english}，{year}）")
+        add_backdrop(entry, base)
+    else:
+        add_title(entry, "none")
+        problems.append(f"没找到：{title}（{english}，{year}）")
     return entry
 
 
@@ -140,7 +161,8 @@ def anime(cells):
     # AniList 的横图太扁，铺满窗口会糊，所以剧照仍从 Cinemeta 取。
     if meta := cinemeta("movie" if movie else "series", imdb or search.replace(" (2011)", ""), year):
         add_cinemeta(entry, meta)
-        save_image(f"{METAHUB}/background/medium/{meta['id']}/img", entry["id"], "backdrop", 1920)
+        add_backdrop(entry, meta["id"])
+    else: add_title(entry, "none")
     return entry
 
 

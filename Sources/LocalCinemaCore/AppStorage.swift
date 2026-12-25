@@ -36,6 +36,8 @@ public struct AppPaths: Sendable {
     public var catalog: URL { root.appendingPathComponent("catalog.json") }
     /// 用户在软件里点亮或取消的收藏。
     public var favorites: URL { root.appendingPathComponent("favorites.json") }
+    /// 想看、在看、看完的标记，不要删。
+    public var marks: URL { root.appendingPathComponent("marks.json") }
     public var catalogArt: URL { root.appendingPathComponent("artwork/catalog", isDirectory: true) }
     public var mediaInfo: URL { root.appendingPathComponent("media-info.json") }
     /// 自动生成的缩略图和封面，删掉会重新生成。

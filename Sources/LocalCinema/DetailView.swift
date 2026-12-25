@@ -67,7 +67,7 @@ struct DetailScreen<Extra: View>: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 26) {
-            TitleArt(request: .logo(shelf), title: shelf.title)
+            TitleArt(item: shelf)
             HStack(alignment: .bottom, spacing: 32) {
                 buttons.frame(width: 310)
                 infoColumn.frame(maxWidth: 620, alignment: .leading)
@@ -85,9 +85,12 @@ struct DetailScreen<Extra: View>: View {
                 HStack(spacing: 12) {
                     Button { model.play(item, fromStart: true) } label: { Label("从头", systemImage: "backward.end.fill") }
                         .buttonStyle(GlassButtonStyle()).disabled(model.problem != nil)
-                    let watched = progress?.watched == true
-                    Button { model.setWatched(!watched, id: item.id, duration: info?.duration) } label: { Label(watched ? "已看完" : "标为已看", systemImage: watched ? "checkmark.circle.fill" : "checkmark.circle") }
-                        .buttonStyle(GlassButtonStyle())
+                    // 电影用下面的“看完”，这里只管单集。
+                    if case .episode = item {
+                        let watched = progress?.watched == true
+                        Button { model.setWatched(!watched, id: item.id, duration: info?.duration) } label: { Label(watched ? "已看完" : "标为已看", systemImage: watched ? "checkmark.circle.fill" : "checkmark.circle") }
+                            .buttonStyle(GlassButtonStyle())
+                    }
                 }
             } else {
                 Button { model.revealFolder(for: shelf) } label: { Label("打开片库文件夹", systemImage: "folder") }.buttonStyle(GlassButtonStyle(height: 48))
@@ -129,6 +132,7 @@ struct DetailScreen<Extra: View>: View {
         if let genres = notes.genres?.nilIfEmpty { Text(genres).font(.system(size: 14)).foregroundStyle(.white.opacity(0.75)) }
         if let overview = notes.overview?.nilIfEmpty { Text(overview).font(.system(size: 15)).lineSpacing(5).lineLimit(5).help(overview) }
         HStack(spacing: 18) {
+            if shelf.category != .music { MarkPicker(item: shelf) }
             FavoriteButton(item: shelf)
             Menu {
                 Button("编辑简介和评分…") { editingNotes = true }
@@ -136,34 +140,6 @@ struct DetailScreen<Extra: View>: View {
                 ArtworkMenu(ownerID: ownerID)
             } label: { Label("编辑", systemImage: "pencil").font(.system(size: 13, weight: .medium)) }
                 .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.white.opacity(0.7))
-        }
-    }
-}
-
-/// 有艺术字片名就用图，没有就用宋体大字。
-struct TitleArt: View {
-    @EnvironmentObject private var model: AppModel
-    let request: ArtRequest
-    let title: String
-    var size: CGFloat = 66
-    @State private var image: CGImage?
-    @State private var checked = false
-
-    var body: some View {
-        Group {
-            if let image {
-                Image(decorative: image, scale: 1).resizable().interpolation(.high).scaledToFit().frame(maxWidth: 400, maxHeight: 150, alignment: .bottomLeading)
-                    .accessibilityElement().accessibilityLabel(title)
-            } else {
-                Text(title).font(Theme.display(title.count > 10 ? size * 0.73 : size)).lineLimit(2).minimumScaleFactor(0.6)
-                    .frame(maxWidth: 860, alignment: .leading).fixedSize(horizontal: false, vertical: true)
-                    .opacity(checked ? 1 : 0)
-            }
-        }
-        .shadow(color: .black.opacity(0.45), radius: 14)
-        .task(id: model.artRevision) {
-            image = await model.artwork.image(for: request, root: model.availableRoot)
-            checked = true
         }
     }
 }
@@ -279,6 +255,38 @@ struct PeopleLine: View {
                     if let name = url.absoluteString.dropFirst("joyboy:".count).removingPercentEncoding { model.search(for: name) }
                     return .handled
                 })
+        }
+    }
+}
+
+/// 想看、在看、看完，三选一，再点一次取消。
+struct MarkPicker: View {
+    @EnvironmentObject private var model: AppModel
+    let item: ShelfItem
+    var body: some View {
+        let state = model.state(of: item)
+        HStack(spacing: 2) {
+            ForEach(WatchStatus.allCases, id: \.self) { s in
+                let on = state.status == s
+                Button { model.mark(s, item) } label: {
+                    Label(s.rawValue + (on ? state.episodes.map { " \($0.done)/\($0.total)" } ?? "" : ""), systemImage: s.symbol).labelStyle(MarkLabel(showsIcon: on))
+                        .font(.system(size: 13, weight: on ? .semibold : .medium)).foregroundStyle(on ? Color(white: 0.08) : .white.opacity(0.75))
+                        .padding(.horizontal, 12).frame(height: 28).background(.white.opacity(on ? 0.94 : 0), in: Capsule()).contentShape(Capsule())
+                }
+                .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(2).background(.white.opacity(0.13), in: Capsule())
+        .animation(.easeOut(duration: 0.15), value: state)
+    }
+
+    private struct MarkLabel: LabelStyle {
+        let showsIcon: Bool
+        func makeBody(configuration: Configuration) -> some View {
+            HStack(spacing: 5) {
+                if showsIcon { configuration.icon.font(.system(size: 10, weight: .bold)) }
+                configuration.title
+            }
         }
     }
 }

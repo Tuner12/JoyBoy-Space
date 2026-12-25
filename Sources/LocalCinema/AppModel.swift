@@ -75,6 +75,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var library = Library() { didSet { rebuildShelf() } }
     private var catalog: [CatalogEntry] = []
     private var favorites: [String: Bool] = [:]
+    @Published private var marks: [String: WatchMark] = [:]
     /// 片单和片库对上号之后，界面上能看到的全部海报。
     @Published private(set) var shelf: [ShelfItem] = []
     /// 首页第一排。
@@ -115,6 +116,7 @@ final class AppModel: ObservableObject {
         mediaInfo = JSONFile.load([String: MediaInfo].self, from: paths.mediaInfo) ?? [:]
         if let index = JSONFile.load(LibraryIndex.self, from: paths.libraryIndex), index.root == settings.libraryPath { library = index.library }
         favorites = JSONFile.load([String: Bool].self, from: paths.favorites) ?? [:]
+        marks = JSONFile.load([String: WatchMark].self, from: paths.marks) ?? [:]
         loadCatalog()
         if progressStore.recoveredFrom != nil { notice = Notice(title: "观看进度损坏，已重新开始记录") }
         watchVolumes()
@@ -214,6 +216,25 @@ final class AppModel: ObservableObject {
         favorites[item.id] = !item.isFavorite
         JSONFile.save(favorites, to: paths.favorites)
         rebuildShelf()
+    }
+
+    // MARK: 想看、在看、看完
+
+    func state(of item: ShelfItem) -> WatchState { WatchState.of(item, progress: progress, mark: marks[item.id]) }
+
+    /// 再点一次同一个标记就是取消。
+    func mark(_ status: WatchStatus, _ item: ShelfItem) {
+        let next = state(of: item).status == status ? nil : status
+        // 有文件的，看完和取消看完要同时改播放记录，“继续观看”和选集里的勾才对得上。
+        if next == .watched || (next == nil && status == .watched) {
+            switch item.content {
+            case .movie(let m): setWatched(next == .watched, id: m.id, duration: duration(of: m.file, id: m.id))
+            case .series(let s): for e in s.allEpisodes { setWatched(next == .watched, id: e.id, duration: duration(of: e.file, id: e.id)) }
+            case .album, .none: break
+            }
+        }
+        marks[item.id] = WatchMark(status: next, updatedAt: Date())
+        JSONFile.save(marks, to: paths.marks)
     }
 
     func open(_ id: String) { if path.last != id { path.append(id) } }

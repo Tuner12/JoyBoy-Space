@@ -27,6 +27,8 @@ struct ArtRequest: Hashable {
     var catalogID: String?
     /// 海报墙上的小图，读进来时缩小，几百张也不占多少内存。
     var isCard = false
+    /// 没有图片时，用这个字体把片名写在占位的卡片上。
+    var style: TitleStyle?
 
     static func card(_ i: ShelfItem) -> ArtRequest { with(i, .poster) { $0.isCard = true } }
     static func poster(_ i: ShelfItem) -> ArtRequest { with(i, .poster) { _ in } }
@@ -46,6 +48,7 @@ struct ArtRequest: Hashable {
         case (.none, _): r = .init(ownerID: i.id, kind: kind, title: i.title, year: i.year)
         }
         r.catalogID = i.entry?.id
+        r.style = TitleStyle.pick(for: i)
         change(&r)
         return r
     }
@@ -107,11 +110,22 @@ actor ArtworkService {
         return image
     }
 
+    struct TitleLogo { var image: CGImage; var needsName: Bool }
+
+    /// 片名艺术字。片单取来的官方艺术字多半是外文，要在旁边补中文名；用户自己放的不用。
+    func titleLogo(for item: ShelfItem, root: URL?) async -> TitleLogo? {
+        let request = ArtRequest.logo(item)
+        guard let image = await image(for: request, root: root) else { return nil }
+        let own = request.image != nil || FileManager.default.fileExists(atPath: customURL(request.ownerID, .logo).path)
+        return TitleLogo(image: image, needsName: !own && item.entry?.titleFont != "官方")
+    }
+
     private func catalogImage(_ id: String, _ request: ArtRequest) -> CGImage? {
         let url = paths.catalogArt.appendingPathComponent("\(Self.hash(id))-\(request.kind.rawValue).\(request.kind.fileExtension)")
         let key = URL(fileURLWithPath: url.path + (request.isCard ? "#card" : ""))
         if let image = memory.object(forKey: key.path as NSString) { return image }
-        guard let image = Self.downsample(url, maxPixel: request.isCard ? 640 : request.kind.maxPixel) else { return nil }
+        guard var image = Self.downsample(url, maxPixel: request.isCard ? 640 : request.kind.maxPixel) else { return nil }
+        if request.kind == .logo { image = LogoArt.prepare(image) }
         remember(image, key)
         return image
     }

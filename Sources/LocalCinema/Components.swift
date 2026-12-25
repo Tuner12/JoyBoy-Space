@@ -66,7 +66,7 @@ struct Artwork: View {
                     ZStack {
                         LinearGradient(colors: [.white.opacity(0.10), .white.opacity(0.04)], startPoint: .top, endPoint: .bottom)
                         if request.kind == .portrait { Image(systemName: "person.fill").font(.system(size: 34)).foregroundStyle(.white.opacity(0.28)) }
-                        else { Text(request.title).font(Theme.display(request.kind == .poster ? 24 : 16)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.55)).padding(14) }
+                        else { Text(request.title).font(request.style?.font(24) ?? Theme.display(request.kind == .poster ? 24 : 16)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.55)).padding(14) }
                     }
                 }
             }

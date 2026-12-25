@@ -47,7 +47,7 @@ struct AlbumView: View {
                     }
                     .frame(width: 340)
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(item.title).font(Theme.display(item.title.count > 18 ? 38 : 52)).lineLimit(3).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
+                        Text(item.title).font(TitleStyle.pick(for: item).font(item.title.count > 18 ? 38 : 52)).lineLimit(3).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
                         PeopleLine(names: [item.artist].compactMap { $0 }).font(.system(size: 20))
                         Text([item.year.map(String.init), notes.genres?.nilIfEmpty].compactMap { $0 }.joined(separator: "  |  ")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white.opacity(0.75))
                         VStack(spacing: 0) { ForEach(rows) { TrackRow(number: $0.id + 1, title: $0.title, loved: $0.loved, track: $0.track, item: item, music: model.music) } }.padding(.top, 18)

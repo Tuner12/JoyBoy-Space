@@ -25,6 +25,9 @@ public struct CatalogEntry: Codable, Hashable, Identifiable, Sendable {
     public var imdb: Double?
     public var tmdbID: Int?
     public var minutes: Int?
+    /// 片名用哪种字体、什么颜色；写“官方”表示官方艺术字上已经是中文。
+    public var titleFont: String?
+    public var titleColor: String?
 
     public init(id: String, kind: Kind, category: Category, group: String = "", title: String, year: Int? = nil, favorite: Bool = false, makers: [String] = [], cast: [String] = [],
                 studio: String? = nil, genres: [String] = [], overview: String? = nil, aliases: [String] = [], songs: [String] = [], tracks: [String] = [], imdb: Double? = nil, tmdbID: Int? = nil, minutes: Int? = nil) {
@@ -41,6 +44,8 @@ public struct CatalogEntry: Codable, Hashable, Identifiable, Sendable {
                   favorite: try c.decodeIfPresent(Bool.self, forKey: .favorite) ?? false, makers: try list(.makers), cast: try list(.cast), studio: try c.decodeIfPresent(String.self, forKey: .studio),
                   genres: try list(.genres), overview: try c.decodeIfPresent(String.self, forKey: .overview), aliases: try list(.aliases), songs: try list(.songs), tracks: try list(.tracks),
                   imdb: try c.decodeIfPresent(Double.self, forKey: .imdb), tmdbID: try c.decodeIfPresent(Int.self, forKey: .tmdbID), minutes: try c.decodeIfPresent(Int.self, forKey: .minutes))
+        titleFont = try c.decodeIfPresent(String.self, forKey: .titleFont)
+        titleColor = try c.decodeIfPresent(String.self, forKey: .titleColor)
     }
 
     /// 扫描到的这部片子是不是这一条。两边都有 TMDB 编号就只看编号，否则比片名和年份。

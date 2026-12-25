@@ -99,10 +99,33 @@ struct WallView: View {
     @EnvironmentObject private var model: AppModel
     let category: LocalCinemaCore.Category
     @Binding var raised: Bool
+    @State private var filter: WatchStatus?
 
     var body: some View {
-        let groups = model.groups(in: category)
-        PosterPage(title: category.rawValue, groups: groups.map { (groups.count > 1 ? $0.title : nil, $0.items) }, raised: $raised)
+        let all = model.shelf.filter { $0.category == category }
+        // 只列出这个分类里真有的标记，一个都没标时整排不出现。
+        let used = category == .music ? [] : WatchStatus.allCases.filter { s in all.contains { model.state(of: $0).status == s } }
+        let picked = filter.flatMap { used.contains($0) ? $0 : nil }
+        let groups = model.groups(in: category).compactMap { g -> (title: String, items: [ShelfItem])? in
+            let items = picked == nil ? g.items : g.items.filter { model.state(of: $0).status == picked }
+            return items.isEmpty ? nil : (g.title, items)
+        }
+        PosterPage(title: category.rawValue, groups: groups.map { (groups.count > 1 || picked != nil && category != .anime ? $0.title : nil, $0.items) }, raised: $raised) {
+            if !used.isEmpty {
+                HStack(spacing: 6) {
+                    chip("全部", all.count, picked == nil) { filter = nil }
+                    ForEach(used, id: \.self) { s in chip(s.rawValue, all.filter { model.state(of: $0).status == s }.count, picked == s) { filter = s } }
+                }
+            }
+        }
+    }
+
+    private func chip(_ name: String, _ count: Int, _ on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text("\(name) \(count)").font(.system(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(on ? Color(white: 0.08) : .white.opacity(0.8))
+                .padding(.horizontal, 14).frame(height: 30).background(.white.opacity(on ? 0.94 : 0.12), in: Capsule()).contentShape(Capsule())
+        }
+        .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 
@@ -117,20 +140,22 @@ struct SearchResults: View {
         }
         // 最相关的那一类排在最前面。
         .sorted { a, b in (found.firstIndex(of: a.items[0]) ?? 0) < (found.firstIndex(of: b.items[0]) ?? 0) }
-        PosterPage(title: found.isEmpty ? "没有找到“\(model.query)”" : nil, groups: groups, raised: $raised)
+        PosterPage(title: found.isEmpty ? "没有找到“\(model.query)”" : nil, groups: groups, raised: $raised) {}
     }
 }
 
-private struct PosterPage: View {
+private struct PosterPage<Filters: View>: View {
     @EnvironmentObject private var model: AppModel
     let title: String?
     let groups: [(title: String?, items: [ShelfItem])]
     @Binding var raised: Bool
+    @ViewBuilder var filters: Filters
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 40) {
                 if let title { Text(title).font(Theme.display(40)).padding(.bottom, -10) }
+                filters
                 ForEach(groups.indices, id: \.self) { i in
                     VStack(alignment: .leading, spacing: 18) {
                         if let name = groups[i].title { Text(name).font(.system(size: 20, weight: .bold)) }

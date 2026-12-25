@@ -25,6 +25,8 @@ struct HomeView: View {
                     let rails = rails
                     ForEach(rails.prefix(1), id: \.title, content: row)
                     if !continued.isEmpty { continueRow(continued) }
+                    let wanted = model.shelf.filter { $0.category != .music && model.state(of: $0).status == .want }
+                    if !wanted.isEmpty { Rail(title: "想看", items: wanted, onFocus: focus) }
                     ForEach(rails.dropFirst(), id: \.title, content: row)
                 }
                 .frame(width: g.size.width, alignment: .leading)
@@ -161,7 +163,7 @@ private struct HeroText: View {
         let notes = model.notes(for: item)
         let facts = [item.year.map(String.init), item.category == .music ? item.artist : item.entry?.makers.prefix(2).joined(separator: "、").nilIfEmpty, notes.genres?.nilIfEmpty, notes.ratings?.imdb.map { "IMDb " + Ratings.outOfTen($0) }]
         return VStack(alignment: .leading, spacing: 14) {
-            TitleArt(request: .logo(item), title: item.title, size: 54)
+            TitleArt(item: item, size: 54)
             Text(facts.compactMap { $0 }.joined(separator: "  |  ")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
             if let overview = notes.overview?.nilIfEmpty { Text(overview).font(.system(size: 15)).lineSpacing(5).lineLimit(2).frame(maxWidth: 640, alignment: .leading) }
             if let resumeText {
@@ -333,25 +335,15 @@ struct PosterCard: View {
         if case .movie(let m) = item.content, let edition = m.edition { return [m.year.map(String.init), edition].compactMap { $0 }.joined(separator: " · ") }
         return [item.year.map(String.init), item.entry?.makers.first].compactMap { $0 }.joined(separator: " · ")
     }
-    private var watched: Bool {
-        switch item.content {
-        case .movie(let m): return model.progress[m.id]?.watched == true
-        case .series(let s): return s.allEpisodes.allSatisfy { model.progress[$0.id]?.watched == true }
-        case .album, .none: return false
-        }
-    }
-    private var fraction: Double? {
-        guard case .movie(let m) = item.content, let p = model.progress[m.id], p.isInProgress else { return nil }
-        return p.fraction
-    }
 
     var body: some View {
+        let state = model.state(of: item), fraction = state.fraction
         Button { model.open(item.id) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Artwork(request: .card(item))
                     .aspectRatio(item.category == .music ? 1 : 2 / 3, contentMode: .fit)
                     .overlay(alignment: .bottom) { if let fraction { ProgressBar(fraction: fraction).padding(10) } }
-                    .overlay(alignment: .topTrailing) { if watched { WatchedBadge().padding(9) } }
+                    .overlay(alignment: .topTrailing) { StatusBadge(state: state).padding(8) }
                     .overlay(alignment: .bottomTrailing) { if item.isPlayable, fraction == nil { PlayableBadge().padding(9) } }
                     .modifier(CardFrame(dropTargeted: dropTargeted))
                 VStack(alignment: .leading, spacing: 3) {
@@ -361,14 +353,47 @@ struct PosterCard: View {
             }
         }
         .buttonStyle(CardButtonStyle())
-        .accessibilityLabel([item.title, detail, item.isPlayable ? "可以播放" : ""].filter { !$0.isEmpty }.joined(separator: "，"))
+        .accessibilityLabel([item.title, detail, state.status?.rawValue ?? "", item.isPlayable ? "可以播放" : ""].filter { !$0.isEmpty }.joined(separator: "，"))
         .onDrop(of: ImageDrop.types, isTargeted: $dropTargeted) { providers in
             ImageDrop.load(providers) { model.setArtwork($0, ownerID: item.id, kind: .poster) }
         }
         .contextMenu {
             Button(item.isFavorite ? "取消收藏" : "收藏") { model.toggleFavorite(item) }
+            if item.category != .music {
+                Divider()
+                ForEach(WatchStatus.allCases, id: \.self) { s in
+                    Toggle(s.rawValue, isOn: Binding(get: { model.state(of: item).status == s }, set: { _ in model.mark(s, item) }))
+                }
+            }
             Divider()
             ArtworkMenu(ownerID: item.id)
+        }
+    }
+}
+
+/// 海报右上角：想看、在看（剧集带集数）、看完。
+struct StatusBadge: View {
+    let state: WatchState
+    var body: some View {
+        if let status = state.status {
+            HStack(spacing: 4) {
+                Image(systemName: status.symbol).font(.system(size: 10, weight: .bold))
+                Text(status.rawValue + (state.episodes.map { " \($0.done)/\($0.total)" } ?? "")).font(.system(size: 11, weight: .semibold)).monospacedDigit()
+            }
+            .foregroundStyle(status == .watched ? Color(white: 0.08) : .white)
+            .padding(.horizontal, 8).frame(height: 22)
+            .background(status == .watched ? AnyShapeStyle(.white.opacity(0.94)) : status == .watching ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(.black.opacity(0.72)), in: Capsule())
+            .shadow(color: .black.opacity(0.35), radius: 5)
+        }
+    }
+}
+
+extension WatchStatus {
+    var symbol: String {
+        switch self {
+        case .want: return "bookmark.fill"
+        case .watching: return "play.fill"
+        case .watched: return "checkmark"
         }
     }
 }
