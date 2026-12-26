@@ -75,7 +75,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var library = Library() { didSet { rebuildShelf() } }
     private var catalog: [CatalogEntry] = []
     private var favorites: [String: Bool] = [:]
-    @Published private var marks: [String: WatchMark] = [:]
+    @Published private(set) var marks: [String: WatchMark] = [:]
     /// 片单和片库对上号之后，界面上能看到的全部海报。
     @Published private(set) var shelf: [ShelfItem] = []
     /// 首页第一排。
@@ -97,7 +97,8 @@ final class AppModel: ObservableObject {
     @Published var tab: Tab = .home
     /// 打开的详情页，后开的在后面，返回时依次退出。
     @Published private(set) var path: [String] = []
-    @Published var query = ""
+    let typed = TypedQuery()
+    var query: String { get { typed.text } set { typed.text = newValue } }
     /// 加一就把光标放进搜索框。
     @Published var searchRequests = 0
     @Published var player: PlayerController?
@@ -216,6 +217,7 @@ final class AppModel: ObservableObject {
         return order.sorted { rank($0) < rank($1) }.map { ($0, byGroup[$0]!) }
     }
     var results: [ShelfItem] { searchIndex.search(query) }
+    func find(_ query: String) async -> SearchOutcome { await Task.detached(priority: .userInitiated) { [searchIndex] in searchIndex.find(query) }.value }
 
     func toggleFavorite(_ item: ShelfItem) {
         favorites[item.id] = !item.isFavorite
