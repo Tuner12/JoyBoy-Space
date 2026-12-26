@@ -1,56 +1,54 @@
-<p align="center"><img src="screenshots/icon.png" width="128" alt="图标：戴草帽的播放键"></p>
-<h1 align="center">JoyBoy Space</h1>
-<p align="center">把自己喜欢的电影、剧集、动漫和音乐放在一面墙上，本地有文件的点开就播。</p>
+<p align="center"><img src="screenshots/banner.webp" width="100%" alt="JoyBoy Space：我喜欢的，都在这面墙上"></p>
 
-![首页](screenshots/home.jpg)
+<p align="center"><b>Mac 上的私人影院</b><br>电影、剧集、动漫、音乐，挂满一面墙，点开就播。</p>
 
-自带将近三百部作品的海报和资料，下载构建后打开就是截图里的这面海报墙。影片和音乐要自己准备。
+<p align="center">
+<a href="#逛一逛">逛一逛</a>　·　<a href="#装上">装上</a>　·　<a href="#放进自己的片子">放进自己的片子</a>　·　<a href="#快捷键">快捷键</a>　·　<a href="#更多">更多</a>
+</p>
 
-一个原生的 Mac 软件，用 SwiftUI 和 AVKit 写成。没有账号，没有服务器，软件本身不联网，片库硬盘始终只读。需要 macOS 14 或更新的系统。
+<br>
 
-## 首页
+## 逛一逛
 
-底部一排排海报可以左右滑，鼠标停在哪张上面，大图就换成哪一部。右下角带播放标记的，说明硬盘里已经有文件。
+### 停在哪张海报，就走进哪部片
 
-![鼠标停在海报上](screenshots/home-hover.jpg)
+<img src="screenshots/home.webp" width="100%" alt="鼠标依次停在不同海报上，首页跟着换">
 
-| 往下滑是各个分类 | 剧集、动漫和音乐接在后面 |
-| --- | --- |
-| ![电影](screenshots/home-rails.jpg) | ![剧集](screenshots/home-rails-2.jpg) |
+<br>
 
-| 电影 | 动漫 | 音乐 |
-| --- | --- | --- |
-| ![电影](screenshots/movies.jpg) | ![动漫](screenshots/anime.jpg) | ![音乐](screenshots/music.jpg) |
+### 每部片，用它自己的字
 
-每部影剧可以标“想看”“在看”“看完”，没有片源的也能标：在详情页点，或者右键点海报。硬盘里有文件的会跟着播放自动变，剧集还会显示看到第几集。标过以后，分类页可以按标记筛选，首页会多出一排“想看”。
+<img src="screenshots/titles.webp" width="100%" alt="花样年华、你的名字、我的阿勒泰、孤独摇滚、绝命毒师、海贼王的详情页">
 
-![按标记筛选](screenshots/marks.jpg)
+<br>
 
-按 ⌘F 搜索，片名、原名、导演、演员、歌手、歌名都能搜，也认拼音和首字母，比如 `hynh` 能找到《花样年华》。在详情页点人名，会列出这个人的其他作品。
+### 灯关了，开演
 
-| 搜索 | 专辑 |
-| --- | --- |
-| ![搜索王家卫](screenshots/search.jpg) | ![专辑页](screenshots/album.jpg) |
+<img src="screenshots/hp-detail.webp" width="100%" alt="《哈利·波特》详情页">
 
-## 点进去以后
+<img src="screenshots/hp-play.webp" width="100%" alt="播放画面">
 
-标题用的是每部作品自己的片名艺术字。以《哈利·波特》为例：
+| 拖到哪，看到哪 | 按住画面，两倍速 |
+| :---: | :---: |
+| <img src="screenshots/hp-scrub.webp" alt="拖动进度条时的预览"> | <img src="screenshots/hp-boost.webp" alt="按住画面两倍速"> |
+| **分集和演员** | **全屏，只剩画面** |
+| <img src="screenshots/hp-cast.webp" alt="分集和演职人员"> | <img src="screenshots/hp-play-2.webp" alt="播放画面"> |
 
-![详情页](screenshots/hp-detail.jpg)
+<br>
 
-![分集和演职人员](screenshots/hp-cast.jpg)
+### 一整面墙
 
-![播放](screenshots/hp-play.jpg)
+| 电影 | 动漫 |
+| :---: | :---: |
+| <img src="screenshots/movies.webp" alt="电影"> | <img src="screenshots/anime.webp" alt="动漫"> |
+| **音乐** | **专辑** |
+| <img src="screenshots/music.webp" alt="音乐"> | <img src="screenshots/album.webp" alt="专辑页"> |
+| **想看、在看、看完** | **片名、人名、拼音，都搜得到** |
+| <img src="screenshots/marks.webp" alt="按标记筛选"> | <img src="screenshots/search.webp" alt="搜索"> |
 
-![播放](screenshots/hp-play-2.jpg)
+<br>
 
-| 拖动进度条，画面跟着走 | 按住画面 2 倍速，松手恢复 |
-| --- | --- |
-| ![拖动进度条](screenshots/hp-scrub.jpg) | ![按住 2 倍速](screenshots/hp-boost.jpg) |
-
-## 安装
-
-先装好 Xcode 或命令行工具（`xcode-select --install`），然后：
+## 装上
 
 ```bash
 git clone https://github.com/Tuner12/JoyBoy-Space.git
@@ -59,98 +57,131 @@ cd JoyBoy-Space
 ditto "JoyBoy Space.app" "/Applications/JoyBoy Space.app"
 ```
 
-`build.sh` 会跑测试、编译、打包并做本地签名，不需要开发者账号。更新时先退出软件，再重新执行后两行。每次重新构建，签名都会变，macOS 会再问一次硬盘权限。
+> [!NOTE]
+> 需要 macOS 14 以上和 Xcode 命令行工具（`xcode-select --install`）。
+> 近三百部作品的海报和资料已经在里面，装好就是上面的样子。影片和音乐，放你自己的。
 
-## 使用
+<br>
 
-### 1. 选片库文件夹
-
-没有片源也能直接逛。有片源的话，在右上角的齿轮里选一个文件夹，里面放“电影”“电视剧”“音乐”中的任意几个：
+## 放进自己的片子
 
 ```
-电影/片名 (年份)/片名 (年份).mp4
-电视剧/剧名 (年份)/Season 01/剧名 S01E01 - 集名.mp4
-音乐/歌手 - 专辑/01 歌名.m4a
-音乐/歌手/专辑/01 歌名.flac
-音乐/歌手 - 歌名.mp3
+我的片库
+├── 电影
+│   └── 花样年华 (2000)
+│       └── 花样年华 (2000).mp4
+├── 电视剧
+│   └── 哈利·波特 (2026)
+│       └── Season 01
+│           └── 哈利·波特 S01E01 - 大难不死的男孩.mp4
+└── 音乐
+    └── Linkin Park - Hybrid Theory
+        └── 01 Papercut.flac
 ```
 
-片库在外接硬盘上时，macOS 会问是否允许访问“可移除的宗卷”，不允许就读不到。放进新文件后按 ⌘R 刷新。
+点右上角的齿轮，选中这个文件夹。以后加了新片，按 <kbd>⌘</kbd> <kbd>R</kbd>。
 
-- 视频支持 MP4、M4V、MOV。MKV 等格式放不了，会列在右上角的齿轮菜单里。
-- 同文件夹里的 `poster.jpg`、`folder.jpg`、`cover.jpg`、`backdrop.jpg`、`logo.png` 会直接使用。没有海报时，从视频里截一帧。
-- 把图片拖到海报上可以换海报。拖到详情页时，竖图当海报，横图当背景。
+片名和年份对得上，墙上那张海报就能播了。视频认 MP4、M4V、MOV。片库只读，一个字节都不会动。
 
-### 2. 改片单
+<br>
 
-软件自带将近三百部影剧、动漫和专辑的海报、剧照、片名艺术字和简介，下载后不用另外准备。把片源放进片库，片名和年份对得上，那张海报就能直接播放。
+## 快捷键
 
-想换成自己喜欢的，就改 `catalog/` 里的电影、剧集、动漫、音乐四个文本文件。每行一条，用 `|` 分隔，第一行写着每一列是什么，第一列写 `*` 表示收藏。改完运行：
+| | |
+| :--- | :--- |
+| <kbd>空格</kbd>　或单击画面 | 暂停、继续 |
+| <kbd>→</kbd>　或画面，按住不放 | 两倍速，松手恢复 |
+| <kbd>←</kbd> <kbd>→</kbd> | 退、进 10 秒，连按累加 |
+| <kbd>↑</kbd> <kbd>↓</kbd>　<kbd>M</kbd> | 音量、静音 |
+| <kbd>F</kbd>　或双击画面 | 全屏 |
+| <kbd>N</kbd> | 下一集 |
+| <kbd>Esc</kbd> | 返回 |
+| <kbd>⌘</kbd> <kbd>F</kbd> | 搜索 |
+
+<br>
+
+## 更多
+
+<details>
+<summary><b>换海报、换图标</b></summary>
+<br>
+
+把图片拖到海报上就换好了。拖进详情页，竖图当海报，横图当背景。
+
+片子旁边的 `poster.jpg`、`backdrop.jpg`、`logo.png` 会直接拿来用，音乐认 `cover.jpg` 和 `folder.jpg`。
+
+图标：把自己的图命名为 `custom-icon.png`，放在 `build.sh` 旁边，重新构建。
+
+</details>
+
+<details>
+<summary><b>换成自己的片单</b></summary>
+<br>
+
+片单是 `catalog/` 里的四个文本文件，一行一部，行首的 `*` 是收藏。改完运行：
 
 ```bash
 python3 scripts/build-catalog.py
 ```
 
-然后在软件里按 ⌘R。结果存在本机的数据文件夹里，从这时起软件只用你自己的这一份，不再用自带的。第一次运行要重新下载全部图片，会比较久。想把自己的片单也打进软件，再运行 `python3 scripts/pack-library.py`，然后重新构建。
+回到软件按 <kbd>⌘</kbd> <kbd>R</kbd>。海报和资料来自 Cinemeta、AniList、MusicBrainz 和 Cover Art Archive，不用账号，第一次会久一点。
 
-只有 `build-catalog.py` 会联网，而且只在你运行它的时候。影视资料来自 Cinemeta，动漫来自 AniList，音乐来自 MusicBrainz 和 Cover Art Archive，都不用账号。脚本最后会列出没找到或需要核对的条目。影视搜错时，把英文名那一列换成 IMDb 编号（`tt` 开头）；动漫写成“AniList 搜索名@IMDb 编号”。
+- 找错了：把英文名那一列换成 IMDb 编号，动漫写成 `AniList 搜索名@IMDb 编号`。
+- 换片名的字体和颜色：写在 `catalog/标题.txt`。
+- 打包进软件：运行 `python3 scripts/pack-library.py`，再构建一次。
 
-片名默认用官方的片名艺术字，深色的会自动提亮。没有艺术字的，按类型配一种字体。想自己指定，就写在 `catalog/标题.txt` 里：`片名|字体|颜色|剧照`。字体可以写宋体、黑体、楷体、行楷、隶书、细隶、魏碑、圆体、娃娃体、手札体、翩翩体、凌慧体、雅痞、仿宋，都是 macOS 自带的，没装的会退回宋体。
+</details>
 
-### 3. 从 Jellyfin 搬资料（可选）
+<details>
+<summary><b>从 Jellyfin 搬资料</b></summary>
+<br>
 
-本机 Jellyfin 已经下载过的海报、背景、片名艺术字、简介、演职人员和社区评分可以直接复制过来，只读 Jellyfin，不联网：
+先用 JoyBoy Space 打开过片库，退出后运行：
 
 ```bash
 python3 scripts/import-from-jellyfin.py
 ```
 
-先用 JoyBoy Space 扫描过一次，退出软件再运行。可以重复运行：手填的评分和已有的简介会保留，想用 Jellyfin 的内容覆盖就加 `--overwrite`。
+海报、简介、演员和评分会从本机的 Jellyfin 复制过来。手填过的内容会留着，想全部覆盖就加 `--overwrite`。
 
-### 播放时的操作
+</details>
 
-| 操作 | 作用 |
-| --- | --- |
-| 单击画面、空格 | 暂停 / 继续 |
-| 按住画面、按住 → | 2 倍速，松手恢复；已经是 2 倍时按住是 3 倍 |
-| 双击画面、F | 切换全屏 |
-| ← → | 快退 / 快进 10 秒，连按会累加 |
-| ↑ ↓、M | 音量、静音 |
-| N | 下一集 |
-| 拖进度条 | 画面跟着走，按 Esc 放弃这次拖动 |
-| Esc | 退出播放；在详情页是返回 |
+<details>
+<summary><b>数据在哪</b></summary>
+<br>
 
-右上角的齿轮里可以关掉“播放时自动全屏”和“自动播放下一集”，也可以更换片库文件夹。音乐从头到尾放完一张专辑，键盘上的播放键也能控制。
+`~/Library/Application Support/JoyBoy Space/`
 
-### 数据放在哪里
+| | |
+| :--- | :--- |
+| `progress.json`　`marks.json`　`favorites.json` | 进度、标记、收藏，别删 |
+| `notes.json`　`artwork/custom/` | 手填的资料、自己换的图，别删 |
+| `catalog.json`　`artwork/catalog/` | 自己生成的片单，删掉就回到自带的 |
+| 其他 | 缓存，会重新生成 |
 
-都在 `~/Library/Application Support/JoyBoy Space/`：
+</details>
 
-| 文件 | 内容 |
-| --- | --- |
-| `progress.json`、`marks.json`、`favorites.json` | 观看进度、标记和收藏，不要删 |
-| `notes.json` | 简介、类型、评分和演职人员，手填的也在这里，不要删 |
-| `artwork/custom/` | 自己换的图，还有从 Jellyfin 复制来的，不要删 |
-| `catalog.json`、`artwork/catalog/` | 片单脚本生成的，删掉就变回软件自带的 |
-| `artwork/generated/`、`library.json`、`media-info.json` | 缓存，删了会重新生成 |
+<details>
+<summary><b>看代码</b></summary>
+<br>
 
-### 换图标
+SwiftUI 和 AVKit，没有第三方依赖。没有账号，没有服务器，软件不联网。
 
-默认图标是用代码画的，一共三个方案，用 `ICON=1 ./build.sh`、`ICON=2`、`ICON=3` 切换。想用自己的图片，就放到 `build.sh` 旁边，命名为 `custom-icon.png`（也可以是 jpg 或 heic），再构建一次。
+```
+Sources/LocalCinemaCore   扫描、片单、搜索、进度
+Sources/LocalCinema       界面和播放器
+Resources/library         自带的海报和资料
+Tests                     swift test
+```
 
-## 代码结构
+不少 MP4 把 HEVC 标成 `hev1`，苹果的播放框架打不开。`HEVCTagPatch` 在内存里把它改成 `hvc1`，照样硬件解码，文件不动。
 
-工程内部的代号是 LocalCinema。
+</details>
 
-- `Sources/LocalCinemaCore`：扫描、文件名解析、片单、搜索、观看进度、`hev1` 兼容读取。没有界面代码。
-- `Sources/LocalCinema`：界面、视频播放器和音乐播放。
-- `Resources/library`：自带的片单、图片和资料。
-- `Tests`：核心库的测试，用 `swift test` 运行。
-
-关于 `hev1`：不少 MP4 把 HEVC 视频标成 `hev1`，而苹果的播放框架只认 `hvc1`，会直接拒绝打开。`HEVCTagPatch` 和 `MediaAsset` 在读进内存时替换这 4 个字节，画面仍由硬件解码，硬盘上的文件不变。
+<br>
 
 ## 许可
 
-代码用 [MIT 许可](LICENSE)，只包括代码。仓库里没有影片和音乐。
+代码是 [MIT](LICENSE)。
 
-`Resources/library/` 和截图里的海报、剧照、片名艺术字、专辑封面和人物照片，版权归各自的权利人，不在 MIT 许可范围内，只用来展示个人片单。权利人如果希望撤下某张图片，请提 issue，会尽快删除。
+海报、剧照、片名艺术字、专辑封面和人物照片的版权归各自的权利人，不在 MIT 范围内，只用来展示个人片单。需要撤下某张，提个 issue，会尽快删除。
