@@ -458,11 +458,11 @@ final class PlayerController: ObservableObject {
 
     func changeVolume(by delta: Double) { setVolume(volume + delta) }
 
-    func setVolume(_ value: Double) {
+    func setVolume(_ value: Double, shows: Bool = true) {
         volume = (min(1, max(0, value)) * 100).rounded() / 100
         player.volume = Float(volume * gain)
         model.settings.volume = volume
-        show(Hint(symbol: volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill", text: "音量 \(Int((volume * 100).rounded()))%"))
+        if shows { show(Hint(symbol: volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill", text: "\(Int((volume * 100).rounded()))%")) }
     }
 
     // MARK: 倍速
@@ -553,6 +553,7 @@ final class PlayerController: ObservableObject {
     private var pointerAnchor: CGPoint?
     /// 进出全屏的动画会让画面在指针下面移动，这时不算指针在动。
     private var isResizing = false
+    @Published private(set) var isFullScreen = WindowControl.isFullScreen
 
     /// 碰到桌子时指针也会动一两下，移开几点才算数。
     func pointerMoved(to point: CGPoint) {
@@ -599,8 +600,11 @@ final class PlayerController: ObservableObject {
 
     private func watchFullScreen() {
         let center = NotificationCenter.default
-        for name in [NSWindow.willEnterFullScreenNotification, NSWindow.willExitFullScreenNotification] {
-            center.publisher(for: name).sink { [weak self] _ in self?.isResizing = true }.store(in: &observers)
+        for (name, enters) in [(NSWindow.willEnterFullScreenNotification, true), (NSWindow.willExitFullScreenNotification, false)] {
+            center.publisher(for: name).sink { [weak self] _ in
+                self?.isResizing = true
+                self?.isFullScreen = enters
+            }.store(in: &observers)
         }
         for name in [NSWindow.didEnterFullScreenNotification, NSWindow.didExitFullScreenNotification] {
             center.publisher(for: name).delay(for: .seconds(0.2), scheduler: DispatchQueue.main).sink { [weak self] _ in self?.isResizing = false }.store(in: &observers)
@@ -791,6 +795,7 @@ enum WindowControl {
 
     private static var window: NSWindow? { NSApp.windows.first { $0.canBecomeMain && $0.styleMask.contains(.resizable) } }
     private static func isFullScreen(_ w: NSWindow) -> Bool { w.styleMask.contains(.fullScreen) }
+    static var isFullScreen: Bool { window.map(isFullScreen) ?? false }
 
     static func toggleFullScreen() {
         enteredByPlayer = false

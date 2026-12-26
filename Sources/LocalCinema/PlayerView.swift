@@ -13,8 +13,8 @@ struct PlayerView: View {
             Color.black
             VideoSurface(surface: controller.surface)
             // 渐变垫在字幕下面，控件出现时字幕才不会变暗。
-            if chrome != .hidden { shade.transition(.opacity) }
-            SubtitleOverlay(tracks: controller.tracks, lift: chrome == .hidden ? 0 : PlayerControls.height)
+            shade
+            SubtitleOverlay(tracks: controller.tracks, lift: chrome == .hidden ? 0 : controller.timelineIsLow ? 44 : PlayerMetrics.clearance)
             if controller.isLoading || controller.isBuffering, controller.failure == nil { ProgressView().controlSize(.large).tint(.white) }
             if let hint = controller.hint { hintBadge(hint).transition(.opacity) }
             if controller.isBoosting { capsule("forward.fill", "\(PlayerControls.speedText(controller.boostSpeed))x").transition(.opacity) }
@@ -39,11 +39,15 @@ struct PlayerView: View {
 
     private var shade: some View {
         VStack(spacing: 0) {
-            LinearGradient(colors: [.black.opacity(0.65), .clear], startPoint: .top, endPoint: .bottom).frame(height: 150)
+            if chrome == .full { gradient(110, 0.5, up: false) }
             Spacer(minLength: 0)
-            LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom).frame(height: PlayerControls.height + 80)
+            if chrome != .hidden { gradient(controller.timelineIsLow ? 70 : 120, 0.55, up: true) }
         }
         .allowsHitTesting(false)
+    }
+
+    private func gradient(_ height: CGFloat, _ depth: Double, up: Bool) -> some View {
+        LinearGradient(colors: [.black.opacity(depth), .clear], startPoint: up ? .bottom : .top, endPoint: up ? .top : .bottom).frame(height: height).transition(.opacity)
     }
 
     /// 左右两侧是方向，上方是状态。
@@ -96,6 +100,6 @@ struct PlayerView: View {
         .padding(20)
         .background(Color(white: 0.1).opacity(0.94), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-        .padding(.trailing, Theme.margin).padding(.bottom, PlayerControls.height + 8)
+        .padding(.trailing, Theme.margin).padding(.bottom, PlayerMetrics.clearance)
     }
 }

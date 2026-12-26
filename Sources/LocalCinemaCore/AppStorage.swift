@@ -5,6 +5,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var autoPlayNext = true
     public var autoFullScreen = true
     public var volume: Double = 1
+    /// 进度条右边显示几点放完，而不是还剩多久。
+    public var showsEndTime = false
 
     public init() {}
 
@@ -14,6 +16,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         autoPlayNext = try c.decodeIfPresent(Bool.self, forKey: .autoPlayNext) ?? true
         autoFullScreen = try c.decodeIfPresent(Bool.self, forKey: .autoFullScreen) ?? true
         volume = try c.decodeIfPresent(Double.self, forKey: .volume) ?? 1
+        showsEndTime = try c.decodeIfPresent(Bool.self, forKey: .showsEndTime) ?? false
     }
 }
 
