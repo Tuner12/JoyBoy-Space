@@ -106,7 +106,7 @@ struct Scrubber: View {
                     .scaleEffect(active ? 1 : 0.4, anchor: UnitPoint(x: fraction, y: 0.5)).opacity(active ? 1 : 0)
             }
             .frame(maxHeight: .infinity)
-            .animation(.easeOut(duration: 0.13), value: active)
+            .animation(.spring(duration: 0.25, bounce: 0), value: active)
             .contentShape(Rectangle())
             .overlay(alignment: .bottomLeading) {
                 if let hoverX, controller.duration > 0 {
