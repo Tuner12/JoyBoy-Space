@@ -788,7 +788,7 @@ final class PlayerController: ObservableObject {
             if toClipboard {
                 FrameShot.copy(image)
                 show(Hint(symbol: "doc.on.clipboard.fill", text: "已拷贝"))
-            } else if let file = await FrameShot.save(image, name: name) {
+            } else if let file = await FrameShot.save(image, name: name, library: root, data: model.paths.root) {
                 show(Hint(symbol: "camera.fill", text: "已存", file: file))
             } else { show(Hint(symbol: "camera.fill", text: "没存成")) }
         }
