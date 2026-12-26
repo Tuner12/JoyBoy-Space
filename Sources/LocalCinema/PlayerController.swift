@@ -350,11 +350,15 @@ final class PlayerController: ObservableObject {
         let before = position
         seek(to: before + seconds, exact: !repeating)
         skipped += position - before
-        let edge: HorizontalEdge = seconds > 0 ? .trailing : .leading
-        let amount = Int(abs(skipped).rounded())
-        let text = amount == 0 ? (seconds > 0 ? "已到结尾" : "已到开头") : "\(seconds > 0 ? "+" : "−")\(amount) 秒"
-        show(Hint(symbol: seconds > 0 ? "forward.fill" : "backward.fill", text: text, edge: edge))
+        showOffset(skipped, forward: seconds > 0)
         react(to: .skipped)
+    }
+
+    /// 在前进或后退的那一侧显示挪了多少秒。
+    func showOffset(_ seconds: Double, forward: Bool? = nil) {
+        let forward = forward ?? (seconds >= 0), amount = Int(abs(seconds).rounded())
+        let text = amount == 0 ? (position < 1 ? "已到开头" : position > duration - 2 ? "已到结尾" : "0 秒") : "\(forward ? "+" : "−")\(amount) 秒"
+        show(Hint(symbol: forward ? "forward.fill" : "backward.fill", text: text, edge: forward ? .trailing : .leading))
     }
 
     /// 大跳之前的位置，按 ⌫ 回去，再按一次又回来。
@@ -565,6 +569,22 @@ final class PlayerController: ObservableObject {
         } else { setVolume(volumeBeforeMute) }
     }
 
+    // MARK: 画面大小
+
+    /// 铺满窗口，裁掉放不下的边；只动画面，控件不动。
+    @Published private(set) var fills = false
+
+    func setFill(_ on: Bool) {
+        guard on != fills else { return }
+        fills = on
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0.3
+            context.allowsImplicitAnimation = true
+            surface.playerLayer.videoGravity = on ? .resizeAspectFill : .resizeAspect
+        }
+        show(Hint(symbol: on ? "rectangle.arrowtriangle.2.outward" : "rectangle.arrowtriangle.2.inward", text: on ? "铺满" : "完整"))
+    }
+
     // MARK: 字幕和音轨
 
     func toggleSubtitles() {
@@ -585,9 +605,13 @@ final class PlayerController: ObservableObject {
 
     var keys = HeldKeys()
     var clickToggles = false
+    var lastClick = Date.distantPast
+    var touch = TouchGesture()
     /// 选集里用上下键挑到的那一集。
     @Published var episodeCursor: String?
     var acceptsKeys: Bool { model.notice == nil && !isFloating }
+    /// 正在放着一部片，没有别的东西等着处理。
+    var canTouch: Bool { canRecord && scrubOrigin == nil && countdown == nil && !isFloating }
 
     /// 按 Esc 每次只退一层：先关面板，再放弃拖动，最后才退出播放。
     func stepBack() {

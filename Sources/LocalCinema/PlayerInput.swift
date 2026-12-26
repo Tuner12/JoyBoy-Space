@@ -22,6 +22,17 @@ struct HeldKeys {
     }
 }
 
+/// 正在进行的双指滑动和捏合。
+struct TouchGesture {
+    var scroll: ScrollIntent?
+    /// 开始横滑时的位置和滑到的位置。
+    var origin: Double?
+    var target = 0.0
+    var lastScroll = Date.distantPast
+    var magnified = 0.0
+    var didZoom = false
+}
+
 // MARK: 键盘
 
 extension PlayerController {
@@ -70,7 +81,8 @@ extension PlayerController {
         case .nextAudio: nextAudio()
         case .toggleEpisodes: if case .episode = item, countdown == nil { panel = panel == .episodes ? nil : .episodes }
         case .smallWindow: enterSmallWindow()
-        case .screenshot, .toggleFill, .toggleDialogue, .ignored: break
+        case .toggleFill: setFill(!fills)
+        case .screenshot, .toggleDialogue, .ignored: break
         }
     }
 
@@ -122,6 +134,7 @@ extension PlayerController {
 
 extension PlayerController: SurfaceInput {
     func surfaceClicked(_ count: Int) {
+        lastClick = Date()
         if count == 1 {
             // 列表开着时，点画面只是把它收起来。
             clickToggles = panel == nil
@@ -134,4 +147,62 @@ extension PlayerController: SurfaceInput {
     }
     func surfaceHeld() -> Bool { beginBoost() }
     func surfaceReleased() { endBoost() }
+    func surfaceRightClicked() { if canTouch || panel != nil { panel = panel == .more ? nil : .more } }
+
+    // MARK: 触控板
+
+    private var canScroll: Bool { canTouch && panel == nil && !isBoosting && !pointerOverControls && Date().timeIntervalSince(lastClick) > 0.3 }
+
+    func surfaceScrolled(_ event: NSEvent) {
+        // 抬手后的惯性不算。
+        guard event.momentumPhase.isEmpty else { return }
+        // 换算成手指往哪走，和系统的“自然滚动”设置无关。
+        let natural = event.isDirectionInvertedFromDevice
+        let right = natural ? event.scrollingDeltaX : -event.scrollingDeltaX, up = natural ? -event.scrollingDeltaY : event.scrollingDeltaY
+        if event.phase.isEmpty, !event.hasPreciseScrollingDeltas {
+            // 鼠标滚轮，一格 2%。
+            if up != 0, canScroll { changeVolume(by: up > 0 ? 0.02 : -0.02) }
+            return
+        }
+        // 有的鼠标给的位移很细，却不说什么时候开始和结束，停一会儿就当成新的一次。
+        if event.phase.contains(.began) || event.phase.isEmpty && Date().timeIntervalSince(touch.lastScroll) > 0.3 {
+            endScrollScrub()
+            touch.scroll = canScroll ? ScrollIntent() : nil
+        }
+        touch.lastScroll = Date()
+        switch touch.scroll?.move(right: right, up: up) {
+        case .volume(let points): changeVolume(by: Double(points) / 100)
+        case .seek(let seconds) where !event.phase.isEmpty: scrollScrub(by: seconds)
+        default: break
+        }
+        if !event.phase.isDisjoint(with: [.ended, .cancelled]) {
+            endScrollScrub()
+            touch.scroll = nil
+        }
+    }
+
+    private func scrollScrub(by seconds: Double) {
+        if touch.origin == nil {
+            touch.origin = position
+            beginScrub(at: nil)
+        }
+        // 滑到一半按 Esc 放弃以后，抬手之前的都不算。
+        guard let origin = touch.origin, scrubOrigin != nil else { return }
+        touch.target = min(max(0, origin + seconds), max(0, duration - 1))
+        scrub(to: touch.target)
+        showOffset(touch.target - origin)
+    }
+
+    private func endScrollScrub() {
+        if touch.origin != nil, scrubOrigin != nil { endScrub(at: touch.target) }
+        touch.origin = nil
+    }
+
+    func surfaceMagnified(_ event: NSEvent) {
+        if event.phase.contains(.began) { (touch.magnified, touch.didZoom) = (0, false) }
+        touch.magnified += event.magnification
+        guard !touch.didZoom, abs(touch.magnified) > 0.15, canTouch else { return }
+        touch.didZoom = true
+        setFill(touch.magnified > 0)
+    }
 }

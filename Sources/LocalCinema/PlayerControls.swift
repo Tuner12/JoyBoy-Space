@@ -381,6 +381,7 @@ private struct MoreMenu: View {
             if !isWide, SmallWindow.isSupported {
                 row("pip.enter", "小窗播放") { controller.enterSmallWindow() }.modifier(Dimmed(!smallWindow.isPossible))
             }
+            row("rectangle.arrowtriangle.2.outward", "铺满", on: controller.fills) { controller.setFill(!controller.fills) }
             SleepRow(controller: controller)
         }
     }

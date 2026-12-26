@@ -9,6 +9,9 @@ protocol SurfaceInput: AnyObject {
     /// 按住超过 0.35 秒。返回 false 表示没有反应，松手时仍算一次点击。
     func surfaceHeld() -> Bool
     func surfaceReleased()
+    func surfaceRightClicked()
+    func surfaceScrolled(_ event: NSEvent)
+    func surfaceMagnified(_ event: NSEvent)
 }
 
 /// 把播放器自己的画面放进界面。画面同一时间只在一个地方，后放进去的那处拿走它。
@@ -34,6 +37,7 @@ struct VideoSurface: NSViewRepresentable {
         required init?(coder: NSCoder) { fatalError("不从 nib 加载") }
 
         override func mouseDown(with event: NSEvent) {
+            if event.modifierFlags.contains(.control) { input?.surfaceRightClicked(); return }
             pressed = event
             held = false
             holdTimer?.invalidate()
@@ -60,6 +64,10 @@ struct VideoSurface: NSViewRepresentable {
             if held { input?.surfaceReleased() } else if bounds.contains(convert(event.locationInWindow, from: nil)) { input?.surfaceClicked(max(1, event.clickCount)) }
             held = false
         }
+
+        override func rightMouseDown(with event: NSEvent) { input?.surfaceRightClicked() }
+        override func scrollWheel(with event: NSEvent) { input?.surfaceScrolled(event) }
+        override func magnify(with event: NSEvent) { input?.surfaceMagnified(event) }
     }
 
     func makeNSView(context: Context) -> NSView {
