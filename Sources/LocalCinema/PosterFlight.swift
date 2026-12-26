@@ -54,7 +54,8 @@ import SwiftUI
 
     /// 详情页还没排好时先朝大概的位置飞，排好再微调。
     private func guess(_ origin: Origin, in size: CGSize) -> CGRect {
-        origin.landing == .poster ? CGRect(x: Theme.margin, y: 112, width: 340, height: 340) : CGRect(x: 0, y: 0, width: size.width, height: max(size.width * 9 / 16, size.height - 285))
+        let cover = min(340, max(230, size.width * 0.215))
+        return origin.landing == .poster ? CGRect(x: Theme.margin, y: 104, width: cover, height: cover) : CGRect(x: 0, y: 0, width: size.width, height: max(size.width * 9 / 16, 540, size.height - 300))
     }
 
     // MARK: 打开

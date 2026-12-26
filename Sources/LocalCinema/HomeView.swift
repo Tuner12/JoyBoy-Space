@@ -139,9 +139,9 @@ private struct HeroPanel: View {
             let play = playAction(item)
             Group {
                 if let play {
-                    Button(action: play.run) { Label(play.name, systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42))
+                    Button(action: play.run) { Label(play.name, systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42, isCapsule: true))
                 } else {
-                    Button("详情") { model.open(item.id) }.buttonStyle(GlassButtonStyle())
+                    Button("详情") { model.open(item.id) }.buttonStyle(GlassButtonStyle(isCapsule: true))
                 }
             }
             .frame(width: 150)
@@ -425,10 +425,13 @@ struct PosterCard: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.heroStage) private var hero
     let item: ShelfItem
+    /// 片名下面那行，不给就写年份和导演。
+    var subtitle: String?
     @State private var dropTargeted = false
     @State private var anchor = CardAnchor()
 
     private var detail: String {
+        if let subtitle { return subtitle }
         if item.category == .music { return item.artist ?? "" }
         if case .series(let s) = item.content { return [s.year.map(String.init), s.seasons.count > 1 ? "\(s.seasons.count) 季" : nil, "\(s.allEpisodes.count) 集"].compactMap { $0 }.joined(separator: " · ") }
         if case .movie(let m) = item.content, let edition = m.edition { return [m.year.map(String.init), edition].compactMap { $0 }.joined(separator: " · ") }
@@ -471,7 +474,7 @@ private struct PosterFace: View, Equatable {
     let dropTargeted: Bool
     let anchor: CardAnchor
 
-    nonisolated static func == (a: Self, b: Self) -> Bool { a.item == b.item && a.state == b.state && a.dropTargeted == b.dropTargeted }
+    nonisolated static func == (a: Self, b: Self) -> Bool { a.item == b.item && a.detail == b.detail && a.state == b.state && a.dropTargeted == b.dropTargeted }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {

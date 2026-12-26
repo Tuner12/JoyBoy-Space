@@ -84,7 +84,7 @@ struct TitleArt: View {
             } else {
                 let style = TitleStyle.pick(for: item)
                 Text(item.title).font(style.font(item.title.count > 10 ? size * 0.73 : size)).foregroundStyle(style.color).lineLimit(2).minimumScaleFactor(0.6)
-                    .frame(maxWidth: 860, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 860 * max(1, size / 66), alignment: .leading).fixedSize(horizontal: false, vertical: true)
                     .opacity(checked ? 1 : 0)
             }
         }

@@ -1,10 +1,11 @@
 import AppKit
+import Combine
 import LocalCinemaCore
 import SwiftUI
 
-/// 卡片在哪一层页面里。首页一直留在后面，要分清哪些卡片是现在看得见的。
+/// 卡片在哪一层页面里。首页一直留在后面，搜索时海报墙也留着，要分清哪些卡片是现在看得见的。
 enum PosterScope: Hashable {
-    case home, page, detail(Int)
+    case home, page, search, detail(Int)
     var isBrowsing: Bool { if case .detail = self { return false } else { return true } }
 }
 
@@ -50,7 +51,7 @@ enum PosterScope: Hashable {
     @ObservationIgnored private weak var model: AppModel?
     @ObservationIgnored private weak var window: NSWindow?
     @ObservationIgnored private var monitor: Any?
-    @ObservationIgnored private var firstKey: (any NSObjectProtocol)?
+    @ObservationIgnored private var typing: AnyCancellable?
     @ObservationIgnored private var mouseAt = NSPoint.zero
     /// 上下换排时尽量保持在同一列。
     @ObservationIgnored private var column: CGFloat?
@@ -96,17 +97,8 @@ enum PosterScope: Hashable {
         self.model = model
         self.window = window
         guard monitor == nil else { return }
-        // 刚打开软件时光标会自己落进搜索框，拿掉它。
-        if !window.isKeyWindow {
-            firstKey = NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: window, queue: .main) { [weak self] _ in
-                DispatchQueue.main.async {
-                    guard let self, let seen = self.firstKey else { return }
-                    NotificationCenter.default.removeObserver(seen)
-                    self.firstKey = nil
-                    if self.model?.query.isEmpty == true, self.window?.firstResponder is NSTextView { self.window?.makeFirstResponder(nil) }
-                }
-            }
-        }
+        // 搜索的字一变，选中的就不算数了。
+        typing = model.typed.$text.dropFirst().removeDuplicates().sink { [weak self] _ in self?.clear() }
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .mouseMoved, .leftMouseDown, .scrollWheel]) { [weak self] event in
             MainActor.assumeIsolated { self?.handle(event) == true } ? nil : event
         }
@@ -136,9 +128,10 @@ enum PosterScope: Hashable {
               event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty else { return false }
         let editor = window.firstResponder as? NSTextView
         if let editor {
-            // 打字时只接管“下”：从搜索框走到结果里。输入法在选字时什么都不碰；框里是空的，方向键就都用来选片。
-            let isArrow = (123...126).contains(event.keyCode)
-            guard event.keyCode == 125 || isArrow && model.query.isEmpty, !editor.hasMarkedText(), firstVisible() != nil else { return false }
+            // 打字时只接管“下”：从搜索框走到结果里。输入法在选字时什么都不碰。
+            // 框里是空的时，有最近搜索，方向键就归它；没有才用来选片。
+            let isOurs = model.query.isEmpty ? (123...126).contains(event.keyCode) && BrowseStore.shared.memory.searches.isEmpty : event.keyCode == 125
+            guard isOurs, !editor.hasMarkedText(), firstVisible() != nil else { return false }
             window.makeFirstResponder(nil)
         }
         switch event.keyCode {
@@ -294,7 +287,7 @@ extension AppModel {
     /// 现在看得见的是哪一层。
     var scope: PosterScope {
         if !path.isEmpty { return .detail(path.count) }
-        return tab == .home && query.trimmingCharacters(in: .whitespaces).isEmpty ? .home : .page
+        return !typed.isBlank ? .search : tab == .home ? .home : .page
     }
 }
 

@@ -38,7 +38,6 @@ struct RootView: View {
         .foregroundStyle(.white)
         .onChange(of: model.path) { old, new in PosterFlight.shared.pathChanged(from: old, to: new, model: model) }
         .onChange(of: model.scope) { if model.path.isEmpty, $0.isBrowsing, $0 != $1 { PosterNavigator.shared.clear() } }
-        .onChange(of: model.query) { PosterNavigator.shared.clear() }
         .animation(.easeInOut(duration: 0.25), value: model.path)
         .animation(.easeInOut(duration: 0.3), value: model.player == nil)
         .alert(item: $model.notice) { Alert(title: Text($0.title), dismissButton: .default(Text("好"))) }

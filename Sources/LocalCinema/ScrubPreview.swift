@@ -75,9 +75,11 @@ final class ScrubPreview: ObservableObject {
 
 struct Scrubber: View {
     @ObservedObject var controller: PlayerController
+    let height: CGFloat
+    /// 能点到的范围比看上去高一点。
+    private static let reach: CGFloat = 6
     @State private var hoverX: CGFloat?
     @State private var drag: Drag?
-    private static let height: CGFloat = 36
 
     private struct Drag {
         /// 按在圆点边缘时，圆点中心和鼠标的距离。保持住它，按下时圆点就不会跳一下。
@@ -92,8 +94,8 @@ struct Scrubber: View {
             let fraction = controller.duration > 0 ? min(1, max(0, controller.position / controller.duration)) : 0
             let dragging = controller.scrubOrigin != nil
             let active = hoverX != nil || dragging
-            let thickness: CGFloat = active ? 8 : 5
-            let knob: CGFloat = dragging ? 20 : 16
+            let thickness: CGFloat = active ? 8 : 4
+            let knob: CGFloat = dragging ? 18 : 14
             ZStack(alignment: .leading) {
                 ZStack(alignment: .leading) {
                     Rectangle().fill(.white.opacity(0.28))
@@ -105,14 +107,14 @@ struct Scrubber: View {
                     .frame(width: knob, height: knob).offset(x: w * fraction - knob / 2)
                     .scaleEffect(active ? 1 : 0.4, anchor: UnitPoint(x: fraction, y: 0.5)).opacity(active ? 1 : 0)
             }
-            .frame(maxHeight: .infinity)
-            .animation(.easeOut(duration: 0.13), value: active)
+            .frame(height: height).frame(maxHeight: .infinity, alignment: .bottom)
+            .animation(.spring(duration: 0.25, bounce: 0), value: active)
             .contentShape(Rectangle())
             .overlay(alignment: .bottomLeading) {
                 if let hoverX, controller.duration > 0 {
                     PreviewBubble(preview: controller.preview, seconds: controller.duration * hoverX / w, origin: dragging ? controller.scrubOrigin : nil)
                         // 垫高一个进度条的高度，气泡就浮在进度条上方。
-                        .padding(.bottom, Self.height + 2)
+                        .padding(.bottom, height + 4)
                         .offset(x: min(max(0, hoverX - PreviewBubble.width / 2), max(0, w - PreviewBubble.width)))
                         .allowsHitTesting(false)
                 }
@@ -125,7 +127,7 @@ struct Scrubber: View {
                 .onChanged { v in changed(v, width: w, knobX: w * fraction) }
                 .onEnded { v in ended(v, size: g.size) })
         }
-        .frame(height: Self.height)
+        .frame(height: height + Self.reach).padding(.top, -Self.reach)
         .onChange(of: hoverX) { _, x in if x == nil { controller.preview.hide() } }
         .onDisappear { controller.preview.hide() }
         .accessibilityElement().accessibilityLabel("播放进度").accessibilityValue(Format.clock(controller.position))
