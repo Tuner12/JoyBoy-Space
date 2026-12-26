@@ -6,7 +6,7 @@ struct PlayerControls: View {
     @ObservedObject var controller: PlayerController
     @ObservedObject var smallWindow: SmallWindow
     @ObservedObject var tracks: PlayerTracks
-    let isVisible: Bool
+    let chrome: PlayerChrome
 
     /// 从窗口底边到进度条上沿，字幕和“下一集”要让开这么高。
     static let height: CGFloat = 134
@@ -17,9 +17,9 @@ struct PlayerControls: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if isVisible { top.transition(.offset(y: -14).combined(with: .opacity)) }
+            if chrome == .full { top.transition(.opacity) }
             Spacer(minLength: 0)
-            if isVisible { bottom.transition(.offset(y: 14).combined(with: .opacity)) }
+            if chrome != .hidden { bottom.transition(.opacity) }
         }
     }
 
@@ -48,7 +48,7 @@ struct PlayerControls: View {
                     .padding(.leading, -11).frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: 18) {
                     icon("gobackward.10", "快退 10 秒", size: 23, frame: 48) { controller.skip(-10) }
-                    icon(controller.isPlaying ? "pause.fill" : "play.fill", controller.isPlaying ? "暂停" : "播放", size: 34, frame: 60) { controller.togglePlay() }
+                    icon(controller.isPlaying ? "pause.fill" : "play.fill", controller.isPlaying ? "暂停" : "播放", size: 34, frame: 60) { controller.togglePlay(from: "按钮") }
                     icon("goforward.10", "快进 10 秒", size: 23, frame: 48) { controller.skip(10) }
                 }
                 tools.padding(.trailing, -11).frame(maxWidth: .infinity, alignment: .trailing)

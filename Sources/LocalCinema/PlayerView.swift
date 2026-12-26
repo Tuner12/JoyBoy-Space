@@ -5,19 +5,20 @@ struct PlayerView: View {
     @ObservedObject var controller: PlayerController
 
     /// 选集滑出来时，控件先让开。
-    private var showsControls: Bool { controller.controlsVisible && controller.panel != .episodes }
+    private var chrome: PlayerChrome { controller.panel == .episodes ? .hidden : controller.chrome }
+    private static func fade(_ shows: Bool) -> Animation { .easeOut(duration: shows ? 0.18 : 0.3) }
 
     var body: some View {
         ZStack {
             Color.black
             VideoSurface(surface: controller.surface)
             // 渐变垫在字幕下面，控件出现时字幕才不会变暗。
-            if showsControls { shade.transition(.opacity) }
-            SubtitleOverlay(tracks: controller.tracks, lift: showsControls ? PlayerControls.height : 0)
+            if chrome != .hidden { shade.transition(.opacity) }
+            SubtitleOverlay(tracks: controller.tracks, lift: chrome == .hidden ? 0 : PlayerControls.height)
             if controller.isLoading || controller.isBuffering, controller.failure == nil { ProgressView().controlSize(.large).tint(.white) }
-            if let hint = controller.hint { hintBadge(hint) }
-            if controller.isBoosting { boostBadge.transition(.opacity) }
-            PlayerControls(controller: controller, smallWindow: controller.smallWindow, tracks: controller.tracks, isVisible: showsControls)
+            if let hint = controller.hint { hintBadge(hint).transition(.opacity) }
+            if controller.isBoosting { capsule("forward.fill", "\(PlayerControls.speedText(controller.boostSpeed))x").transition(.opacity) }
+            PlayerControls(controller: controller, smallWindow: controller.smallWindow, tracks: controller.tracks, chrome: chrome)
             if let failure = controller.failure { failureCard(failure) }
             if let countdown = controller.countdown, let next = controller.item.next { nextCard(next, countdown) }
             if controller.panel == .episodes, case .episode(let series, let episode) = controller.item {
@@ -26,11 +27,11 @@ struct PlayerView: View {
             }
         }
         .ignoresSafeArea()
-        .animation(.spring(duration: 0.3, bounce: 0), value: showsControls)
+        .animation(Self.fade(chrome != .hidden), value: chrome)
         .animation(.spring(duration: 0.38, bounce: 0), value: controller.panel == .episodes)
         .animation(.easeOut(duration: 0.15), value: controller.hint)
         .animation(.easeOut(duration: 0.15), value: controller.isBoosting)
-        .onContinuousHover { if case .active(let p) = $0 { controller.pointerMoved(to: p) } }
+        .onContinuousHover { if case .active(let p) = $0 { controller.pointerMoved(to: p) } else { controller.pointerLeft() } }
         // 从小窗返回时，等它飞回来再进全屏。
         .onAppear { if !controller.smallWindow.isActive { WindowControl.playerAppeared() } }
         .onDisappear { WindowControl.playerDisappeared() }
@@ -45,21 +46,24 @@ struct PlayerView: View {
         .allowsHitTesting(false)
     }
 
-    private func hintBadge(_ hint: PlayerController.Hint) -> some View {
-        VStack(spacing: 10) {
-            Image(systemName: hint.symbol).font(.system(size: 34, weight: .medium))
-            Text(hint.text).font(.system(size: 16, weight: .semibold)).monospacedDigit()
-        }
-        .frame(width: 150, height: 120)
-        .background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .frame(maxWidth: .infinity, alignment: hint.edge == .leading ? .leading : hint.edge == .trailing ? .trailing : .center)
-        .padding(.horizontal, 120)
-        .allowsHitTesting(false)
+    /// 左右两侧是方向，上方是状态。
+    @ViewBuilder private func hintBadge(_ hint: PlayerController.Hint) -> some View {
+        if let edge = hint.edge {
+            VStack(spacing: 10) {
+                Image(systemName: hint.symbol).font(.system(size: 30, weight: .medium))
+                Text(hint.text).font(.system(size: 16, weight: .semibold)).monospacedDigit()
+            }
+            .frame(width: 130, height: 104)
+            .background(.black.opacity(0.5), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .frame(maxWidth: .infinity, alignment: edge == .leading ? .leading : .trailing)
+            .padding(.horizontal, 110)
+            .allowsHitTesting(false)
+        } else { capsule(hint.symbol, hint.text) }
     }
 
-    private var boostBadge: some View {
-        Label("\(PlayerControls.speedText(controller.boostSpeed)) 倍速播放中", systemImage: "forward.fill")
-            .font(.system(size: 15, weight: .semibold))
+    private func capsule(_ symbol: String, _ text: String) -> some View {
+        Label(text, systemImage: symbol)
+            .font(.system(size: 15, weight: .semibold)).monospacedDigit()
             .padding(.horizontal, 16).frame(height: 38)
             .background(.black.opacity(0.6), in: Capsule())
             .frame(maxHeight: .infinity, alignment: .top).padding(.top, 52)

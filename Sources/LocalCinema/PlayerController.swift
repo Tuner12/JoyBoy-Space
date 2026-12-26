@@ -20,11 +20,14 @@ final class PlayerController: ObservableObject {
     @Published private(set) var position: Double = 0
     @Published private(set) var duration: Double = 0
     @Published private(set) var volume: Double
-    @Published private(set) var controlsVisible = true
+    @Published private(set) var chrome = PlayerChrome.full
+    /// 单独出现的时间线贴着底边；从完整控制栏收成时间线时留在原处，拖着它才不会跑。
+    @Published private(set) var timelineIsLow = false
+    var controlsVisible: Bool { chrome == .full }
     @Published private(set) var failure: Notice?
     /// 播完后倒数几秒自动播下一集；nil 表示没有在倒数。
     @Published private(set) var countdown: Int?
-    /// 按键时屏幕中间短暂出现的提示，例如“+10 秒”。
+    /// 按键时短暂出现的提示：快退、快进在左右两侧，音量之类在上方，画面中间不放东西。
     @Published private(set) var hint: Hint?
 
     /// 硬盘休眠后重新转起来要几秒，这时显示转圈。
@@ -37,7 +40,7 @@ final class PlayerController: ObservableObject {
     /// 正按住画面或 → 键临时加速。
     @Published private(set) var isBoosting = false
     /// 打开着的列表，同一时间只有一个。打开时控制条不隐藏。
-    @Published var panel: Panel? { didSet { if panel != oldValue { showControls() } } }
+    @Published var panel: Panel? { didSet { if panel != oldValue { react(to: .pointerMoved) } } }
     var showsSpeeds: Bool {
         get { panel == .speeds }
         set { panel = newValue ? .speeds : nil }
@@ -57,7 +60,6 @@ final class PlayerController: ObservableObject {
     struct Hint: Equatable {
         var symbol: String
         var text: String
-        /// 快退、快进的提示靠左、靠右，不挡画面中间。
         var edge: HorizontalEdge?
     }
 
@@ -96,7 +98,6 @@ final class PlayerController: ObservableObject {
             if isPlaying != (status != .paused) { log.info("状态 \(status.rawValue) 位置 \(self.position, format: .fixed(precision: 1))") }
             isPlaying = status != .paused
             if status == .waitingToPlayAtSpecifiedRate { watchForStall() }
-            if status == .paused { showControls() } else { scheduleHide() }
             if status == .playing, isFloating { self.model.music.pause() }
         }.store(in: &observers)
         // 播放中硬盘被拔掉。
@@ -114,6 +115,7 @@ final class PlayerController: ObservableObject {
             MainActor.assumeIsolated { event.type == .keyUp ? self?.handleKeyUp(event) == true : self?.handle(event) == true } ? nil : event
         }
         surface.input = self
+        watchFullScreen()
         connectSmallWindow()
 
         // 小窗里还放着别的：先记好进度收掉。放的就是这一部时，从那里接着看。
@@ -148,7 +150,7 @@ final class PlayerController: ObservableObject {
         preview.asset = nil
         tracks.reset()
         gain = 1
-        showControls()
+        react(to: .started)
 
         let url = next.file.url(in: root), root = root
         loadTask = Task {
@@ -176,7 +178,7 @@ final class PlayerController: ObservableObject {
                 canRecord = true
                 isLoading = false
                 player.play()
-                scheduleHide()
+                react(to: .started)
             } catch {
                 guard !Task.isCancelled else { return }
                 fail(await AppModel.check(next.file, root: root) ?? Notice(title: "视频打不开"))
@@ -209,7 +211,7 @@ final class PlayerController: ObservableObject {
         failure = notice
         log.error("播放失败：\(notice.title, privacy: .public)")
         panel = nil
-        showControls()
+        react(to: .started)
         // 小窗里没有地方显示错误和重试。
         if isFloating { leaveSmallWindow() }
     }
@@ -272,7 +274,7 @@ final class PlayerController: ObservableObject {
         // 小窗里看不到倒数，直接接着放。
         if isFloating { play(next); return }
         panel = nil
-        showControls()
+        hide()
         countdown = 8
         countdownTask = Task {
             while let n = countdown, n > 0 {
@@ -302,7 +304,7 @@ final class PlayerController: ObservableObject {
 
     private func play(_ next: PlayItem) { load(next, startAt: model.progress[next.id]?.position ?? 0) }
 
-    func togglePlay(from source: String = "按钮") {
+    func togglePlay(from source: String) {
         log.info("播放/暂停，来自\(source, privacy: .public)")
         if countdown != nil { playNext(); return }
         guard canRecord, scrubOrigin == nil else { return }
@@ -310,13 +312,17 @@ final class PlayerController: ObservableObject {
             // 刚松手、还没落到准确位置时按了暂停。
             resumeAfterScrub = false
             isPlaying = false
-            showControls()
+            react(to: .paused)
             return
         }
         if isPlaying {
             player.pause()
             saveProgress()
-        } else { player.play() }
+            react(to: .paused)
+        } else {
+            player.play()
+            react(to: .resumed)
+        }
     }
 
     /// 连按时提示里的秒数会累加，例如“+30 秒”。
@@ -337,6 +343,7 @@ final class PlayerController: ObservableObject {
         let amount = Int(abs(skipped).rounded())
         let text = amount == 0 ? (seconds > 0 ? "已到结尾" : "已到开头") : "\(seconds > 0 ? "+" : "−")\(amount) 秒"
         show(Hint(symbol: seconds > 0 ? "forward.fill" : "backward.fill", text: text, edge: edge))
+        react(to: .skipped)
     }
 
     private struct SeekTarget {
@@ -358,7 +365,6 @@ final class PlayerController: ObservableObject {
         guard canRecord, duration > 0 else { return }
         let t = min(max(0, target), max(0, duration - 0.5))
         position = t
-        showControls()
         settleTask?.cancel()
         awaitingExact = !exact
         if !exact {
@@ -412,7 +418,8 @@ final class PlayerController: ObservableObject {
         guard canRecord, duration > 0 else { return }
         scrubOrigin = position
         if let target { position = min(max(0, target), duration) }
-        showControls()
+        // 先留住控制栏，真的拖起来才让按钮和片名让开。
+        hideTask?.cancel()
     }
 
     func scrub(to target: Double) {
@@ -421,6 +428,7 @@ final class PlayerController: ObservableObject {
             resumeAfterScrub = true
             player.pause()
         }
+        react(to: .scrubbing)
         seek(to: target, exact: false)
     }
 
@@ -429,7 +437,8 @@ final class PlayerController: ObservableObject {
         guard let origin = scrubOrigin else { return }
         scrubOrigin = nil
         // 从倒数状态点回来时，就算没拖动也要跳一次，才会接着播。
-        if let target = target ?? (resumeAfterScrub ? origin : nil) { seek(to: target) } else { scheduleHide() }
+        if let target = target ?? (resumeAfterScrub ? origin : nil) { seek(to: target) }
+        react(to: .scrubEnded)
     }
 
     /// 拖动中按 Esc：回到拖动前的位置。
@@ -473,7 +482,7 @@ final class PlayerController: ObservableObject {
     func beginBoost() -> Bool {
         guard canRecord, isPlaying, scrubOrigin == nil, !resumeAfterScrub, countdown == nil else { return false }
         isBoosting = true
-        controlsVisible = false
+        hide()
         player.rate = Float(boostSpeed)
         return true
     }
@@ -540,32 +549,61 @@ final class PlayerController: ObservableObject {
 
     /// 鼠标停在控制条上时多留一会儿，但不会一直不消失。
     var pointerOverControls = false
-
+    private var pointer: CGPoint?
     private var pointerAnchor: CGPoint?
+    /// 进出全屏的动画会让画面在指针下面移动，这时不算指针在动。
+    private var isResizing = false
 
     /// 碰到桌子时指针也会动一两下，移开几点才算数。
     func pointerMoved(to point: CGPoint) {
-        guard let anchor = pointerAnchor else { pointerAnchor = point; return }
+        pointer = point
+        guard let anchor = pointerAnchor, !isResizing else { pointerAnchor = point; return }
         guard hypot(point.x - anchor.x, point.y - anchor.y) > 4 else { return }
         pointerAnchor = point
-        showControls()
+        react(to: .pointerMoved)
     }
 
-    func showControls() {
+    func pointerLeft() {
+        pointer = nil
+        pointerAnchor = nil
+        if chrome != .hidden { react(to: .pointerLeft) }
+    }
+
+    func showControls() { react(to: .pointerMoved) }
+
+    func react(to event: ChromePolicy.Event) {
         // 按住加速时手会抖，不要因此弹出控制条挡画面。
         guard !isBoosting else { return }
-        controlsVisible = true
-        scheduleHide()
+        let next = ChromePolicy.respond(to: event, now: chrome, pointerOnControls: pointerOverControls)
+        if next.chrome == .hidden, !staysOpen { hide(); return }
+        if next.chrome == .full { timelineIsLow = false } else if chrome == .hidden { timelineIsLow = true }
+        chrome = max(next.chrome, .timeline)
+        hideTask?.cancel()
+        guard let seconds = next.hideAfter else { return }
+        hideTask = Task {
+            try? await Task.sleep(for: .seconds(seconds))
+            if !Task.isCancelled, !staysOpen { hide() }
+        }
     }
 
-    private func scheduleHide() {
+    private var staysOpen: Bool { scrubOrigin != nil || panel != nil || failure != nil || isLoading || isFloating }
+
+    private func hide() {
         hideTask?.cancel()
-        hideTask = Task {
-            try? await Task.sleep(for: .seconds(pointerOverControls ? 6 : 2.8))
-            guard !Task.isCancelled, isPlaying, scrubOrigin == nil, panel == nil, countdown == nil, failure == nil, !isLoading, !isFloating else { return }
-            controlsVisible = false
-            pointerOverControls = false
-            NSCursor.setHiddenUntilMouseMoves(true)
+        chrome = .hidden
+        pointerOverControls = false
+        pointerAnchor = pointer
+        // 倒数时屏幕上有按钮要点。
+        if countdown == nil { NSCursor.setHiddenUntilMouseMoves(true) }
+    }
+
+    private func watchFullScreen() {
+        let center = NotificationCenter.default
+        for name in [NSWindow.willEnterFullScreenNotification, NSWindow.willExitFullScreenNotification] {
+            center.publisher(for: name).sink { [weak self] _ in self?.isResizing = true }.store(in: &observers)
+        }
+        for name in [NSWindow.didEnterFullScreenNotification, NSWindow.didExitFullScreenNotification] {
+            center.publisher(for: name).delay(for: .seconds(0.2), scheduler: DispatchQueue.main).sink { [weak self] _ in self?.isResizing = false }.store(in: &observers)
         }
     }
 
@@ -618,7 +656,7 @@ final class PlayerController: ObservableObject {
         tracks.rendersInPlayer = false
         model.floating = nil
         model.player = self
-        showControls()
+        react(to: .started)
         return true
     }
 
@@ -691,7 +729,7 @@ final class PlayerController: ObservableObject {
         player.pause()
         isPlaying = false
         saveProgress()
-        showControls()
+        react(to: .paused)
         // 等声音真的停了再把音量还原，不然会冒出一声。
         try? await Task.sleep(for: .milliseconds(300))
         if !Task.isCancelled { gain = 1 }
