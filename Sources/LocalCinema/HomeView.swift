@@ -292,10 +292,8 @@ struct Rail: View, Equatable {
                     ForEach(items) { item in
                         PosterCard(item: item)
                             .frame(width: cardWidth)
-                            // 滑到边上的海报慢慢变小变淡。
-                            .scrollTransition(.interactive, axis: .horizontal) { card, phase in
-                                card.opacity(1 - abs(phase.value) * 0.55).scaleEffect(1 - abs(phase.value) * 0.08)
-                            }
+                            // 滑到边上的海报慢慢变淡。大小不变，停下来时整排还是齐的。
+                            .scrollTransition(.interactive, axis: .horizontal) { card, phase in card.opacity(1 - abs(phase.value) * 0.55) }
                     }
                 }
                 .scrollTargetLayout()

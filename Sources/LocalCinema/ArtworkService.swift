@@ -77,6 +77,8 @@ actor ArtworkService {
     }
 
     func image(for request: ArtRequest, root: URL?) async -> CGImage? {
+        // 滑得快时，排到队前就已经划走的不用再读。
+        if Task.isCancelled { return nil }
         if let image = cached(customURL(request.ownerID, request.kind)) { return image }
         if let source = request.image {
             let url = generatedURL("disk|\(source.fingerprint)|\(request.kind.rawValue)", request.kind)
@@ -88,7 +90,7 @@ actor ArtworkService {
             }
         }
         if let url = bundledURL(request.ownerID, request.kind), let image = cached(url) { return image }
-        if let id = request.catalogID, let image = catalogImage(id, request) { return image }
+        if let id = request.catalogID, let image = await catalogImage(id, request) { return image }
         // 没有剧照也没有视频可截时，把海报虚化了铺成背景。
         if request.kind == .backdrop, request.video == nil { return await blurredPoster(for: request, root: root) }
         guard let video = request.video else { return nil }
@@ -121,14 +123,19 @@ actor ArtworkService {
         return TitleLogo(image: image, needsName: !own && item.entry?.titleFont != "官方")
     }
 
-    private func catalogImage(_ id: String, _ request: ArtRequest) -> CGImage? {
+    private func catalogImage(_ id: String, _ request: ArtRequest) async -> CGImage? {
         let url = paths.catalogArt.appendingPathComponent("\(Self.hash(id))-\(request.kind.rawValue).\(request.kind.fileExtension)")
         let key = URL(fileURLWithPath: url.path + (request.isCard ? "#card" : ""))
         if let image = memory.object(forKey: key.path as NSString) { return image }
-        guard var image = Self.downsample(url, maxPixel: request.isCard ? 640 : request.kind.maxPixel) else { return nil }
-        if request.kind == .logo { image = LogoArt.prepare(image) }
+        guard let image = await Self.decode(url, maxPixel: request.isCard ? 640 : request.kind.maxPixel, isLogo: request.kind == .logo) else { return nil }
         remember(image, key)
         return image
+    }
+
+    /// 不占着这个 actor，几张图可以同时解。
+    private nonisolated static func decode(_ url: URL, maxPixel: Int, isLogo: Bool) async -> CGImage? {
+        guard !Task.isCancelled, let image = downsample(url, maxPixel: maxPixel) else { return nil }
+        return isLogo ? LogoArt.prepare(image) : image
     }
 
     private func blurredPoster(for request: ArtRequest, root: URL?) async -> CGImage? {

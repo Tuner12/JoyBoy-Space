@@ -105,6 +105,9 @@ struct WallView: View {
         }
     }
 
+    /// 页面标题已经写着“电影”，按钮上不再重复。
+    private func short(_ group: String) -> String { group.hasSuffix(category.rawValue) && group != category.rawValue ? String(group.dropLast(category.rawValue.count)) : group }
+
     private func header(_ wall: Wall, width: CGFloat) -> some View {
         HStack(spacing: 0) {
             Text(category.rawValue).font(Theme.display(38)).padding(.trailing, 28)
@@ -112,10 +115,10 @@ struct WallView: View {
                 if !wall.groups.isEmpty {
                     let pick = Binding(get: { wall.group }, set: { group in withAnimation(.spring(duration: 0.4, bounce: 0)) { model.wallGroups[category] = group } })
                     // 窗口窄的时候收成一个菜单。
-                    if width >= (wall.used.isEmpty ? 900 : 1240) {
-                        ChipBar(chips: wall.groups.map { Chip(id: $0, name: $0) }, on: wall.group) { pick.wrappedValue = $0 == wall.group ? nil : $0 }
+                    if width >= (wall.used.isEmpty ? 760 : 1120) {
+                        ChipBar(chips: wall.groups.map { Chip(id: $0, name: short($0)) }, on: wall.group) { pick.wrappedValue = $0 == wall.group ? nil : $0 }
                     } else {
-                        PillMenu(symbol: "square.grid.2x2.fill", name: wall.group ?? "全部", title: "分组", choice: pick, options: [(nil, "全部")] + wall.groups.map { ($0, $0) })
+                        PillMenu(symbol: "square.grid.2x2.fill", name: wall.group.map(short) ?? "全部", title: "分组", choice: pick, options: [(nil, "全部")] + wall.groups.map { ($0, short($0)) })
                     }
                 }
                 if !wall.used.isEmpty {

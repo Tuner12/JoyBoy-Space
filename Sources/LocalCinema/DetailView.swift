@@ -192,8 +192,10 @@ struct TitleView: View {
 struct RelatedRail: View {
     @EnvironmentObject private var model: AppModel
     let item: ShelfItem
+    private struct Input: Equatable { var id: String; var shelf: [ShelfItem] }
+    @State private var memo = Memo<Input, [ShelfItem]>()
     var body: some View {
-        let more = Shelf.related(to: item, in: model.shelf)
+        let more = memo(Input(id: item.id, shelf: model.shelf)) { Shelf.related(to: item, in: model.shelf) }
         if !more.isEmpty { Rail(title: "更多", items: more) }
     }
 }

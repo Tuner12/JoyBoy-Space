@@ -74,6 +74,16 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(Shelf.related(to: items[0], in: items).map(\.title), ["麻将", "花样年华"])
     }
 
+    func testRelatedThenSharedActorsThenSimilar() {
+        func film(_ title: String, _ year: Int, _ maker: String, _ cast: [String] = [], _ genres: [String] = ["剧情"], group: String = "华语电影") -> CatalogEntry {
+            CatalogEntry(id: "movie:\(title) (\(year))", kind: .movie, category: .movie, group: group, title: title, year: year, makers: [maker], cast: cast, genres: genres)
+        }
+        let all = [film("甲", 2000, "张", ["李"], ["剧情", "武侠"]), film("远", 1950, "一"), film("外", 2000, "二", group: "欧美电影"), film("近", 2001, "三"),
+                   film("武", 1980, "四", [], ["武侠"]), film("演", 1970, "五", ["李"]), film("导", 1960, "张")]
+        let items = Shelf.items(library: Library(), catalog: all)
+        XCTAssertEqual(Shelf.related(to: items[0], in: items).map(\.title), ["导", "演", "武", "近", "远", "外"])
+    }
+
     func testCatalogFileWithOnlyRequiredFieldsLoads() throws {
         let data = Data(#"[{"id": "movie:甲", "kind": "movie", "category": "电影", "title": "甲", "imdbID": "tt1"}]"#.utf8)
         XCTAssertEqual(try JSONDecoder().decode([CatalogEntry].self, from: data), [CatalogEntry(id: "movie:甲", kind: .movie, category: .movie, title: "甲")])

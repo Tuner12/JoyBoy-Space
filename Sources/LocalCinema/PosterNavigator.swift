@@ -124,9 +124,11 @@ enum PosterScope: Hashable {
             hovered?.focus()
             return false
         }
-        guard let model, let window, event.window === window, window.attachedSheet == nil, model.player == nil, model.path.isEmpty,
+        guard let model, let window, event.window === window, window.attachedSheet == nil, model.player == nil,
               event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty else { return false }
         let editor = window.firstResponder as? NSTextView
+        if editor == nil, turnPage(event.keyCode) { return true }
+        guard model.path.isEmpty else { return false }
         if let editor {
             // 打字时只接管“下”：从搜索框走到结果里。输入法在选字时什么都不碰。
             // 框里是空的时，有最近搜索，方向键就归它；没有才用来选片。
@@ -147,6 +149,27 @@ enum PosterScope: Hashable {
         default: return false
         }
         return true
+    }
+
+    /// Home、End 到头到尾，Page Up、Page Down 翻一屏。
+    private func turnPage(_ key: UInt16) -> Bool {
+        guard [115, 116, 119, 121].contains(key), let content = window?.contentView else { return false }
+        let middle = content.convert(NSPoint(x: content.bounds.midX, y: content.bounds.midY), to: content.superview)
+        var view = content.hitTest(middle)
+        while let v = view {
+            if let scroll = v as? NSScrollView, let doc = scroll.documentView, doc.frame.height > scroll.contentView.bounds.height + 1 {
+                clear()
+                let clip = scroll.contentView.bounds, at = ScrollGlide.shared.target(of: scroll)?.y ?? clip.minY, page = clip.height - 200
+                switch key {
+                case 115: ScrollGlide.shared.leap(scroll, y: 0)
+                case 119: ScrollGlide.shared.leap(scroll, y: doc.frame.height - clip.height)
+                default: ScrollGlide.shared.move(scroll, y: key == 116 ? at - page : at + page, duration: 0.5)
+                }
+                return true
+            }
+            view = v.superview
+        }
+        return false
     }
 
     // MARK: 移动
@@ -180,7 +203,7 @@ enum PosterScope: Hashable {
                 clear()
                 model.searchRequests += 1
             }
-            else if model.scope == .page, let pageScroll { ScrollGlide.shared.move(pageScroll, y: -.infinity) }
+            else if model.scope == .page, let pageScroll { ScrollGlide.shared.leap(pageScroll, y: 0) }
         } else {
             begin(at: from)
             pending = (move, Date().addingTimeInterval(0.35))
@@ -426,6 +449,16 @@ struct SelectableCard: ViewModifier {
             link = (scroll.window?.screen ?? NSScreen.main)?.displayLink(target: self, selector: #selector(step))
             link?.add(to: .main, forMode: .common)
         }
+    }
+
+    /// 去很远的地方：先跳到差一屏，再滑过去。中间几百张海报不用一张张经过。
+    func leap(_ scroll: NSScrollView, y: CGFloat) {
+        let clip = scroll.contentView.bounds, gap = y - clip.minY
+        if abs(gap) > clip.height * 2 {
+            tracks[ObjectIdentifier(scroll)] = nil
+            place(scroll, CGPoint(x: clip.minX, y: y - (gap > 0 ? clip.height : -clip.height)))
+        }
+        move(scroll, y: y, duration: 0.5)
     }
 
     func stop() {

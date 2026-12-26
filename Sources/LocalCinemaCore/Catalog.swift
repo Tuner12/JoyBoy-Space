@@ -167,18 +167,25 @@ public enum Shelf {
         return ready + mixed.prefix(max(0, limit - ready.count))
     }
 
-    /// 详情页下面的“更多”：同一位导演或歌手的在前，再补同一组的。
+    /// 详情页下面的“更多”：同一位导演或歌手的在前，然后是有同一位演员的，再补同类里题材、地区和年代相近的。
     public static func related(to item: ShelfItem, in items: [ShelfItem], limit: Int = 24) -> [ShelfItem] {
         guard let e = item.entry else { return [] }
-        let others = items.filter { $0.id != item.id && $0.entry != nil }
-        let makers = Set(e.makers), genres = Set(e.genres)
-        let same = others.filter { !makers.isDisjoint(with: $0.entry!.makers) }
-        let sameIDs = Set(same.map(\.id))
-        let near = others.filter { !sameIDs.contains($0.id) && $0.category == item.category && $0.entry!.group == e.group }
-            .enumerated().sorted { a, b in
-                let x = genres.intersection(a.element.entry!.genres).count, y = genres.intersection(b.element.entry!.genres).count
-                return x != y ? x > y : a.offset < b.offset
-            }.map(\.element)
-        return Array((same + near).prefix(limit))
+        let makers = Set(e.makers), people = makers.union(e.cast), genres = Set(e.genres)
+        var common: [String: Int] = [:]
+        for case let other? in items.map(\.entry) where other.category == e.category { for g in other.genres where genres.contains(g) { common[g, default: 0] += 1 } }
+        let total = Double(max(1, items.count))
+        func score(_ other: ShelfItem) -> Double? {
+            guard other.id != item.id, let o = other.entry else { return nil }
+            if !makers.isDisjoint(with: o.makers) { return 1000 }
+            let shared = people.intersection(o.makers + o.cast).count
+            if shared > 0 { return 100 + Double(shared) }
+            guard other.category == item.category else { return nil }
+            // 越少见的题材，对上了越说明像。
+            let theme = o.genres.reduce(0) { $0 + (common[$1].map { log(total / Double($0)) + 0.1 } ?? 0) }
+            let years = Double(abs((other.year ?? 0) - (item.year ?? 0)))
+            return theme + (o.group == e.group ? 3 : 0) - min(years, 40) / 20
+        }
+        return items.enumerated().compactMap { n, i in score(i).map { (n, $0, i) } }
+            .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0 < $1.0 }.prefix(limit).map(\.2)
     }
 }
