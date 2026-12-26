@@ -109,6 +109,26 @@ final class PlayerTracks: NSObject, ObservableObject {
         remember { $0.subtitle = option }
     }
 
+    /// 关掉的字幕，再打开时还是它。
+    private var lastSubtitle: TrackOption?
+
+    /// 返回换成了哪一条；没有字幕时返回 nil。
+    func toggleSubtitles() -> TrackOption? {
+        guard let first = subtitles.first else { return nil }
+        if subtitle != .off {
+            lastSubtitle = subtitle
+            choose(subtitle: .off)
+        } else { choose(subtitle: subtitles.first { $0 == lastSubtitle } ?? first) }
+        return subtitle
+    }
+
+    func nextAudio() -> TrackOption? {
+        guard audios.count > 1 else { return nil }
+        let i = audio.flatMap { audios.firstIndex(of: $0) } ?? -1
+        choose(audio: audios[(i + 1) % audios.count])
+        return audio
+    }
+
     private func remember(_ change: (inout TrackChoice) -> Void) {
         change(&choices[key, default: TrackChoice()])
         JSONFile.save(choices, to: store)

@@ -28,11 +28,12 @@ final class MusicPlayer: ObservableObject {
             let ended = note.object as? AVPlayerItem
             MainActor.assumeIsolated { if let self, ended === self.player.currentItem, ended != nil { self.next() } }
         })
+        guard VideoRemote.isEnabled else { return }
         let remote = MPRemoteCommandCenter.shared()
         func on(_ command: MPRemoteCommand, _ action: @escaping @MainActor (MusicPlayer) -> Void) {
             command.addTarget { [weak self] _ in
                 MainActor.assumeIsolated {
-                    guard let self, self.track != nil else { return .noActionableNowPlayingItem }
+                    guard let self, self.track != nil, !VideoRemote.isInCharge else { return .noActionableNowPlayingItem }
                     action(self)
                     return .success
                 }
@@ -49,7 +50,7 @@ final class MusicPlayer: ObservableObject {
         self.item = item
         self.root = root
         queue = tracks
-        player.volume = Float(volume)
+        player.volume = Float(VolumeCurve.output(forSlider: volume))
         load(index)
     }
 
@@ -98,8 +99,7 @@ final class MusicPlayer: ObservableObject {
         item = nil
         queue = []
         isPlaying = false
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
-        MPNowPlayingInfoCenter.default().playbackState = .stopped
+        announce()
     }
 
     private func tick(_ seconds: Double) {
@@ -111,9 +111,15 @@ final class MusicPlayer: ObservableObject {
         if total.isFinite, total != duration { duration = total; announce() }
     }
 
-    private func announce() {
-        guard let track, let item else { return }
+    /// 写进系统的“正在播放”。看片时不写。
+    func announce() {
+        guard VideoRemote.isEnabled, !VideoRemote.isInCharge else { return }
         let center = MPNowPlayingInfoCenter.default()
+        guard let track, let item else {
+            center.nowPlayingInfo = nil
+            center.playbackState = .stopped
+            return
+        }
         center.nowPlayingInfo = [MPMediaItemPropertyTitle: track.title, MPMediaItemPropertyArtist: item.artist ?? "", MPMediaItemPropertyAlbumTitle: item.title,
                                  MPMediaItemPropertyPlaybackDuration: duration, MPNowPlayingInfoPropertyElapsedPlaybackTime: position, MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0]
         center.playbackState = isPlaying ? .playing : .paused

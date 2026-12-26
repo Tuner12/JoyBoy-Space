@@ -1,4 +1,3 @@
-import AVFoundation
 import LocalCinemaCore
 import SwiftUI
 
@@ -6,37 +5,35 @@ struct PlayerView: View {
     @ObservedObject var controller: PlayerController
 
     /// 选集滑出来时，控件先让开。
-    private var showsControls: Bool { controller.controlsVisible && controller.panel != .episodes }
+    private var chrome: PlayerChrome { controller.panel == .episodes ? .hidden : controller.chrome }
+    private static func fade(_ shows: Bool) -> Animation { .easeOut(duration: shows ? 0.18 : 0.3) }
 
     var body: some View {
         ZStack {
             Color.black
-            VideoSurface(surface: controller.surface, onClick: { clicks in
-                if controller.panel != nil { controller.panel = nil; return }
-                // 双击的第一下已经切换过暂停，第二下切回来，再进出全屏。
-                if clicks <= 2 { controller.togglePlay(from: "点击画面") }
-                if clicks == 2 { controller.toggleFullScreen() }
-            }, onHold: { controller.beginBoost() }, onRelease: { controller.endBoost() })
+            VideoSurface(surface: controller.surface)
             // 渐变垫在字幕下面，控件出现时字幕才不会变暗。
-            if showsControls { shade.transition(.opacity) }
-            SubtitleOverlay(tracks: controller.tracks, lift: showsControls ? PlayerControls.height : 0)
+            shade
+            SubtitleOverlay(tracks: controller.tracks, lift: chrome == .hidden ? 0 : controller.timelineIsLow ? 44 : PlayerMetrics.clearance)
             if controller.isLoading || controller.isBuffering, controller.failure == nil { ProgressView().controlSize(.large).tint(.white) }
-            if let hint = controller.hint { hintBadge(hint) }
-            if controller.isBoosting { boostBadge.transition(.opacity) }
-            PlayerControls(controller: controller, smallWindow: controller.smallWindow, tracks: controller.tracks, isVisible: showsControls)
+            if let hint = controller.hint { hintBadge(hint).transition(.opacity) }
+            if controller.isBoosting { capsule("forward.fill", "\(PlayerControls.speedText(controller.boostSpeed))x").onTop().allowsHitTesting(false).transition(.opacity) }
+            PlayerControls(controller: controller, smallWindow: controller.smallWindow, tracks: controller.tracks, chrome: chrome)
+            if controller.isAtEnding, controller.panel == nil { NextButton(isAwake: chrome != .hidden) { controller.playNext() }.transition(.opacity) }
             if let failure = controller.failure { failureCard(failure) }
             if let countdown = controller.countdown, let next = controller.item.next { nextCard(next, countdown) }
             if controller.panel == .episodes, case .episode(let series, let episode) = controller.item {
-                EpisodePanel(series: series, current: episode, isPlaying: controller.isPlaying, choose: { controller.choose(.episode(series, $0)) }, close: { controller.panel = nil })
+                EpisodePanel(series: series, current: episode, isPlaying: controller.isPlaying, cursor: controller.episodeCursor, choose: { controller.choose(.episode(series, $0)) }, close: { controller.panel = nil })
                     .transition(.move(edge: .trailing))
             }
         }
         .ignoresSafeArea()
-        .animation(.spring(duration: 0.3, bounce: 0), value: showsControls)
+        .animation(Self.fade(chrome != .hidden), value: chrome)
         .animation(.spring(duration: 0.38, bounce: 0), value: controller.panel == .episodes)
+        .animation(.easeOut(duration: 0.3), value: controller.isAtEnding)
         .animation(.easeOut(duration: 0.15), value: controller.hint)
         .animation(.easeOut(duration: 0.15), value: controller.isBoosting)
-        .onContinuousHover { if case .active = $0 { controller.showControls() } }
+        .onContinuousHover { if case .active(let p) = $0 { controller.pointerMoved(to: p) } else { controller.pointerLeft() } }
         // 从小窗返回时，等它飞回来再进全屏。
         .onAppear { if !controller.smallWindow.isActive { WindowControl.playerAppeared() } }
         .onDisappear { WindowControl.playerDisappeared() }
@@ -44,32 +41,40 @@ struct PlayerView: View {
 
     private var shade: some View {
         VStack(spacing: 0) {
-            LinearGradient(colors: [.black.opacity(0.65), .clear], startPoint: .top, endPoint: .bottom).frame(height: 150)
+            if chrome == .full { gradient(110, 0.5, up: false) }
             Spacer(minLength: 0)
-            LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom).frame(height: PlayerControls.height + 80)
+            if chrome != .hidden { gradient(controller.timelineIsLow ? 70 : 120, 0.55, up: true) }
         }
         .allowsHitTesting(false)
     }
 
-    private func hintBadge(_ hint: PlayerController.Hint) -> some View {
-        VStack(spacing: 10) {
-            Image(systemName: hint.symbol).font(.system(size: 34, weight: .medium))
-            Text(hint.text).font(.system(size: 16, weight: .semibold)).monospacedDigit()
-        }
-        .frame(width: 150, height: 120)
-        .background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .frame(maxWidth: .infinity, alignment: hint.edge == .leading ? .leading : hint.edge == .trailing ? .trailing : .center)
-        .padding(.horizontal, 120)
-        .allowsHitTesting(false)
+    private func gradient(_ height: CGFloat, _ depth: Double, up: Bool) -> some View {
+        LinearGradient(colors: [.black.opacity(depth), .clear], startPoint: up ? .bottom : .top, endPoint: up ? .top : .bottom).frame(height: height).transition(.opacity)
     }
 
-    private var boostBadge: some View {
-        Label("\(PlayerControls.speedText(controller.boostSpeed)) 倍速播放中", systemImage: "forward.fill")
-            .font(.system(size: 15, weight: .semibold))
+    /// 左右两侧是方向，上方是状态。
+    @ViewBuilder private func hintBadge(_ hint: PlayerController.Hint) -> some View {
+        if let edge = hint.edge {
+            VStack(spacing: 10) {
+                Image(systemName: hint.symbol).font(.system(size: 30, weight: .medium))
+                Text(hint.text).font(.system(size: 16, weight: .semibold)).monospacedDigit()
+            }
+            .frame(width: 130, height: 104)
+            .background(.black.opacity(0.5), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .frame(maxWidth: .infinity, alignment: edge == .leading ? .leading : .trailing)
+            .padding(.horizontal, 110)
+            .allowsHitTesting(false)
+        } else if let file = hint.file {
+            Button { NSWorkspace.shared.activateFileViewerSelecting([file]) } label: { capsule(hint.symbol, hint.text).contentShape(Capsule()) }
+                .buttonStyle(.plain).focusable(false).help("在访达中显示").onTop()
+        } else { capsule(hint.symbol, hint.text).onTop().allowsHitTesting(false) }
+    }
+
+    private func capsule(_ symbol: String, _ text: String) -> some View {
+        Label(text, systemImage: symbol)
+            .font(.system(size: 15, weight: .semibold)).monospacedDigit()
             .padding(.horizontal, 16).frame(height: 38)
             .background(.black.opacity(0.6), in: Capsule())
-            .frame(maxHeight: .infinity, alignment: .top).padding(.top, 52)
-            .allowsHitTesting(false)
     }
 
     private func failureCard(_ failure: Notice) -> some View {
@@ -98,70 +103,40 @@ struct PlayerView: View {
         .padding(20)
         .background(Color(white: 0.1).opacity(0.94), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-        .padding(.trailing, Theme.margin).padding(.bottom, PlayerControls.height + 8)
+        .padding(.trailing, Theme.margin).padding(.bottom, PlayerMetrics.clearance)
     }
 }
 
-/// 把播放器自己的画面放进界面。画面同一时间只在一个地方，后放进去的那处拿走它。
-struct VideoSurface: NSViewRepresentable {
-    let surface: Surface
-    /// 参数是连续点击的次数。用 AppKit 收点击，单击不必为了等双击而延迟。
-    var onClick: (Int) -> Void = { _ in }
-    /// 按住超过 0.35 秒。返回 false 表示没有反应，松手时仍算一次点击。
-    var onHold: () -> Bool = { false }
-    var onRelease: () -> Void = {}
+/// 片尾一直留在右下角，过一会儿淡下去，不催人。
+private struct NextButton: View {
+    /// 控件露出来时跟着亮起来。
+    let isAwake: Bool
+    let action: () -> Void
+    @State private var isFresh = true
+    @State private var hovering = false
 
-    final class Surface: NSView {
-        let playerLayer = AVPlayerLayer()
-        var onClick: ((Int) -> Void)?
-        var onHold: (() -> Bool)?
-        var onRelease: (() -> Void)?
-        private var holdTimer: Timer?
-        private var pressed = false
-        private var held = false
-        override init(frame: NSRect) {
-            super.init(frame: frame)
-            wantsLayer = true
-            layer = playerLayer
-            playerLayer.videoGravity = .resizeAspect
-            playerLayer.backgroundColor = .black
-        }
-        required init?(coder: NSCoder) { fatalError("不从 nib 加载") }
-
-        override func mouseDown(with event: NSEvent) {
-            pressed = true
-            held = false
-            holdTimer?.invalidate()
-            let timer = Timer(timeInterval: 0.35, repeats: false) { [weak self] _ in
-                MainActor.assumeIsolated { if let self, self.pressed { self.held = self.onHold?() ?? false } }
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))
+                Text("下一集").font(.system(size: 15, weight: .semibold))
             }
-            // 按着鼠标时事件循环处在跟踪模式，要用 common 才会触发。
-            RunLoop.main.add(timer, forMode: .common)
-            holdTimer = timer
+            .foregroundStyle(Color(white: 0.08)).frame(width: 148, height: 44)
+            .background(.white, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)).contentShape(Rectangle())
         }
-
-        override func mouseUp(with event: NSEvent) {
-            holdTimer?.invalidate()
-            guard pressed else { return }
-            pressed = false
-            if held { onRelease?() } else if bounds.contains(convert(event.locationInWindow, from: nil)) { onClick?(max(1, event.clickCount)) }
-            held = false
+        .buttonStyle(.plain).focusable(false).onHover { hovering = $0 }
+        .opacity(isFresh || isAwake || hovering ? 0.95 : 0.5)
+        .animation(.easeOut(duration: 0.3), value: isFresh || isAwake || hovering)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        .padding(.trailing, Theme.margin).padding(.bottom, PlayerMetrics.clearance)
+        .task {
+            try? await Task.sleep(for: .seconds(5))
+            isFresh = false
         }
     }
+}
 
-    func makeNSView(context: Context) -> NSView {
-        let holder = NSView()
-        surface.frame = holder.bounds
-        surface.autoresizingMask = [.width, .height]
-        holder.addSubview(surface)
-        updateNSView(holder, context: context)
-        return holder
-    }
-    func updateNSView(_ holder: NSView, context: Context) {
-        guard surface.superview === holder else { return }
-        surface.onClick = onClick
-        surface.onHold = onHold
-        surface.onRelease = onRelease
-    }
-    static func dismantleNSView(_ holder: NSView, coordinator: ()) { holder.subviews.forEach { $0.removeFromSuperview() } }
+private extension View {
+    /// 状态都放在画面正上方。
+    func onTop() -> some View { frame(maxHeight: .infinity, alignment: .top).padding(.top, 52) }
 }
