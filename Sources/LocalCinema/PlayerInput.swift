@@ -45,8 +45,13 @@ extension PlayerController {
             return false
         }
         if event.type == .keyUp { return release(event.keyCode) }
-        // 在小窗里播放时，按键归片库；选文件夹之类的窗口有自己的按键。
-        guard acceptsKeys, event.window === surface.window, flags.isDisjoint(with: [.command, .control]),
+        // 选文件夹之类的窗口有自己的按键。
+        guard event.window === surface.window else {
+            PlayerCommands.standAside()
+            return false
+        }
+        // 在小窗里播放时，按键归片库。
+        guard acceptsKeys, flags.isDisjoint(with: [.command, .control]),
               let action = PlayerKeymap.action(keyCode: event.keyCode, shift: flags.contains(.shift), option: flags.contains(.option)) else { return false }
         // 按住时自己计时，不受系统“按键重复”设置的影响。
         if !event.isARepeat { perform(action, key: event.keyCode) }

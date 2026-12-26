@@ -18,6 +18,19 @@ struct PlayerCommands: Commands {
         menu.items.forEach { $0.keyEquivalent = "" }
         DispatchQueue.main.async { menu.delegate?.menuNeedsUpdate?(menu) }
     }
+
+    /// 选文件夹之类的窗口里正在打字：菜单的快捷键先收起来，不然字母会被抢走。
+    @MainActor static func standAside() {
+        guard let menu = NSApp.mainMenu?.items.first(where: { $0.title == "播放" })?.submenu else { return }
+        nonisolated(unsafe) let items = menu.items.filter { !$0.keyEquivalent.isEmpty }
+        guard !items.isEmpty else { return }
+        let keys = items.map(\.keyEquivalent)
+        items.forEach { $0.keyEquivalent = "" }
+        // 平常的模式里才放回去：那种窗口开着时不会走到这里。
+        RunLoop.main.perform(inModes: [.default]) {
+            MainActor.assumeIsolated { for (item, key) in zip(items, keys) where item.keyEquivalent.isEmpty { item.keyEquivalent = key } }
+        }
+    }
 }
 
 private struct PlayerMenu: View {
