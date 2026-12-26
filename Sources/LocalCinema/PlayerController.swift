@@ -176,7 +176,6 @@ final class PlayerController: ObservableObject {
         endingTask?.cancel()
         endingTask = nil
         ending = nil
-        media = nil
         heldPlace = nil
         paused = nil
         preview.asset = nil
@@ -314,8 +313,8 @@ final class PlayerController: ObservableObject {
         // 小窗里看不到倒数，直接接着放。
         if isFloating { play(next); return }
         panel = nil
-        hide()
         countdown = 8
+        hide()
         countdownTask = Task {
             while let n = countdown, n > 0 {
                 try? await Task.sleep(for: .seconds(1))
@@ -832,6 +831,7 @@ final class PlayerController: ObservableObject {
             tracks.rendersInPlayer = true
             model.floating = self
             model.player = nil
+            PlayerCommands.release()
         }
         smallWindow.returned = { [weak self] in
             guard let self else { return false }
@@ -958,6 +958,7 @@ final class PlayerController: ObservableObject {
         smallWindow.stop()
         releaseKeys()
         remote.end()
+        PlayerCommands.release()
         [loadTask, countdownTask, hideTask, hintTask, settleTask, sleepTask, endingTask].forEach { $0?.cancel() }
         if let timeObserver { player.removeTimeObserver(timeObserver) }
         timeObserver = nil

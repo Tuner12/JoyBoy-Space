@@ -79,7 +79,7 @@ extension PlayerController {
         case .returnToPrevious: returnToPrevious()
         case .toggleSubtitles: toggleSubtitles()
         case .nextAudio: nextAudio()
-        case .toggleEpisodes: if case .episode = item, countdown == nil { panel = panel == .episodes ? nil : .episodes }
+        case .toggleEpisodes: toggleEpisodes()
         case .smallWindow: enterSmallWindow()
         case .toggleFill: setFill(!fills)
         case .toggleDialogue: toggleDialogue()
@@ -87,6 +87,8 @@ extension PlayerController {
         case .ignored: break
         }
     }
+
+    func toggleEpisodes() { if case .episode = item, countdown == nil { panel = panel == .episodes ? nil : .episodes } }
 
     /// 立刻做一次，按住 0.35 秒后连着做。`step` 的参数表示是不是连着做的。
     private func hold(_ key: UInt16, every interval: Double, _ step: @escaping @MainActor (Bool) -> Void) {
