@@ -82,6 +82,8 @@ final class PlayerController: ObservableObject {
     private var canRecord = false
     private var lastRecorded = Date.distantPast
     private var loadTask: Task<Void, Never>?
+    /// 载入完先停在那里，不自己放起来。
+    private var startsPaused = false
     private var countdownTask: Task<Void, Never>?
     private var hideTask: Task<Void, Never>?
     private var hintTask: Task<Void, Never>?
@@ -127,9 +129,7 @@ final class PlayerController: ObservableObject {
 
         // 合上盖子、电脑睡眠或屏幕关掉时停下，醒来接着刚才的地方看。
         for name in [NSWorkspace.willSleepNotification, NSWorkspace.screensDidSleepNotification] {
-            NSWorkspace.shared.notificationCenter.publisher(for: name).sink { [weak self] _ in
-                if let self, isPlaying, countdown == nil { togglePlay(from: "睡眠") }
-            }.store(in: &observers)
+            NSWorkspace.shared.notificationCenter.publisher(for: name).sink { [weak self] _ in self?.rest() }.store(in: &observers)
         }
 
         // 按着键时切到别的软件，就收不到松手的消息了。
@@ -174,6 +174,7 @@ final class PlayerController: ObservableObject {
         failure = nil
         canRecord = false
         isLoading = true
+        startsPaused = false
         position = startAt
         duration = model.duration(of: next.file, id: next.id) ?? 0
         endBoost()
@@ -217,6 +218,11 @@ final class PlayerController: ObservableObject {
                 guard !Task.isCancelled else { return }
                 canRecord = true
                 isLoading = false
+                if startsPaused {
+                    isPlaying = false
+                    react(to: .paused)
+                    return
+                }
                 player.play()
                 react(to: .started)
             } catch {
@@ -409,6 +415,14 @@ final class PlayerController: ObservableObject {
         guard next.id != item.id else { return }
         if countdown == nil { saveProgress() }
         play(next)
+    }
+
+    /// 屏幕黑了，没人在看：停下，也不再自动往后放。
+    private func rest() {
+        if isLoading { startsPaused = true }
+        if countdown != nil { stay() }
+        cancelScrub()
+        if isPlaying, canRecord { togglePlay(from: "睡眠") }
     }
 
     private func play(_ next: PlayItem) { resume(next, at: model.progress[next.id]?.position ?? 0) }
