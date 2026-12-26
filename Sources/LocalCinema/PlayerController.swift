@@ -109,7 +109,7 @@ final class PlayerController: ObservableObject {
             if isPlaying != (status != .paused) { log.info("状态 \(status.rawValue) 位置 \(self.position, format: .fixed(precision: 1))") }
             isPlaying = status != .paused
             if status == .waitingToPlayAtSpecifiedRate { watchForStall() }
-            if status == .playing, isFloating { self.model.music.pause() }
+            if status == .playing { self.model.music.pause() }
             remote.update()
         }.store(in: &observers)
         // 播放中硬盘被拔掉。
