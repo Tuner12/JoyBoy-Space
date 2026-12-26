@@ -45,7 +45,7 @@ struct HomeView: View {
     }
 
     private func row(_ rail: RailContent) -> some View {
-        Rail(title: rail.title, items: rail.items, onTitle: rail.tab.map { tab in { model.show(tab) } }).equatable()
+        Rail(title: rail.title, items: rail.items, onTitle: rail.tab.map { tab in { model.show(tab, group: rail.group) } }).equatable()
     }
 
     // MARK: 每一排
@@ -54,17 +54,18 @@ struct HomeView: View {
         var title: String
         var items: [ShelfItem]
         var tab: AppModel.Tab?
+        var group: String?
     }
 
     private var rails: [RailContent] {
         var result: [RailContent] = []
         if !model.picks.isEmpty { result.append(RailContent(title: model.picks.contains(where: \.isFavorite) ? "我的收藏" : "片库", items: model.picks)) }
         let shown = Set(model.picks.map(\.id))
-        func add(_ title: String, _ items: [ShelfItem], _ tab: AppModel.Tab) {
+        func add(_ title: String, _ items: [ShelfItem], _ tab: AppModel.Tab, group: String? = nil) {
             // 和第一排完全重复的就不用再出一排。
-            if !items.allSatisfy({ shown.contains($0.id) }) { result.append(RailContent(title: title, items: items, tab: tab)) }
+            if !items.allSatisfy({ shown.contains($0.id) }) { result.append(RailContent(title: title, items: items, tab: tab, group: group)) }
         }
-        for group in model.groups(in: .movie) { add(group.title, group.items, .wall(.movie)) }
+        for group in model.groups(in: .movie) { add(group.title, group.items, .wall(.movie), group: group.title) }
         for category in [LocalCinemaCore.Category.series, .anime, .music] { add(category.rawValue, model.shelf.filter { $0.category == category }, .wall(category)) }
         return result
     }

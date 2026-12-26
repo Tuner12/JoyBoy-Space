@@ -96,6 +96,8 @@ final class AppModel: ObservableObject {
     /// 用户换了海报后加一，让图片重新加载。
     @Published private(set) var artRevision = 0
     @Published var tab: Tab = .home
+    /// 每个分类的海报墙正在看哪一组，没有就是全部。
+    @Published var wallGroups: [LocalCinemaCore.Category: String] = [:]
     /// 打开的详情页，后开的在后面，返回时依次退出。
     @Published private(set) var path: [String] = []
     let typed = TypedQuery()
@@ -249,9 +251,10 @@ final class AppModel: ObservableObject {
     func open(_ id: String) { if path.last != id { path.append(id) } }
     func back() { if !path.isEmpty { path.removeLast() } }
 
-    func show(_ tab: Tab) {
+    func show(_ tab: Tab, group: String? = nil) {
         path = []
         query = ""
+        if case .wall(let category) = tab { wallGroups[category] = group }
         self.tab = tab
     }
 

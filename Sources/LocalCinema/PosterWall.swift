@@ -20,6 +20,10 @@ struct PosterWall: View {
     /// 滑到新的地方才加一，页面跟着重画。
     @State private var revision = 0
     private static let stride: CGFloat = 40
+    /// 前后各留几屏，按 `stride` 算。
+    private var keep: Int { Int(viewport * 2 / Self.stride) }
+
+    private struct Rest: Equatable { var blocks: [PosterBlock]; var step: Int }
 
     private struct Cell: Identifiable {
         var id: String
@@ -30,12 +34,22 @@ struct PosterWall: View {
     /// 滑到了哪里、画过哪些。
     private final class Track {
         var step = 0
-        /// 已经滑到过的那几段。到过的海报留着不拆，来回滑时什么都不用重建。
+        /// 画好的那几段。前后几屏的海报留着不拆，来回滑时不用重建；再远的拆掉，几百张的墙也不占地方。
         var seen = 0...0
         var blocks: [PosterBlock] = []
         var spots: [String: PosterLayout.Spot] = [:]
         var epochs: [String: Int] = [:]
         var isComplete = false
+
+        /// 滑到新的地方。返回要不要重画。
+        func reach(_ step: Int, keeping keep: Int) -> Bool {
+            self.step = step
+            guard !seen.contains(step) else { return false }
+            // 一下跳出很远（按 End、换分组），中间没经过的不用补画。
+            guard step - seen.upperBound < keep, seen.lowerBound - step < keep else { seen = step...step; return true }
+            seen = max(min(seen.lowerBound, step), step - keep)...min(max(seen.upperBound, step), step + keep)
+            return true
+        }
 
         func cells(_ blocks: [PosterBlock], _ layout: PosterLayout, width: CGFloat, viewport: CGFloat) -> [Cell] {
             func near(_ spot: PosterLayout.Spot, _ steps: ClosedRange<Int>) -> Bool {
@@ -73,13 +87,12 @@ struct PosterWall: View {
         }
         .frame(width: width, height: layout.height, alignment: .topLeading)
         .onGeometryChange(for: Int.self) { max(0, Int(-$0.frame(in: .scrollView).minY / Self.stride)) } action: { step in
-            track.step = step
-            if !track.seen.contains(step) { track.seen = min(track.seen.lowerBound, step)...max(track.seen.upperBound, step); revision += 1 }
+            if track.reach(step, keeping: keep) { revision += 1 }
         }
-        // 停在这一页时，趁空把下面的海报一张张备好，往下滑就不用现做。
-        .task(id: blocks) {
-            try? await Task.sleep(for: .milliseconds(700))
-            while !Task.isCancelled, !track.isComplete {
+        // 停下来时，趁空把下面两屏的海报一张张备好，往下滑就不用现做。
+        .task(id: Rest(blocks: blocks, step: track.step)) {
+            try? await Task.sleep(for: .milliseconds(500))
+            while !Task.isCancelled, !track.isComplete, track.seen.upperBound < track.step + keep / 2 {
                 track.seen = track.seen.lowerBound...track.seen.upperBound + 1
                 revision += 1
                 try? await Task.sleep(for: .milliseconds(40))

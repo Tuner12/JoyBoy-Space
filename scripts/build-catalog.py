@@ -55,7 +55,7 @@ def save_image(url, owner, kind, size, gap=0.0):
     if not data or len(data) < 1500: return False
     with tempfile.NamedTemporaryFile() as f:
         f.write(data); f.flush()
-        quality = ["-s", "formatOptions", "78"] if ext == "jpg" else []
+        quality = ["-s", "formatOptions", "50"] if ext == "jpg" else []
         done = subprocess.run(["/usr/bin/sips", "-s", "format", "jpeg" if ext == "jpg" else "png", *quality, "-Z", str(size), f.name, "--out", str(target)], capture_output=True)
     return done.returncode == 0 and target.exists()
 
@@ -99,14 +99,14 @@ def add_title(entry, imdb):
     font, color, _ = titles.get(entry["title"], ("", "", ""))
     if font: entry["titleFont"] = font
     if color: entry["titleColor"] = color
-    if font in ("", "官方"): save_image(f"{METAHUB}/logo/medium/{imdb}/img", entry["id"], "logo", 800)
+    if font in ("", "官方"): save_image(f"{METAHUB}/logo/medium/{imdb}/img", entry["id"], "logo", 600)
     else: (art / f"{hashlib.sha256(entry['id'].encode()).digest()[:12].hex()}-logo.png").unlink(missing_ok=True)
 
 
 def add_backdrop(entry, imdb):
     """横幅剧照。剧照上印着片名的不要，软件会改用虚化的海报。"""
     if titles.get(entry["title"], ("", "", ""))[2] == "虚化": (art / f"{hashlib.sha256(entry['id'].encode()).digest()[:12].hex()}-backdrop.jpg").unlink(missing_ok=True)
-    else: save_image(f"{METAHUB}/background/medium/{imdb}/img", entry["id"], "backdrop", 1920)
+    else: save_image(f"{METAHUB}/background/medium/{imdb}/img", entry["id"], "backdrop", 1600)
 
 
 def add_cinemeta(entry, meta):
@@ -126,7 +126,7 @@ def film(cells, kind, category):
     if meta := cinemeta(kind, english, year):
         add_cinemeta(entry, meta)
         base = meta["id"]
-        if not save_image(f"{METAHUB}/poster/large/{base}/img", entry["id"], "poster", 1170): problems.append(f"没有海报：{title}")
+        if not save_image(f"{METAHUB}/poster/large/{base}/img", entry["id"], "poster", 1050): problems.append(f"没有海报：{title}")
         add_backdrop(entry, base)
     else:
         add_title(entry, "none")
@@ -156,7 +156,7 @@ def anime(cells):
         media = (same or found)[0]
         entry["aliases"] += [t for t in media["title"].values() if t]
         if not same: problems.append(f"请核对：{title} -> {media['title']['romaji']} ({media['seasonYear']})")
-        if not save_image(media["coverImage"]["extraLarge"], entry["id"], "poster", 1170): problems.append(f"没有海报：{title}")
+        if not save_image(media["coverImage"]["extraLarge"], entry["id"], "poster", 1050): problems.append(f"没有海报：{title}")
     else: problems.append(f"没找到：{title}（{search}，{year}）")
     # AniList 的横图太扁，铺满窗口会糊，所以剧照仍从 Cinemeta 取。
     if meta := cinemeta("movie" if movie else "series", imdb or search.replace(" (2011)", ""), year):
@@ -197,7 +197,7 @@ def album(cells):
         usual = counts[len(counts) // 2]
         first = min(releases, key=lambda r: (len(missing(r)), r.get("status") != "Official", len(titles(r)) < usual * 0.7, r.get("date") or "9999"))
         entry["tracks"] = titles(first) + missing(first)
-    if not save_image(f"https://coverartarchive.org/release-group/{group['id']}/front-1200", entry["id"], "poster", 1000, gap=0.5): problems.append(f"没有封面：{artist} - {title}")
+    if not save_image(f"https://coverartarchive.org/release-group/{group['id']}/front-1200", entry["id"], "poster", 800, gap=0.5): problems.append(f"没有封面：{artist} - {title}")
     return entry
 
 
