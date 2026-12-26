@@ -47,6 +47,8 @@ final class PlayerController: ObservableObject {
     @Published var panel: Panel? {
         didSet {
             guard panel != oldValue else { return }
+            // 选集会盖住进度条，松手的消息就收不到了。
+            if panel != nil { cancelScrub() }
             episodeCursor = nil
             react(to: .pointerMoved)
         }
@@ -306,7 +308,8 @@ final class PlayerController: ObservableObject {
     func saveProgress() {
         guard canRecord, duration > 0 else { return }
         lastRecorded = Date()
-        let place = max(position, heldPlace ?? 0)
+        // 拖到一半的位置不算数。
+        let place = max(scrubOrigin ?? position, heldPlace ?? 0)
         // 刚跳到片尾就走开，不算看完，记录还是跳之前的样子。
         if let origin = trail.overshoot(at: place, duration: duration) { putBack(origin) } else { model.record(item, position: place, duration: duration) }
     }
