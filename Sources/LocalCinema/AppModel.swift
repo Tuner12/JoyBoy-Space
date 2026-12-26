@@ -101,6 +101,8 @@ final class AppModel: ObservableObject {
     /// 加一就把光标放进搜索框。
     @Published var searchRequests = 0
     @Published var player: PlayerController?
+    /// 正在小窗里播放的那个，这时主窗口是片库。
+    @Published var floating: PlayerController?
     @Published var notice: Notice?
 
     private var scanTask: Task<Void, Never>?

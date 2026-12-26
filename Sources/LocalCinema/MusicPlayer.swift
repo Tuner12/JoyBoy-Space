@@ -64,6 +64,7 @@ final class MusicPlayer: ObservableObject {
 
     func resume() {
         guard track != nil else { return }
+        AppModel.shared.floating?.pauseForMusic()
         player.play()
         isPlaying = true
         announce()
@@ -124,6 +125,14 @@ struct MiniPlayer: View {
     @ObservedObject var music: MusicPlayer
 
     var body: some View {
+        ZStack(alignment: .bottom) {
+            // 小窗播放时，原来的画面要留在窗口里，系统才接得住。
+            if let floating = model.floating { VideoSurface(surface: floating.surface).frame(width: 320, height: 180).opacity(0).allowsHitTesting(false).accessibilityHidden(true) }
+            bar
+        }
+    }
+
+    @ViewBuilder private var bar: some View {
         if let item = music.item, let track = music.track {
             HStack(spacing: 14) {
                 Button { model.open(item.id) } label: {
