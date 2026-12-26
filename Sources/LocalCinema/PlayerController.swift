@@ -992,10 +992,8 @@ final class PlayerController: ObservableObject {
     }
 
     private func fadeOut() async {
-        // 正好在换集，等开播了再停。
-        while isLoading { try? await Task.sleep(for: .milliseconds(200)); if Task.isCancelled { return } }
-        let start = Date()
-        while isPlaying, countdown == nil, case let passed = Date().timeIntervalSince(start), passed < Self.fadeSeconds {
+        let start = Date(), current = item.id
+        while isPlaying, !isLoading, item.id == current, countdown == nil, case let passed = Date().timeIntervalSince(start), passed < Self.fadeSeconds {
             gain = Self.eased(1 - passed / Self.fadeSeconds)
             try? await Task.sleep(for: .milliseconds(40))
             if Task.isCancelled { return }
@@ -1003,6 +1001,8 @@ final class PlayerController: ObservableObject {
         log.info("定时停止")
         sleep = nil
         if countdown != nil { exit(); return }
+        // 正好在换集：下一集载入后停在开头，不再放起来。
+        if isLoading { startsPaused = true }
         endBoost()
         // 正拖着进度条或刚松手时也停得下来。
         resumeAfterScrub = false
