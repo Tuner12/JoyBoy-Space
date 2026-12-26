@@ -941,13 +941,14 @@ final class PlayerController: ObservableObject {
         }
         smallWindow.returned = { [weak self] in
             guard let self else { return false }
-            if moveToMainWindow() { WindowControl.bringForward() }
-            return model.player === self
+            let isBack = moveToMainWindow()
+            if isBack || sheetWatch != nil { WindowControl.bringForward() }
+            return isBack
         }
         smallWindow.closed = { [weak self] in
             guard let self else { return }
             // 没有经过“返回”就收起来了，就是关掉。
-            if isFloating { endFloating() } else if model.player === self, failure == nil { WindowControl.playerAppeared() }
+            if isFloating { if sheetWatch == nil { endFloating() } } else if model.player === self, failure == nil { WindowControl.playerAppeared() }
         }
         smallWindow.failed = { [weak self] in self?.show(Hint(symbol: "pip.remove", text: "小窗打不开")) }
         NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)
@@ -962,12 +963,27 @@ final class PlayerController: ObservableObject {
     /// 回到播放页接着放。
     private func moveToMainWindow() -> Bool {
         guard isFloating, model.player == nil else { return false }
+        guard !WindowControl.hasSheet else { returnAfterSheet(); return false }
         log.info("从小窗返回")
         tracks.rendersInPlayer = false
         model.floating = nil
         model.player = self
         react(to: .started)
         return true
+    }
+
+    private var sheetWatch: AnyCancellable?
+
+    /// 正在写简介，换页会把写的字弄丢：先停下，等弹窗关了再回来接着放。
+    private func returnAfterSheet() {
+        guard sheetWatch == nil else { return }
+        let wasPlaying = isPlaying
+        if wasPlaying { togglePlay(from: "返回") }
+        sheetWatch = NotificationCenter.default.publisher(for: NSWindow.didEndSheetNotification).receive(on: DispatchQueue.main).sink { [weak self] _ in
+            guard let self, !WindowControl.hasSheet else { return }
+            sheetWatch = nil
+            if moveToMainWindow(), wasPlaying, !isPlaying, failure == nil { togglePlay(from: "返回") }
+        }
     }
 
     private func leaveSmallWindow() {
@@ -1072,6 +1088,7 @@ final class PlayerController: ObservableObject {
         keyMonitor = nil
         itemObservers = []
         observers = []
+        sheetWatch = nil
         // 关掉文件，硬盘才能正常推出。
         player.replaceCurrentItem(with: nil)
         surface.playerLayer.player = nil
@@ -1089,6 +1106,8 @@ enum WindowControl {
     private static var window: NSWindow? { NSApp.windows.first { $0.canBecomeMain && $0.styleMask.contains(.resizable) } }
     private static func isFullScreen(_ w: NSWindow) -> Bool { w.styleMask.contains(.fullScreen) }
     static var isFullScreen: Bool { window.map(isFullScreen) ?? false }
+    /// 主窗口上开着弹窗，例如正在写简介。
+    static var hasSheet: Bool { window?.attachedSheet != nil }
 
     static func toggleFullScreen() {
         enteredByPlayer = false
