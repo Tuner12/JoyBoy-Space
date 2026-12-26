@@ -1,5 +1,6 @@
-// 把自己的图片裁成 macOS 圆角图标。用法：swift make-icon.swift 图片 输出目录.iconset
+// 把方图裁成 macOS 圆角图标。用法：swift make-icon.swift 图片 输出目录.iconset
 import AppKit
+import SwiftUI
 
 guard let picture = NSImage(contentsOfFile: CommandLine.arguments[1]), var source = picture.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
     print("✗ 打不开图片 \(CommandLine.arguments[1])"); exit(1)
@@ -16,15 +17,14 @@ func draw(_ px: Int) -> CGImage {
     c.scaleBy(x: CGFloat(px) / 1024, y: CGFloat(px) / 1024)
     c.interpolationQuality = .high
     let plate = CGRect(x: 100, y: 100, width: 824, height: 824)
-    let shape = CGPath(roundedRect: plate, cornerWidth: 186, cornerHeight: 186, transform: nil)
+    let shape = RoundedRectangle(cornerRadius: 216, style: .continuous).path(in: plate).cgPath
     c.addPath(shape); c.clip()
     c.draw(source, in: plate)
-    // 边缘一圈淡淡的高光，深色背景上也能看出轮廓。
-    c.addPath(shape); c.setStrokeColor(CGColor(srgbRed: 1, green: 0.93, blue: 0.82, alpha: 0.28)); c.setLineWidth(8); c.strokePath()
     return c.makeImage()!
 }
 
-for base in [16, 32, 128, 256, 512] {
+// 不放 16 和 32 像素：macOS 26 会给这么小的位图套一圈灰框，缺了它就从大图缩小。
+for base in [128, 256, 512] {
     for scale in [1, 2] {
         let rep = NSBitmapImageRep(cgImage: draw(base * scale))
         try rep.representation(using: .png, properties: [:])!.write(to: out.appendingPathComponent("icon_\(base)x\(base)\(scale == 2 ? "@2x" : "").png"))

@@ -1,7 +1,6 @@
 #!/bin/zsh
 # 一键构建 JoyBoy Space.app。加 --skip-tests 可跳过测试。
-# 图标：旁边有 custom-icon.png（或 jpg、heic）就用它，没有就用代码画的草帽图标。
-# 换原创方案：ICON=1 ./build.sh，可选 1、2、3。
+# 换图标：把自己的图放在旁边，命名为 custom-icon.png（或 jpg、heic）。
 set -euo pipefail
 cd "${0:A:h}"
 NAME="JoyBoy Space"
@@ -25,12 +24,7 @@ cp "$BIN/LocalCinema" "$APP/Contents/MacOS/$NAME"   # 工程内部仍叫 LocalCi
 cp Resources/Info.plist "$APP/Contents/"
 echo 'CFBundleDisplayName = "JoyBoy Space";' > "$APP/Contents/Resources/zh-Hans.lproj/InfoPlist.strings"
 custom=(custom-icon.(png|jpg|jpeg|heic)(N))
-if (( $#custom )); then
-  echo "  图标用 $custom[1]"
-  swift scripts/make-icon.swift "$custom[1]" "$STAGE/AppIcon.iconset"
-else
-  swift scripts/draw-icon.swift "${ICON:-3}" "$STAGE/AppIcon.iconset"
-fi
+swift scripts/make-icon.swift "${custom[1]:-Resources/icon.png}" "$STAGE/AppIcon.iconset"
 iconutil -c icns "$STAGE/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
 
 # 自带的片单、海报和资料。
