@@ -49,15 +49,32 @@ enum Format {
     static func size(_ bytes: Int64) -> String { ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file) }
 }
 
+/// 海报墙来回滑时，看过的海报马上就有，不用再淡入一次。
+@MainActor private enum CardMemory {
+    final class Key: NSObject {
+        let request: ArtRequest, revision: Int
+        init(_ request: ArtRequest, _ revision: Int) { self.request = request; self.revision = revision }
+        override var hash: Int { request.hashValue ^ revision }
+        override func isEqual(_ other: Any?) -> Bool { (other as? Key).map { $0.request == request && $0.revision == revision } ?? false }
+    }
+    static let images: NSCache<Key, CGImage> = {
+        let cache = NSCache<Key, CGImage>()
+        cache.totalCostLimit = 160 << 20
+        return cache
+    }()
+}
+
 struct Artwork: View {
     @EnvironmentObject private var model: AppModel
     let request: ArtRequest
     var onLoad: ((CGImage) -> Void)?
-    @State private var image: CGImage?
+    @State private var loaded: CGImage?
 
     private struct Key: Hashable { var request: ArtRequest; var revision: Int; var available: Bool }
+    private var memoryKey: CardMemory.Key { .init(request, model.artRevision) }
 
     var body: some View {
+        let image = loaded ?? (request.isCard ? CardMemory.images.object(forKey: memoryKey) : nil)
         Color.clear
             .overlay {
                 if let image {
@@ -74,10 +91,21 @@ struct Artwork: View {
             // 裁掉的部分不能响应点击，否则会挡住旁边的卡片。
             .contentShape(Rectangle())
             .task(id: Key(request: request, revision: model.artRevision, available: model.problem == nil)) {
-                guard let loaded = await model.artwork.image(for: request, root: model.availableRoot), !Task.isCancelled else { return }
-                withAnimation(.easeOut(duration: 0.35)) { image = loaded }
-                onLoad?(loaded)
+                let key = memoryKey, start = Date()
+                guard let image = await model.artwork.image(for: request, root: model.availableRoot), !Task.isCancelled else { return }
+                if request.isCard { CardMemory.images.setObject(image, forKey: key, cost: image.bytesPerRow * image.height) }
+                // 内存里现成的直接显示，要读硬盘的才淡入。
+                if Date().timeIntervalSince(start) < 0.05 { loaded = image } else { withAnimation(.easeOut(duration: 0.35)) { loaded = image } }
+                onLoad?(image)
             }
+            .modifier(LandingSpots(request: request))
+    }
+}
+
+private struct LandingSpots: ViewModifier {
+    let request: ArtRequest
+    func body(content: Content) -> some View {
+        if !request.isCard, request.kind == .backdrop || request.kind == .poster { content.modifier(LandingSpot(kind: request.kind)) } else { content }
     }
 }
 
@@ -139,17 +167,20 @@ struct GlassButtonStyle: ButtonStyle {
     }
 }
 
-/// 海报和剧照卡片共用的悬停效果。
+/// 海报和剧照卡片共用的悬停效果，方向键选中时也一样。
 struct CardButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View { Inner(configuration: configuration) }
     private struct Inner: View {
         let configuration: Configuration
         @State private var hovering = false
+        @Environment(\.cardAnchor) private var anchor
         var body: some View {
+            // 用键盘时，鼠标底下那张不亮。
+            let lit = anchor?.isSelected == true || hovering && !PosterNavigator.shared.usingKeys
             configuration.label
-                .environment(\.cardHovering, hovering)
-                .scaleEffect(configuration.isPressed ? 0.985 : hovering ? 1.03 : 1)
-                .animation(.spring(duration: 0.28), value: hovering)
+                .environment(\.cardHovering, lit)
+                .scaleEffect(configuration.isPressed ? 0.985 : lit ? 1.03 : 1)
+                .animation(.spring(duration: 0.28, bounce: 0), value: lit)
                 .onHover { hovering = $0 }
         }
     }

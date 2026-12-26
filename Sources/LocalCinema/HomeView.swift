@@ -6,27 +6,25 @@ struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     /// 滑下去以后顶栏要垫一层底，不然标签会和海报叠在一起。
     @Binding var raised: Bool
-    @State private var tint = Theme.base
-    @State private var focusedID: String?
-    @State private var pendingFocus: Task<Void, Never>?
+    @State private var hero = HeroStage()
     @State private var scroll = ScrollOffset()
 
     var body: some View {
         let continued = model.continueItems
-        let hero = focusedID.flatMap(model.item) ?? continued.first.flatMap(shelfItem) ?? model.picks.first
+        let first = continued.first.flatMap { model.item($0.ownerID) } ?? model.picks.first
         GeometryReader { g in
             ScrollView {
                 VStack(alignment: .leading, spacing: 46) {
-                    HeroText(item: hero, resume: continued.first { shelfItem($0)?.id == hero?.id })
+                    HeroPanel(hero: hero, continued: continued)
                         .frame(height: max(330, g.size.height - 372), alignment: .bottomLeading)
                         .padding(.horizontal, Theme.margin)
                         .padding(.bottom, -14)
                     // 第一排永远是海报；正在看的那部已经在上面的大图里，“继续观看”排在后面。
                     let rails = rails
                     ForEach(rails.prefix(1), id: \.title, content: row)
-                    if !continued.isEmpty { continueRow(continued) }
+                    if !continued.isEmpty { ContinueRow(items: continued).transition(.opacity) }
                     let wanted = model.shelf.filter { $0.category != .music && model.state(of: $0).status == .want }
-                    if !wanted.isEmpty { Rail(title: "想看", items: wanted, onFocus: focus) }
+                    if !wanted.isEmpty { Rail(title: "想看", items: wanted).equatable() }
                     ForEach(rails.dropFirst(), id: \.title, content: row)
                 }
                 .frame(width: g.size.width, alignment: .leading)
@@ -34,33 +32,20 @@ struct HomeView: View {
                 .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: { scroll.y = $0; raised = $0 > 40 }
             }
             .scrollIndicators(.never)
-            .background { ambient(hero, size: g.size) }
+            .background { Ambient(hero: hero, scroll: scroll).frame(width: g.size.width, height: g.size.height).clipped().ignoresSafeArea() }
             .overlay(alignment: .topLeading) { status.padding(.horizontal, Theme.margin).padding(.top, 84) }
             .overlay { if model.shelf.isEmpty, model.problem == nil, !model.isScanning { empty } }
         }
         .ignoresSafeArea()
-        .onChange(of: model.player == nil) { focusedID = nil }
+        .environment(\.heroStage, hero)
+        .environment(\.posterScope, .home)
+        .onChange(of: first?.id, initial: true) { hero.rest(on: first, in: model) }
+        .onChange(of: model.artRevision) { hero.reload(in: model) }
+        .onChange(of: model.problem == nil) { hero.reload(in: model) }
     }
 
     private func row(_ rail: RailContent) -> some View {
-        Rail(title: rail.title, items: rail.items, onFocus: focus, onTitle: rail.tab.map { tab in { model.show(tab) } })
-    }
-
-    private func shelfItem(_ c: ContinueItem) -> ShelfItem? {
-        switch c.content {
-        case .movie(let m): return model.item(m.id)
-        case .episode(let s, _): return model.item(s.id)
-        }
-    }
-
-    /// 快速划过一排海报时不跟着闪，停住一小会儿才换。
-    private func focus(_ item: ShelfItem?) {
-        pendingFocus?.cancel()
-        guard let item, item.id != focusedID else { return }
-        pendingFocus = Task {
-            try? await Task.sleep(for: .milliseconds(220))
-            if !Task.isCancelled { withAnimation(.easeInOut(duration: 0.5)) { focusedID = item.id } }
-        }
+        Rail(title: rail.title, items: rail.items, onTitle: rail.tab.map { tab in { model.show(tab) } }).equatable()
     }
 
     // MARK: 每一排
@@ -84,33 +69,6 @@ struct HomeView: View {
         return result
     }
 
-    private func continueRow(_ items: [ContinueItem]) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("继续观看").font(.system(size: 22, weight: .bold)).padding(.horizontal, Theme.margin)
-            ScrollView(.horizontal) { LazyHStack(alignment: .top, spacing: 22) { ForEach(items) { ContinueCard(item: $0) } } }
-                .contentMargins(.horizontal, Theme.margin, for: .scrollContent).scrollIndicators(.never).scrollClipDisabled()
-        }
-    }
-
-    // MARK: 背景
-
-    private func ambient(_ hero: ShelfItem?, size: CGSize) -> some View {
-        ZStack {
-            tint
-            if let hero {
-                Artwork(request: .backdrop(hero)) { image in withAnimation(.easeInOut(duration: 0.6)) { tint = Theme.tint(from: image) } }
-                    .id(hero.id)
-                    .transition(.opacity)
-                    .overlay { LinearGradient(stops: [.init(color: tint.opacity(0.25), location: 0), .init(color: tint.opacity(0.08), location: 0.3), .init(color: tint.opacity(0.9), location: 0.72), .init(color: tint, location: 1)], startPoint: .top, endPoint: .bottom) }
-                    .overlay { LinearGradient(colors: [tint.opacity(0.75), .clear], startPoint: .leading, endPoint: UnitPoint(x: 0.62, y: 0.4)) }
-                    .overlay { ScrollDim(scroll: scroll, tint: tint) }
-            }
-        }
-        .frame(width: size.width, height: size.height)
-        .clipped()
-        .ignoresSafeArea()
-    }
-
     // MARK: 状态
 
     @ViewBuilder private var status: some View {
@@ -128,6 +86,24 @@ struct HomeView: View {
     }
 }
 
+/// 铺满窗口的剧照和压在上面的渐变。
+private struct Ambient: View {
+    let hero: HeroStage
+    let scroll: ScrollOffset
+
+    var body: some View {
+        let tint = hero.tint
+        ZStack {
+            tint
+            HeroBackdrop(picture: hero.picture)
+            LinearGradient(stops: [.init(color: tint.opacity(0.25), location: 0), .init(color: tint.opacity(0.08), location: 0.3), .init(color: tint.opacity(0.9), location: 0.72), .init(color: tint, location: 1)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [tint.opacity(0.75), .clear], startPoint: .leading, endPoint: UnitPoint(x: 0.62, y: 0.4))
+            ScrollDim(scroll: scroll, tint: tint)
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 /// 滑动距离单独放，滑的时候只有压暗的那一层跟着重画，海报不用动。
 @Observable final class ScrollOffset { var y: CGFloat = 0 }
 
@@ -137,11 +113,95 @@ private struct ScrollDim: View {
     var body: some View { tint.opacity(min(0.92, max(0, scroll.y / 420))) }
 }
 
-/// 首页左下的片名、一行资料、两行简介和按钮。
-private struct HeroText: View {
+/// 首页左下：片名、一行资料、两行简介，下面一排按钮。
+private struct HeroPanel: View {
     @EnvironmentObject private var model: AppModel
-    let item: ShelfItem?
+    let hero: HeroStage
+    let continued: [ContinueItem]
+
+    var body: some View {
+        let item = hero.itemID.flatMap(model.item)
+        VStack(alignment: .leading, spacing: 18) {
+            ZStack(alignment: .bottomLeading) {
+                Color.clear
+                if let item {
+                    HeroWords(item: item, resume: continued.first { $0.ownerID == item.id }).id(item.id)
+                        .transition(.asymmetric(insertion: .identity, removal: .opacity))
+                }
+            }
+            if let item { actions(item) }
+        }
+    }
+
+    /// 骰子一直在同一个位置，可以停在上面连着点。
+    private func actions(_ item: ShelfItem) -> some View {
+        HStack(spacing: 12) {
+            let play = playAction(item)
+            Group {
+                if let play {
+                    Button(action: play.run) { Label(play.name, systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42))
+                } else {
+                    Button("详情") { model.open(item.id) }.buttonStyle(GlassButtonStyle())
+                }
+            }
+            .frame(width: 150)
+            DiceButton(hero: hero)
+            if play != nil { Button { model.open(item.id) } label: { Image(systemName: "info") }.buttonStyle(RoundButtonStyle()).help("详情").accessibilityLabel("详情") }
+        }
+    }
+
+    private func playAction(_ item: ShelfItem) -> (name: String, run: () -> Void)? {
+        if let play = model.playItem(for: item) { return (model.progress[play.id]?.isInProgress == true ? "继续播放" : "播放", { model.play(play) }) }
+        if case .album = item.content { return ("播放", { model.playMusic(item) }) }
+        return nil
+    }
+}
+
+/// 随便看看：每点一次换一部没看完的。
+private struct DiceButton: View {
+    @EnvironmentObject private var model: AppModel
+    let hero: HeroStage
+    @State private var turns = 0.0
+
+    var body: some View {
+        if hero.canRoll(in: model) {
+            Button {
+                hero.roll(in: model)
+                if !Motion.isReduced { withAnimation(.spring(duration: 0.45, bounce: 0)) { turns += 1 } }
+            } label: { Image(systemName: "die.face.5.fill").rotationEffect(.degrees(turns * 360)) }
+                .buttonStyle(RoundButtonStyle())
+                .onHover { if $0 { hero.prepareRoll(in: model) } }
+                .help("随便看看").accessibilityLabel("随便看看")
+        }
+    }
+}
+
+/// 和旁边按钮一样高的圆按钮。
+struct RoundButtonStyle: ButtonStyle {
+    var size: CGFloat = 42
+    func makeBody(configuration: Configuration) -> some View { Inner(configuration: configuration, size: size) }
+    private struct Inner: View {
+        let configuration: Configuration
+        let size: CGFloat
+        @State private var hovering = false
+        var body: some View {
+            configuration.label
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: size, height: size)
+                .background(.white.opacity(configuration.isPressed ? 0.30 : hovering ? 0.24 : 0.14), in: Circle())
+                .contentShape(Circle())
+                .onHover { hovering = $0 }
+        }
+    }
+}
+
+/// 换片时剧照先动，文字随后从上到下依次浮上来。
+private struct HeroWords: View {
+    @EnvironmentObject private var model: AppModel
+    let item: ShelfItem
     let resume: ContinueItem?
+    @State private var shown = false
 
     /// 正在看的那一集和剩余时间。
     private var resumeText: String? {
@@ -153,54 +213,58 @@ private struct HeroText: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            Color.clear
-            if let item { content(item).id(item.id).transition(.opacity) }
-        }
-    }
-
-    private func content(_ item: ShelfItem) -> some View {
         let notes = model.notes(for: item)
         let facts = [item.year.map(String.init), item.category == .music ? item.artist : item.entry?.makers.prefix(2).joined(separator: "、").nilIfEmpty, notes.genres?.nilIfEmpty, notes.ratings?.imdb.map { "IMDb " + Ratings.outOfTen($0) }]
-        return VStack(alignment: .leading, spacing: 14) {
-            TitleArt(item: item, size: 54)
-            Text(facts.compactMap { $0 }.joined(separator: "  |  ")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
-            if let overview = notes.overview?.nilIfEmpty { Text(overview).font(.system(size: 15)).lineSpacing(5).lineLimit(2).frame(maxWidth: 640, alignment: .leading) }
+        VStack(alignment: .leading, spacing: 14) {
+            TitleArt(item: item, size: 54).modifier(Rising(order: 0, shown: shown))
+            Text(facts.compactMap { $0 }.joined(separator: "  |  ")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).modifier(Rising(order: 1, shown: shown))
+            if let overview = notes.overview?.nilIfEmpty { Text(overview).font(.system(size: 15)).lineSpacing(5).lineLimit(2).frame(maxWidth: 640, alignment: .leading).modifier(Rising(order: 2, shown: shown)) }
             if let resumeText {
                 HStack(spacing: 14) {
                     if let p = resume.flatMap({ model.progress[$0.id] }), p.isInProgress { ProgressBar(fraction: p.fraction, height: 4).frame(width: 150) }
                     Text(resumeText).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
                 }
+                .modifier(Rising(order: 3, shown: shown))
             }
-            HStack(spacing: 12) {
-                if let play = model.playItem(for: item) {
-                    Button { model.play(play) } label: { Label(model.progress[play.id]?.isInProgress == true ? "继续播放" : "播放", systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42)).frame(width: 150)
-                } else if case .album = item.content {
-                    Button { model.playMusic(item) } label: { Label("播放", systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42)).frame(width: 150)
-                }
-                Button("详情") { model.open(item.id) }.buttonStyle(GlassButtonStyle()).frame(width: 96)
-            }
-            .padding(.top, 4)
         }
         .shadow(color: .black.opacity(0.35), radius: 8)
+        .onAppear { shown = true }
+    }
+
+    private struct Rising: ViewModifier {
+        let order: Int
+        let shown: Bool
+        func body(content: Content) -> some View {
+            content
+                .opacity(shown ? 1 : 0)
+                .offset(y: shown || Motion.isReduced ? 0 : 14)
+                .animation(.spring(duration: 0.45, bounce: 0).delay(0.12 + Double(order) * 0.05), value: shown)
+        }
     }
 }
 
 /// 一排可以左右滑的海报。触控板直接滑，鼠标用右上角的箭头翻。
-struct Rail: View {
+struct Rail: View, Equatable {
     let title: String
     let items: [ShelfItem]
-    var onFocus: ((ShelfItem?) -> Void)?
     var onTitle: (() -> Void)?
 
-    @State private var position: String?
+    /// 首页别处变了，内容没变的排不用重画。
+    nonisolated static func == (a: Rail, b: Rail) -> Bool { a.title == b.title && a.items == b.items }
+
+    /// 滑到哪儿了。只有箭头要变的时候才更新。
+    private struct Place: Equatable {
+        var first = 0
+        var atEnd = false
+    }
+    @State private var place = Place()
     @State private var width: CGFloat = 0
+    @State private var scroller = ScrollHandle()
     private let spacing: CGFloat = 20
     private var cardWidth: CGFloat { 162 }
+    private var pitch: CGFloat { cardWidth + spacing }
 
-    private var perPage: Int { max(1, Int((width - Theme.margin * 2 + spacing) / (cardWidth + spacing))) }
-    private var first: Int { position.flatMap { id in items.firstIndex { $0.id == id } } ?? 0 }
-    private var lastStart: Int { max(0, items.count - perPage) }
+    private var perPage: Int { max(1, Int((width - Theme.margin * 2 + spacing) / pitch)) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -217,8 +281,8 @@ struct Rail: View {
                 } else { Text(title).font(.system(size: 22, weight: .bold)) }
                 Spacer()
                 if items.count > perPage {
-                    arrow("chevron.left", "向左翻", enabled: first > 0) { turn(-1) }
-                    arrow("chevron.right", "向右翻", enabled: first < lastStart) { turn(1) }
+                    arrow("chevron.left", "向左翻", enabled: place.first > 0) { turn(-1) }
+                    arrow("chevron.right", "向右翻", enabled: !place.atEnd) { turn(1) }
                 }
             }
             .padding(.horizontal, Theme.margin)
@@ -227,7 +291,6 @@ struct Rail: View {
                     ForEach(items) { item in
                         PosterCard(item: item)
                             .frame(width: cardWidth)
-                            .onHover { onFocus?($0 ? item : nil) }
                             // 滑到边上的海报慢慢变小变淡。
                             .scrollTransition(.interactive, axis: .horizontal) { card, phase in
                                 card.opacity(1 - abs(phase.value) * 0.55).scaleEffect(1 - abs(phase.value) * 0.08)
@@ -235,19 +298,23 @@ struct Rail: View {
                     }
                 }
                 .scrollTargetLayout()
+                .background { ScrollFinder(handle: scroller) }
+                .onGeometryChange(for: Place.self) { [pitch, width] content in
+                    let f = content.frame(in: .scrollView)
+                    return Place(first: max(0, Int(((Theme.margin - f.minX) / pitch).rounded())), atEnd: f.maxX < width - Theme.margin + 2)
+                } action: { place = $0 }
             }
             .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
-            .scrollPosition(id: $position, anchor: .leading)
             .scrollTargetBehavior(.viewAligned(limitBehavior: .never))
             .scrollIndicators(.never)
             .scrollClipDisabled()
+            .environment(\.railPitch, pitch)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 
     private func turn(_ direction: Int) {
-        let target = min(lastStart, max(0, first + direction * perPage))
-        withAnimation(.spring(duration: 0.7, bounce: 0)) { position = items[target].id }
+        scroller.slide(to: CGFloat(max(0, place.first + direction * perPage)) * pitch)
     }
 
     private func arrow(_ symbol: String, _ name: String, enabled: Bool, action: @escaping () -> Void) -> some View {
@@ -256,9 +323,32 @@ struct Rail: View {
     }
 }
 
+struct ContinueRow: View {
+    let items: [ContinueItem]
+    private let spacing: CGFloat = 22
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("继续观看").font(.system(size: 22, weight: .bold)).padding(.horizontal, Theme.margin)
+            ScrollView(.horizontal) {
+                LazyHStack(alignment: .top, spacing: spacing) {
+                    // 按片子认，换到下一集时还是同一张卡片。
+                    ForEach(items, id: \.ownerID) { ContinueCard(item: $0).transition(.opacity) }
+                }
+            }
+            .contentMargins(.horizontal, Theme.margin, for: .scrollContent).scrollIndicators(.never).scrollClipDisabled()
+            .environment(\.railPitch, ContinueCard.width + spacing)
+        }
+    }
+}
+
 struct ContinueCard: View {
+    static let width: CGFloat = 320
+
     @EnvironmentObject private var model: AppModel
+    @Environment(\.heroStage) private var hero
     let item: ContinueItem
+    @State private var anchor = CardAnchor()
 
     private var playItem: PlayItem {
         switch item.content {
@@ -268,7 +358,7 @@ struct ContinueCard: View {
     }
     private var art: ArtRequest {
         switch item.content {
-        case .movie(let m): return .backdrop(m)
+        case .movie(let m): return model.item(m.id).map(ArtRequest.backdrop) ?? .backdrop(m)
         case .episode(_, let e): return .thumbnail(e)
         }
     }
@@ -280,36 +370,43 @@ struct ContinueCard: View {
 
     var body: some View {
         Button { model.play(playItem) } label: {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 10) {
                 Artwork(request: art)
-                    .frame(width: 368, height: 207)
+                    .frame(width: Self.width, height: Self.width * 9 / 16)
                     .overlay(alignment: .bottom) {
                         if let p = model.progress[item.id], p.isInProgress {
-                            ProgressBar(fraction: p.fraction, height: 5).padding(14)
-                                .background(alignment: .bottom) { LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom).frame(height: 70) }
+                            ProgressBar(fraction: p.fraction).padding(12)
+                                .background(alignment: .bottom) { LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom).frame(height: 60) }
                         }
                     }
                     .overlay { PlayGlyph() }
                     .modifier(CardFrame())
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(playItem.title).font(.system(size: 16, weight: .semibold)).lineLimit(1)
-                    Text(status).font(.system(size: 13)).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
+                    .modifier(CardPicture(anchor: anchor))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(playItem.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                    Text(status).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
                 }
-                .frame(width: 368, alignment: .leading)
+                .frame(width: Self.width, alignment: .leading)
             }
         }
         .buttonStyle(CardButtonStyle())
         .accessibilityLabel("继续播放 \(playItem.title) \(status)")
+        .modifier(SelectableCard(anchor: anchor, id: "continue:" + item.ownerID, open: { model.play(playItem) }, focus: { if let shelf = model.item(item.ownerID) { hero?.aim(shelf, in: model) } }))
         .contextMenu {
             Button("从头播放") { model.play(playItem, fromStart: true) }
             Button("标为已看完") { model.setWatched(true, id: item.id, duration: model.duration(of: playItem.file, id: item.id)) }
-            Button("打开详情") {
-                switch item.content {
-                case .movie(let m): model.open(m.id)
-                case .episode(let s, _): model.open(s.id)
-                }
-            }
+            Button("打开详情") { model.open(item.ownerID) }
+            Divider()
+            Button("从继续观看移除") { withAnimation(.spring(duration: 0.35, bounce: 0)) { model.removeFromContinue(item) } }
         }
+    }
+}
+
+extension AppModel {
+    /// 只是不再列出来，进度还在；之后又看过就会回来。
+    func removeFromContinue(_ item: ContinueItem) {
+        hiddenContinue[item.ownerID] = Date()
+        JSONFile.save(hiddenContinue, to: paths.hiddenContinue)
     }
 }
 
@@ -326,8 +423,10 @@ struct PlayGlyph: View {
 /// 海报墙上的一张。影视是竖的，专辑是方的；右下角有播放标记的，硬盘上已经有文件。
 struct PosterCard: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.heroStage) private var hero
     let item: ShelfItem
     @State private var dropTargeted = false
+    @State private var anchor = CardAnchor()
 
     private var detail: String {
         if item.category == .music { return item.artist ?? "" }
@@ -336,23 +435,16 @@ struct PosterCard: View {
         return [item.year.map(String.init), item.entry?.makers.first].compactMap { $0 }.joined(separator: " · ")
     }
 
+    private func open() { PosterFlight.shared.open(item, from: anchor, in: model) }
+
     var body: some View {
-        let state = model.state(of: item), fraction = state.fraction
-        Button { model.open(item.id) } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                Artwork(request: .card(item))
-                    .aspectRatio(item.category == .music ? 1 : 2 / 3, contentMode: .fit)
-                    .overlay(alignment: .bottom) { if let fraction { ProgressBar(fraction: fraction).padding(10) } }
-                    .overlay(alignment: .topTrailing) { StatusBadge(state: state).padding(8) }
-                    .overlay(alignment: .bottomTrailing) { if item.isPlayable, fraction == nil { PlayableBadge().padding(9) } }
-                    .modifier(CardFrame(dropTargeted: dropTargeted))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(item.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-                    Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
-                }
-            }
-        }
+        let state = model.state(of: item)
+        Button(action: open) { PosterFace(item: item, detail: detail, state: state, dropTargeted: dropTargeted, anchor: anchor).equatable() }
         .buttonStyle(CardButtonStyle())
+        .modifier(SelectableCard(anchor: anchor, id: item.id, open: open, focus: {
+            PosterFlight.shared.prepare(item, in: model)
+            hero?.aim(item, in: model)
+        }))
         .accessibilityLabel([item.title, detail, state.status?.rawValue ?? "", item.isPlayable ? "可以播放" : ""].filter { !$0.isEmpty }.joined(separator: "，"))
         .onDrop(of: ImageDrop.types, isTargeted: $dropTargeted) { providers in
             ImageDrop.load(providers) { model.setArtwork($0, ownerID: item.id, kind: .poster) }
@@ -367,6 +459,33 @@ struct PosterCard: View {
             }
             Divider()
             ArtworkMenu(ownerID: item.id)
+        }
+    }
+}
+
+/// 海报的样子。片库里别的东西变了，自己没变就不重画。
+private struct PosterFace: View, Equatable {
+    let item: ShelfItem
+    let detail: String
+    let state: WatchState
+    let dropTargeted: Bool
+    let anchor: CardAnchor
+
+    nonisolated static func == (a: Self, b: Self) -> Bool { a.item == b.item && a.state == b.state && a.dropTargeted == b.dropTargeted }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Artwork(request: .card(item)) { anchor.image = $0 }
+                .aspectRatio(item.category == .music ? 1 : 2 / 3, contentMode: .fit)
+                .overlay(alignment: .bottom) { if let fraction = state.fraction { ProgressBar(fraction: fraction).padding(10) } }
+                .overlay(alignment: .topTrailing) { StatusBadge(state: state).padding(8) }
+                .overlay(alignment: .bottomTrailing) { if item.isPlayable, state.fraction == nil { PlayableBadge().padding(9) } }
+                .modifier(CardFrame(dropTargeted: dropTargeted))
+                .modifier(CardPicture(anchor: anchor))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(item.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+            }
         }
     }
 }

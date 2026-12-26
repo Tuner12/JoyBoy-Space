@@ -76,6 +76,7 @@ final class AppModel: ObservableObject {
     private var catalog: [CatalogEntry] = []
     private var favorites: [String: Bool] = [:]
     @Published private var marks: [String: WatchMark] = [:]
+    @Published var hiddenContinue: [String: Date] = [:]
     /// 片单和片库对上号之后，界面上能看到的全部海报。
     @Published private(set) var shelf: [ShelfItem] = []
     /// 首页第一排。
@@ -120,6 +121,7 @@ final class AppModel: ObservableObject {
         if let index = JSONFile.load(LibraryIndex.self, from: paths.libraryIndex), index.root == settings.libraryPath { library = index.library }
         favorites = JSONFile.load([String: Bool].self, from: paths.favorites) ?? [:]
         marks = JSONFile.load([String: WatchMark].self, from: paths.marks) ?? [:]
+        hiddenContinue = JSONFile.load([String: Date].self, from: paths.hiddenContinue) ?? [:]
         loadCatalog()
         if progressStore.recoveredFrom != nil { notice = Notice(title: "观看进度损坏，已重新开始记录") }
         watchVolumes()
@@ -294,7 +296,7 @@ final class AppModel: ObservableObject {
         mediaInfo[file.fingerprint]?.duration ?? progress[id].flatMap { $0.duration > 0 ? $0.duration : nil }
     }
 
-    var continueItems: [ContinueItem] { ContinueWatching.items(library: library, progress: progress) }
+    var continueItems: [ContinueItem] { ContinueWatching.items(library: library, progress: progress, hidden: hiddenContinue) }
 
     // MARK: 进度
 

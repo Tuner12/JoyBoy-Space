@@ -67,4 +67,23 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(ContinueWatching.primaryEpisode(in: series, progress: [:])?.id, "s1e1")
         XCTAssertEqual(ContinueWatching.primaryEpisode(in: series, progress: ["s1e3": p(0, watched: true, at: 1)])?.id, "s1e1")
     }
+
+    func testRemovedFromContinueComesBackAfterPlaying() {
+        func ep(_ n: Int) -> Episode { Episode(id: "e\(n)", season: 1, number: n, file: MediaFile(relativePath: "\(n).mp4", size: 1, modified: .distantPast)) }
+        let movie = Movie(id: "m", title: "片", file: MediaFile(relativePath: "m.mp4", size: 1, modified: .distantPast))
+        let library = Library(movies: [movie], series: [Series(id: "tv", title: "剧", seasons: [Season(number: 1, episodes: [ep(1), ep(2)])])])
+        func at(_ t: Double) -> Date { Date(timeIntervalSince1970: t) }
+        func p(_ pos: Double, watched: Bool = false, _ t: Double) -> WatchProgress { WatchProgress(position: pos, duration: 100, watched: watched, updatedAt: at(t)) }
+        func ids(_ progress: [String: WatchProgress], _ hidden: [String: Date]) -> [String] { ContinueWatching.items(library: library, progress: progress, hidden: hidden).map(\.id) }
+
+        let progress = ["m": p(20, 5), "e1": p(30, 4)]
+        XCTAssertEqual(ids(progress, [:]), ["m", "e1"])
+        XCTAssertEqual(ids(progress, ["m": at(6)]), ["e1"])
+        XCTAssertEqual(ids(progress, ["tv": at(6), "m": at(6)]), [])
+        XCTAssertEqual(ids(["m": p(25, 7), "e1": p(30, 4)], ["tv": at(6), "m": at(6)]), ["m"])
+        // 移除的是整部剧，接着看完第一集后，下一集会重新出现。
+        XCTAssertEqual(ids(["e1": p(0, watched: true, 8)], ["tv": at(6)]), ["e2"])
+        // 只是隐藏，主按钮仍然接着上次的位置。
+        XCTAssertEqual(ContinueWatching.primaryEpisode(in: library.series[0], progress: ["e1": p(30, 4)])?.id, "e1")
+    }
 }

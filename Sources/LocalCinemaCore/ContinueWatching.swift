@@ -17,10 +17,24 @@ public struct ContinueItem: Identifiable, Hashable, Sendable {
         case .episode(_, let e): return e.id
         }
     }
+
+    /// 电影或整部剧的 id。从“继续观看”移除时按它记，换到下一集也还是同一部。
+    public var ownerID: String {
+        switch content {
+        case .movie(let m): return m.id
+        case .episode(let s, _): return s.id
+        }
+    }
+}
+
+extension AppPaths {
+    /// 从“继续观看”移除的，和移除的时间。
+    public var hiddenContinue: URL { root.appendingPathComponent("continue-hidden.json") }
 }
 
 public enum ContinueWatching {
-    public static func items(library: Library, progress: [String: WatchProgress]) -> [ContinueItem] {
+    /// `hidden` 是用户移除的时间；移除之后又看过的会重新出现。
+    public static func items(library: Library, progress: [String: WatchProgress], hidden: [String: Date] = [:]) -> [ContinueItem] {
         var items: [ContinueItem] = []
         for movie in library.movies {
             if let p = progress[movie.id], p.isInProgress {
@@ -30,7 +44,7 @@ public enum ContinueWatching {
         for series in library.series {
             if let item = target(in: series, progress: progress) { items.append(item) }
         }
-        return items.sorted { $0.updatedAt > $1.updatedAt }
+        return items.filter { item in hidden[item.ownerID].map { item.updatedAt > $0 } ?? true }.sorted { $0.updatedAt > $1.updatedAt }
     }
 
     /// 每部剧只出现一次，以最近看过的那一集为准。
