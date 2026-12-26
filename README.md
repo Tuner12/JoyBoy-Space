@@ -51,14 +51,24 @@ ditto "JoyBoy Space.app" "/Applications/JoyBoy Space.app"
 
 | 按键 | 作用 |
 | :--- | :--- |
-| <kbd>空格</kbd> 或单击画面 | 暂停、继续 |
+| <kbd>空格</kbd> <kbd>K</kbd> 或单击画面 | 暂停、继续 |
+| <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>J</kbd> <kbd>L</kbd> | 10 秒；加 <kbd>⌥</kbd> 3 秒，加 <kbd>⇧</kbd> 1 分钟 |
 | 按住 <kbd>→</kbd> 或按住画面 | 2 倍速 |
-| <kbd>←</kbd> <kbd>→</kbd> | 后退、前进 10 秒 |
+| <kbd>,</kbd> <kbd>.</kbd> | 上一帧、下一帧 |
+| <kbd>0</kbd> – <kbd>9</kbd> | 跳到 0% – 90% |
+| <kbd>⌫</kbd> | 回到跳转前的位置 |
+| <kbd>[</kbd> <kbd>]</kbd> <kbd>\</kbd> | 减速、加速、原速 |
 | <kbd>↑</kbd> <kbd>↓</kbd> <kbd>M</kbd> | 音量、静音 |
+| <kbd>D</kbd> | 对白增强 |
+| <kbd>C</kbd> <kbd>A</kbd> | 字幕、音轨 |
+| <kbd>N</kbd> <kbd>⇧</kbd><kbd>P</kbd> <kbd>E</kbd> | 下一集、上一集、选集 |
 | <kbd>F</kbd> 或双击画面 | 全屏 |
-| <kbd>N</kbd> | 下一集 |
+| <kbd>Z</kbd> | 铺满 |
+| <kbd>I</kbd> <kbd>P</kbd> | 小窗 |
+| <kbd>S</kbd> <kbd>⇧</kbd><kbd>S</kbd> | 截图、拷贝截图 |
 | <kbd>Esc</kbd> | 返回 |
-| <kbd>⌘</kbd> <kbd>F</kbd> | 搜索 |
+
+片库里用方向键选片，<kbd>回车</kbd> 打开，<kbd>⌘</kbd> <kbd>F</kbd> 搜索。
 
 ## 其他
 
@@ -117,6 +127,7 @@ python3 scripts/import-from-jellyfin.py
 | `progress.json`　`marks.json`　`favorites.json` | 进度、标记、收藏，别删 |
 | `notes.json`　`artwork/custom/` | 手填的资料、自己换的图，别删 |
 | `catalog.json`　`artwork/catalog/` | 自己生成的片单，删掉后恢复自带的 |
+| `tracks.json`　`browse.json`　`continue-hidden.json` | 音轨、排序、搜索记录，删掉恢复默认 |
 | 其他 | 缓存，会重新生成 |
 
 </details>
