@@ -57,6 +57,7 @@ final class PlayerController: ObservableObject {
     let surface = VideoSurface.Surface()
     let tracks: PlayerTracks
     let smallWindow: SmallWindow
+    private let remote = VideoRemote()
     /// 正在小窗里播放，主窗口是片库。
     var isFloating: Bool { model.floating === self }
 
@@ -105,6 +106,7 @@ final class PlayerController: ObservableObject {
             isPlaying = status != .paused
             if status == .waitingToPlayAtSpecifiedRate { watchForStall() }
             if status == .playing, isFloating { self.model.music.pause() }
+            remote.update()
         }.store(in: &observers)
         // 播放中硬盘被拔掉。
         NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)
@@ -125,8 +127,10 @@ final class PlayerController: ObservableObject {
         if let old = model.floating {
             let place = old.item == item && old.failure == nil && old.position > 0 ? old.position : nil
             old.endFloating()
+            remote.start(self)
             if let place { load(item, startAt: place); return }
         }
+        remote.start(self)
         resume(item, at: startAt)
     }
 
@@ -183,6 +187,7 @@ final class PlayerController: ObservableObject {
                 self.media = media
                 preview.asset = media.asset
                 duration = seconds
+                remote.update()
                 let playerItem = AVPlayerItem(asset: media.asset)
                 observe(playerItem)
                 await tracks.prepare(playerItem, video: url, key: next.collectionID)
@@ -431,12 +436,14 @@ final class PlayerController: ObservableObject {
         lastJump = Date()
     }
 
-    func jump(toFraction fraction: Double) {
+    func jump(toFraction fraction: Double) { jump(to: duration * fraction) }
+
+    func jump(to seconds: Double) {
         endBoost()
         if countdown != nil { leaveCountdown() }
         guard canRecord, scrubOrigin == nil, duration > 0 else { return }
         rememberPlace()
-        seek(to: duration * fraction)
+        seek(to: seconds)
         react(to: .skipped)
     }
 
@@ -521,6 +528,7 @@ final class PlayerController: ObservableObject {
             resumeAfterScrub = false
             player.play()
         }
+        remote.update()
     }
 
     // MARK: 拖动进度条
@@ -593,6 +601,7 @@ final class PlayerController: ObservableObject {
         // play() 按 defaultRate 播放，之后暂停再继续也保持这个速度。
         player.defaultRate = Float(value)
         if player.rate != 0, !isBoosting { player.rate = Float(value) }
+        remote.update()
     }
 
     func changeSpeed(by steps: Int) {
@@ -892,6 +901,7 @@ final class PlayerController: ObservableObject {
         tracks.reset()
         smallWindow.stop()
         releaseKeys()
+        remote.end()
         [loadTask, countdownTask, hideTask, hintTask, settleTask, sleepTask, endingTask].forEach { $0?.cancel() }
         if let timeObserver { player.removeTimeObserver(timeObserver) }
         timeObserver = nil
