@@ -90,6 +90,12 @@ public final class ProgressStore {
         save()
     }
 
+    /// 撤销时把原来的记录放回去，本来没有记录就清掉。
+    public func restore(_ old: WatchProgress?, id: String) {
+        payload.items[id] = old
+        save()
+    }
+
     private func save() {
         do {
             try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)

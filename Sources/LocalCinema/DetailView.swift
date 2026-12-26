@@ -12,6 +12,7 @@ struct DetailScreen<Extra: View>: View {
     @ViewBuilder var extra: () -> Extra
 
     @State private var editingNotes = false
+    @State private var justMarked: JustMarked?
 
     private var progress: WatchProgress? { item.flatMap { model.progress[$0.id] } }
     private var notes: TitleNotes { model.notes(for: shelf) }
@@ -61,19 +62,22 @@ struct DetailScreen<Extra: View>: View {
         return (info.details(fileExtension: item.file.fileExtension) + [Format.size(item.file.size)]).joined(separator: " · ")
     }
 
-    private var episode: Episode? { if case .episode(_, let e)? = item { return e } else { return nil } }
+    /// 刚把一集标为已看时的样子。标完后“当前这一集”马上变成下一集，整排按钮也会挪位；
+    /// 鼠标离开那个勾之前先停在原样，再点一下就是撤销，不会误标下一集或点到旁边的收藏。
+    private struct JustMarked { var item: PlayItem, before: WatchProgress? }
 
     private var actions: some View {
-        HStack(spacing: 12) {
+        let item = justMarked?.item ?? item, progress = justMarked.map(\.before) ?? progress
+        return HStack(spacing: 12) {
             if let item {
-                DetailPlayButton(title: PlayPrompt.text(progress: progress, episode: episode?.shortLabel), progress: progress) { model.play(item) }
+                DetailPlayButton(title: PlayPrompt.text(progress: progress, episode: item.episode?.shortLabel), progress: progress) { model.play(item) }
                     .disabled(model.problem != nil)
                 if progress?.isInProgress == true {
                     Button { model.play(item, fromStart: true) } label: { Label("从头播放", systemImage: "backward.end.fill") }
                         .buttonStyle(DetailCircleStyle()).disabled(model.problem != nil).help("从头播放").transition(.opacity)
                 }
                 // 整部看完时只留一个勾，单集的在分集卡片上改。
-                if let episode, model.state(of: shelf).status != .watched { watchedButton(item, episode).transition(.opacity) }
+                if let episode = item.episode, justMarked != nil || model.state(of: shelf).status != .watched { watchedButton(item, episode).transition(.opacity) }
                 MarkMenu(item: shelf)
             } else { MarkPicker(item: shelf) }
             FavoriteButton(item: shelf)
@@ -86,11 +90,20 @@ struct DetailScreen<Extra: View>: View {
     }
 
     private func watchedButton(_ item: PlayItem, _ episode: Episode) -> some View {
-        let watched = progress?.watched == true
+        let watched = model.progress[item.id]?.watched == true
         let name = (watched ? "标为没看过 " : "标为已看 ") + episode.shortLabel
-        return Button { model.setWatched(!watched, id: item.id, duration: info?.duration) } label: { Label(name, systemImage: "checkmark") }
+        return Button {
+            if let old = justMarked { model.restore(old.before, id: old.item.id); justMarked = nil }
+            else if watched { model.setWatched(false, id: item.id, duration: nil) }
+            else { justMarked = JustMarked(item: item, before: progress); model.setWatched(true, id: item.id, duration: info?.duration) }
+        } label: { Label(name, systemImage: "checkmark") }
             .buttonStyle(DetailCircleStyle(isOn: watched)).help(name)
+            .onHover { if !$0 { justMarked = nil } }
     }
+}
+
+private extension PlayItem {
+    var episode: Episode? { if case .episode(_, let e) = self { return e } else { return nil } }
 }
 
 struct NotesEditor: View {

@@ -115,16 +115,16 @@ final class AppModel: ObservableObject {
     init(paths: AppPaths) {
         self.paths = paths
         artwork = ArtworkService(paths: paths)
-        settings = JSONFile.load(AppSettings.self, from: paths.settings) ?? AppSettings()
+        settings = JSONFile.loadKeeping(AppSettings.self, from: paths.settings) ?? AppSettings()
         progressStore = ProgressStore(fileURL: paths.progress)
         progress = progressStore.all
         bundledNotes = paths.bundledNotes.flatMap { JSONFile.load([String: TitleNotes].self, from: $0) } ?? [:]
-        notes = bundledNotes.merging(JSONFile.load([String: TitleNotes].self, from: paths.notes) ?? [:]) { $1 }
+        notes = bundledNotes.merging(JSONFile.loadKeeping([String: TitleNotes].self, from: paths.notes) ?? [:]) { $1 }
         mediaInfo = JSONFile.load([String: MediaInfo].self, from: paths.mediaInfo) ?? [:]
         if let index = JSONFile.load(LibraryIndex.self, from: paths.libraryIndex), index.root == settings.libraryPath { library = index.library }
-        favorites = JSONFile.load([String: Bool].self, from: paths.favorites) ?? [:]
-        marks = JSONFile.load([String: WatchMark].self, from: paths.marks) ?? [:]
-        hiddenContinue = JSONFile.load([String: Date].self, from: paths.hiddenContinue) ?? [:]
+        favorites = JSONFile.loadKeeping([String: Bool].self, from: paths.favorites) ?? [:]
+        marks = JSONFile.loadKeeping([String: WatchMark].self, from: paths.marks) ?? [:]
+        hiddenContinue = JSONFile.loadKeeping([String: Date].self, from: paths.hiddenContinue) ?? [:]
         loadCatalog()
         if progressStore.recoveredFrom != nil { notice = Notice(title: "观看进度损坏，已重新开始记录") }
         watchVolumes()
@@ -311,6 +311,12 @@ final class AppModel: ObservableObject {
 
     func setWatched(_ watched: Bool, id: String, duration: Double?) {
         if watched { progressStore.markWatched(id: id, duration: duration) } else { progressStore.clear(id: id) }
+        progress = progressStore.all
+    }
+
+    /// 撤销刚才的“标为已看”，看到哪里也一起还原。
+    func restore(_ old: WatchProgress?, id: String) {
+        progressStore.restore(old, id: id)
         progress = progressStore.all
     }
 

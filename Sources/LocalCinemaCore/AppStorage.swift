@@ -83,6 +83,14 @@ public enum JSONFile {
         return try? JSONDecoder().decode(T.self, from: data)
     }
 
+    /// 读用户自己攒下来的数据。文件坏了就改名留着，否则下次保存会把它盖掉。
+    public static func loadKeeping<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        if let value = try? JSONDecoder().decode(T.self, from: data) { return value }
+        try? FileManager.default.moveItem(at: url, to: url.deletingPathExtension().appendingPathExtension("corrupt-\(Int(Date().timeIntervalSince1970)).json"))
+        return nil
+    }
+
     public static func save<T: Encodable>(_ value: T, to url: URL) {
         let e = JSONEncoder()
         e.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
