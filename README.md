@@ -1,19 +1,10 @@
 <p align="center"><img src="screenshots/banner.webp" width="100%" alt="JoyBoy Space，Mac 本地影视和音乐播放器"></p>
 
 <p align="center">
-<a href="#功能">功能</a> · <a href="#截图">截图</a> · <a href="#安装">安装</a> · <a href="#片库">片库</a> · <a href="#快捷键">快捷键</a> · <a href="#许可">许可</a>
+<a href="#截图">截图</a> · <a href="#安装">安装</a> · <a href="#片库">片库</a> · <a href="#快捷键">快捷键</a> · <a href="#许可">许可</a>
 </p>
 
 <img src="screenshots/home.webp" width="100%" alt="首页">
-
-## 功能
-
-- 电影、剧集、动漫、音乐放在一面海报墙上，自带近 300 部的海报、简介和官方片名艺术字
-- 拖动进度条预览画面，按住画面 2 倍速，记住进度，自动播下一集
-- 标记想看、在看、看完，剧集记到第几集
-- 搜索片名、导演、演员、歌手，支持拼音和首字母
-- 支持 4K HEVC 硬件解码
-- 片库只读，软件不联网，不用账号
 
 ## 截图
 
