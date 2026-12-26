@@ -83,7 +83,8 @@ extension PlayerController {
         case .smallWindow: enterSmallWindow()
         case .toggleFill: setFill(!fills)
         case .toggleDialogue: toggleDialogue()
-        case .screenshot, .ignored: break
+        case .screenshot(let toClipboard): takeFrame(toClipboard: toClipboard)
+        case .ignored: break
         }
     }
 

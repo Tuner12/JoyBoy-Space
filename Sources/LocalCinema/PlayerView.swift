@@ -17,7 +17,7 @@ struct PlayerView: View {
             SubtitleOverlay(tracks: controller.tracks, lift: chrome == .hidden ? 0 : controller.timelineIsLow ? 44 : PlayerMetrics.clearance)
             if controller.isLoading || controller.isBuffering, controller.failure == nil { ProgressView().controlSize(.large).tint(.white) }
             if let hint = controller.hint { hintBadge(hint).transition(.opacity) }
-            if controller.isBoosting { capsule("forward.fill", "\(PlayerControls.speedText(controller.boostSpeed))x").transition(.opacity) }
+            if controller.isBoosting { capsule("forward.fill", "\(PlayerControls.speedText(controller.boostSpeed))x").onTop().allowsHitTesting(false).transition(.opacity) }
             PlayerControls(controller: controller, smallWindow: controller.smallWindow, tracks: controller.tracks, chrome: chrome)
             if controller.isAtEnding, controller.panel == nil { NextButton(isAwake: chrome != .hidden) { controller.playNext() }.transition(.opacity) }
             if let failure = controller.failure { failureCard(failure) }
@@ -64,7 +64,10 @@ struct PlayerView: View {
             .frame(maxWidth: .infinity, alignment: edge == .leading ? .leading : .trailing)
             .padding(.horizontal, 110)
             .allowsHitTesting(false)
-        } else { capsule(hint.symbol, hint.text) }
+        } else if let file = hint.file {
+            Button { NSWorkspace.shared.activateFileViewerSelecting([file]) } label: { capsule(hint.symbol, hint.text).contentShape(Capsule()) }
+                .buttonStyle(.plain).focusable(false).help("在访达中显示").onTop()
+        } else { capsule(hint.symbol, hint.text).onTop().allowsHitTesting(false) }
     }
 
     private func capsule(_ symbol: String, _ text: String) -> some View {
@@ -72,8 +75,6 @@ struct PlayerView: View {
             .font(.system(size: 15, weight: .semibold)).monospacedDigit()
             .padding(.horizontal, 16).frame(height: 38)
             .background(.black.opacity(0.6), in: Capsule())
-            .frame(maxHeight: .infinity, alignment: .top).padding(.top, 52)
-            .allowsHitTesting(false)
     }
 
     private func failureCard(_ failure: Notice) -> some View {
@@ -133,4 +134,9 @@ private struct NextButton: View {
             isFresh = false
         }
     }
+}
+
+private extension View {
+    /// 状态都放在画面正上方。
+    func onTop() -> some View { frame(maxHeight: .infinity, alignment: .top).padding(.top, 52) }
 }

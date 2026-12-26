@@ -4,6 +4,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var libraryPath: String?
     public var autoPlayNext = true
     public var autoFullScreen = true
+    /// 滑杆的位置。文件里存的是换算后的真正输出，和旧版一样，所以旧设置读进来响度不变，存多少次都不会走样。
     public var volume: Double = 1
     /// 进度条右边显示几点放完，而不是还剩多久。
     public var showsEndTime = false
@@ -17,10 +18,23 @@ public struct AppSettings: Codable, Equatable, Sendable {
         libraryPath = try c.decodeIfPresent(String.self, forKey: .libraryPath)
         autoPlayNext = try c.decodeIfPresent(Bool.self, forKey: .autoPlayNext) ?? true
         autoFullScreen = try c.decodeIfPresent(Bool.self, forKey: .autoFullScreen) ?? true
-        volume = try c.decodeIfPresent(Double.self, forKey: .volume) ?? 1
+        volume = try c.decodeIfPresent(Double.self, forKey: .volume).map(VolumeCurve.slider) ?? 1
         showsEndTime = try c.decodeIfPresent(Bool.self, forKey: .showsEndTime) ?? false
         boostsDialogue = try c.decodeIfPresent(Bool.self, forKey: .boostsDialogue) ?? false
         evensLoudness = try c.decodeIfPresent(Bool.self, forKey: .evensLoudness) ?? false
+    }
+
+    private enum CodingKeys: String, CodingKey { case libraryPath, autoPlayNext, autoFullScreen, volume, showsEndTime, boostsDialogue, evensLoudness }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encodeIfPresent(libraryPath, forKey: .libraryPath)
+        try c.encode(autoPlayNext, forKey: .autoPlayNext)
+        try c.encode(autoFullScreen, forKey: .autoFullScreen)
+        try c.encode(VolumeCurve.output(forSlider: volume), forKey: .volume)
+        try c.encode(showsEndTime, forKey: .showsEndTime)
+        try c.encode(boostsDialogue, forKey: .boostsDialogue)
+        try c.encode(evensLoudness, forKey: .evensLoudness)
     }
 }
 

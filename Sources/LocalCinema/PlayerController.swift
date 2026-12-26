@@ -69,6 +69,8 @@ final class PlayerController: ObservableObject {
         var symbol: String
         var text: String
         var edge: HorizontalEdge?
+        /// 点一下在访达里显示的文件。
+        var file: URL?
     }
 
     private var media: MediaAsset?
@@ -92,7 +94,7 @@ final class PlayerController: ObservableObject {
         surface.playerLayer.player = player
         smallWindow = SmallWindow(layer: surface.playerLayer)
         volume = model.settings.volume
-        player.volume = Float(model.settings.volume)
+        applyVolume()
         player.preventsDisplaySleepDuringVideoPlayback = true
         sound.set(dialogue: boostsDialogue, evened: evensLoudness)
 
@@ -113,6 +115,13 @@ final class PlayerController: ObservableObject {
         // 播放中硬盘被拔掉。
         NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)
             .receive(on: DispatchQueue.main).sink { [weak self] _ in self?.explainFailureIfUnreachable() }.store(in: &observers)
+
+        // 合上盖子、电脑睡眠或屏幕关掉时停下，醒来接着刚才的地方看。
+        for name in [NSWorkspace.willSleepNotification, NSWorkspace.screensDidSleepNotification] {
+            NSWorkspace.shared.notificationCenter.publisher(for: name).sink { [weak self] _ in
+                if let self, isPlaying, countdown == nil { togglePlay(from: "睡眠") }
+            }.store(in: &observers)
+        }
 
         // 按着键时切到别的软件，就收不到松手的消息了。
         NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)
@@ -585,11 +594,13 @@ final class PlayerController: ObservableObject {
         isPlaying = true
     }
 
+    private func applyVolume() { player.volume = Float(VolumeCurve.output(forSlider: volume) * gain) }
+
     func changeVolume(by delta: Double) { setVolume(volume + delta) }
 
     func setVolume(_ value: Double, shows: Bool = true) {
         volume = (min(1, max(0, value)) * 100).rounded() / 100
-        player.volume = Float(volume * gain)
+        applyVolume()
         model.settings.volume = volume
         if shows { show(Hint(symbol: volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill", text: "\(Int((volume * 100).rounded()))%")) }
     }
@@ -657,6 +668,25 @@ final class PlayerController: ObservableObject {
             surface.playerLayer.videoGravity = on ? .resizeAspectFill : .resizeAspect
         }
         show(Hint(symbol: on ? "rectangle.arrowtriangle.2.outward" : "rectangle.arrowtriangle.2.inward", text: on ? "铺满" : "完整"))
+    }
+
+    // MARK: 截图
+
+    func takeFrame(toClipboard: Bool = false) {
+        guard canRecord, let media else { return }
+        let time = player.currentTime(), item = item
+        var episode: String?
+        if case .episode(_, let e) = item { episode = e.shortLabel }
+        let name = FrameName.make(title: item.title, episode: episode, seconds: time.seconds)
+        Task {
+            guard let image = await FrameShot.image(of: media.asset, at: time) else { return show(Hint(symbol: "camera.fill", text: "没截到")) }
+            if toClipboard {
+                FrameShot.copy(image)
+                show(Hint(symbol: "doc.on.clipboard.fill", text: "已拷贝"))
+            } else if let file = await FrameShot.save(image, name: name) {
+                show(Hint(symbol: "camera.fill", text: "已存", file: file))
+            } else { show(Hint(symbol: "camera.fill", text: "没存成")) }
+        }
     }
 
     // MARK: 字幕和音轨
@@ -785,7 +815,7 @@ final class PlayerController: ObservableObject {
         hint = value
         hintTask?.cancel()
         hintTask = Task {
-            try? await Task.sleep(for: .seconds(0.9))
+            try? await Task.sleep(for: .seconds(value.file == nil ? 0.9 : 2.5))
             if !Task.isCancelled { hint = nil }
         }
     }
@@ -860,7 +890,7 @@ final class PlayerController: ObservableObject {
 
     private var sleepTask: Task<Void, Never>?
     /// 渐弱时从 1 降到 0，乘在音量上，不改用户设的音量。
-    private(set) var gain = 1.0 { didSet { if gain != oldValue { player.volume = Float(volume * gain) } } }
+    private(set) var gain = 1.0 { didSet { if gain != oldValue { applyVolume() } } }
     private static let fadeSeconds = 6.0
 
     func setSleep(_ mode: SleepTimer.Mode?) {

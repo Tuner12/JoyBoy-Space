@@ -50,7 +50,7 @@ final class MusicPlayer: ObservableObject {
         self.item = item
         self.root = root
         queue = tracks
-        player.volume = Float(volume)
+        player.volume = Float(VolumeCurve.output(forSlider: volume))
         load(index)
     }
 
