@@ -45,11 +45,12 @@ def smile(cx, cy, r, tip, w):
     return np.where((angle > tip) & (angle < np.pi - tip), np.abs(np.hypot(X - cx, Y - cy) - r), ends) - w / 2
 
 
-def glass(image, shape, top=0xFFFFFF, bottom=0xFFF6E6, opacity=(.99, .9), bevel=44, bend=30, rim=3.6):
-    """放一块玻璃：背后的颜色被边缘折弯着透上来，受光的一侧发亮。"""
+def glass(image, shape, top, bottom, opacity=(1, .9), shade=(0xA8201C, .24, 10, 26), bevel=34, bend=26, rim=2.4):
+    """放一块玻璃：背后的颜色被边缘折弯着透上来，边上有一条细亮线，影子带着底色。"""
     mask = np.clip(.5 - shape * UNIT, 0, 1)
-    shadow = np.roll(blur(mask, 24), int(14 * UNIT), 0)[..., None] * .36
-    ground = image * (1 - shadow) + color(0xA03C00) * shadow
+    tone, strength, drop, spread = shade
+    shadow = np.roll(blur(mask, spread), int(drop * UNIT), 0)[..., None] * strength
+    ground = image * (1 - shadow) + color(tone) * shadow
 
     gy, gx = np.gradient(gaussian_filter(shape, 1.2 * UNIT))
     normal = np.stack([gx, gy], -1)
@@ -59,29 +60,28 @@ def glass(image, shape, top=0xFFFFFF, bottom=0xFFF6E6, opacity=(.99, .9), bevel=
 
     shift = (bend * edge ** 2.2)[..., None] * normal * UNIT
     at = [ys - shift[..., 1], xs - shift[..., 0]]
-    behind = np.stack([map_coordinates(blur(image[..., i], 18), at, order=1, mode="nearest") for i in range(3)], -1)
+    behind = np.stack([map_coordinates(blur(image[..., i], 16), at, order=1, mode="nearest") for i in range(3)], -1)
 
     rows = Y[mask.max(1) > 0, 0]
     t = np.clip((Y - rows[0]) / (rows[-1] - rows[0]), 0, 1)[..., None]
     alpha = opacity[0] * (1 - t) + opacity[1] * t
     out = behind * (1 - alpha) + (color(top) * (1 - t) + color(bottom) * t) * alpha
-    out += (1 - out) * (.6 * edge ** 2.4 * (.35 + .65 * np.clip(facing, 0, 1)))[..., None]
-    out *= 1 - (.04 * edge ** 2 * np.clip(-facing, 0, 1))[..., None]
-    s = np.clip((rim + 1.4 - depth) / (rim * .65 + 1.4), 0, 1)
-    line = s * s * (3 - 2 * s) * (.16 + .84 * np.abs(facing) ** 2.2) * np.where(facing > 0, 1, .72)
+    out += (1 - out) * (.32 * edge ** 2.6 * np.clip(.4 + .6 * facing, 0, 1))[..., None]
+    s = np.clip((rim + 1.2 - depth) / (rim * .6 + 1.2), 0, 1)
+    line = s * s * (3 - 2 * s) * (.2 + .7 * np.abs(facing) ** 1.6) * np.where(facing > 0, 1, .8)
     out += (1 - out) * line[..., None]
     return ground * (1 - mask[..., None]) + np.clip(out, 0, 1) * mask[..., None]
 
 
-# 底色：上黄下橙，左上角亮一点。
-t = ((Y - 100) / 824)[..., None]
-image = np.where(t < .5, color(0xFFD02E) * (1 - 2 * t) + color(0xFFA616) * 2 * t, color(0xFFA616) * (2 - 2 * t) + color(0xFF7608) * (2 * t - 1))
-glow = np.exp(-((X - 300) ** 2 + (Y - 150) ** 2) / (2 * 290 ** 2))[..., None] * .5
-image = image * (1 - glow) + color(0xFFF09A) * glow
+# 底色：左上明黄，经过橙，到右下珊瑚粉。在线性光里混合，中间不发灰。
+dx, dy = np.cos(np.deg2rad(68)), np.sin(np.deg2rad(68))
+t = np.clip(((X - 512) * dx + (Y - 512) * dy) / (412 * (dx + dy)) * .5 + .5, 0, 1)
+stops = np.array([color(c) ** 2.2 for c in (0xFFD23A, 0xFF8E2B, 0xFF3F6E)])
+image = np.stack([np.interp(t, (0, .5, 1), stops[:, i]) for i in range(3)], -1).astype(np.float32) ** (1 / 2.2)
 
-# 一只眼睛是播放键的笑脸。
-for part in (pill(338, 402, 108, 196), play(608, 402, 134, 40), smile(512, 472, 236, .55, 78)):
-    image = glass(image, part)
+# 一只眼睛是播放键的笑脸。越靠近粉色的一角，白色下端越偏粉。
+for part, bottom in ((pill(346, 396, 90, 208), 0xFFF6EA), (play(602, 396, 121, 41), 0xFFF1EA), (smile(512, 492, 214, .64, 90), 0xFFE9E4)):
+    image = glass(image, part, 0xFFFFFF, bottom)
 
 image += np.random.default_rng(1).uniform(-.5, .5, image.shape) / 255   # 防止渐变出现色带
 image = np.clip(image, 0, 1).reshape(SIZE, SCALE, SIZE, SCALE, 3).mean((1, 3))
