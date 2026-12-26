@@ -142,10 +142,10 @@ extension PlayerController: SurfaceInput {
         if count == 1 {
             // 列表开着时，点画面只是把它收起来。
             clickToggles = panel == nil
-            if clickToggles { togglePlay(from: "点击画面") } else { panel = nil }
+            if clickToggles { clickPicture() } else { panel = nil }
         } else if count == 2 {
             // 双击的第一下已经切换过暂停，第二下切回来，再进出全屏。
-            if clickToggles { togglePlay(from: "点击画面") }
+            if clickToggles { takeBackClick() }
             toggleFullScreen()
         }
     }

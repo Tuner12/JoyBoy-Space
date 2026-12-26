@@ -462,11 +462,41 @@ final class PlayerController: ObservableObject {
         let rewind = paused.map { abs($0.place - position) < 0.5 ? ResumePolicy.rewind(afterPause: Date().timeIntervalSince($0.at)) : 0 } ?? 0
         paused = nil
         guard rewind > 0, !isSeeking, !awaitingExact else { player.play(); return }
-        let place = position
+        let place = position, trail = trail
         resumeAfterScrub = true
         isPlaying = true
         seek(to: place - rewind)
+        // 这是我们自己退的，不算用户跳。
+        self.trail = trail
         heldPlace = place
+    }
+
+    /// 点画面之前的样子。单击要立刻有反应，双击的第二下再把它退回去。
+    private struct Still {
+        var frame: Double
+        var paused: (at: Date, place: Double)?
+        var heldPlace: Double?
+        var trail: JumpTrail
+    }
+    private var still: Still?
+
+    func clickPicture() {
+        still = nil
+        if canRecord, !isPlaying, !isSeeking, !awaitingExact { still = Still(frame: player.currentTime().seconds, paused: paused, heldPlace: heldPlace, trail: trail) }
+        togglePlay(from: "点击画面")
+    }
+
+    /// 双击不改变播放和暂停；本来停着的，回到原来那一帧。
+    func takeBackClick() {
+        guard let still, canRecord else { togglePlay(from: "点击画面"); return }
+        self.still = nil
+        resumeAfterScrub = false
+        player.pause()
+        isPlaying = false
+        // 帧的起点换算成时间会差一点点，往后挪一丝才不会落到前一帧。
+        seek(to: still.frame + 0.001)
+        (paused, heldPlace, trail) = (still.paused, still.heldPlace, still.trail)
+        react(to: .paused)
     }
 
     /// 连按时提示里的秒数会累加，例如“+30 秒”。
