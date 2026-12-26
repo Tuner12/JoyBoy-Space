@@ -21,6 +21,7 @@ struct LocalCinemaApp: App {
             CommandGroup(after: .textEditing) {
                 Button("搜索") { model.path.isEmpty ? () : model.show(model.tab); model.searchRequests += 1 }.keyboardShortcut("f").disabled(model.player != nil)
             }
+            PlayerCommands(model: model)
             CommandMenu("片库") {
                 Button("刷新片库") { model.refresh() }
                     .keyboardShortcut("r")
