@@ -64,3 +64,86 @@
 *|Hayd|Changes|2021|独立流行|Head in the Clouds
 *|VØJ|Memory Reboot|2023|电子、Phonk|Memory Reboot
 *|Anson Seabra|Peter Pan Was Right|2022|独立流行|Peter Pan Was Right
+*|米津玄師|BOOTLEG|2017|流行|灰色と青
+*|ヨルシカ|盗作|2020|日系摇滚|花に亡霊
+*|EGOIST|Departures 〜あなたにおくるアイの歌〜|2011|动漫歌曲|Departures 〜あなたにおくるアイの歌〜
+*|Aimer|daydream|2016|流行|カタオモイ
+*|Aimer|Sleepless Nights|2012|流行|星屑ビーナス
+*|eill|LOVE/LIKE/HATE|2020|流行、R&B|片っぽ
+*|りりあ。|失恋ソング沢山聴いて 泣いてばかりの私はもう。|2022|流行|失恋ソング沢山聴いて 泣いてばかりの私はもう。
+*|SawanoHiroyuki[nZk]|V|2023|动漫歌曲、摇滚|Avid
+*|『ユイカ』|好きだから。|2021|流行|好きだから。
+*|上原れな|届かない恋 '13|2013|动漫歌曲|届かない恋 '13
+*|沢井美空|こんな世界、知りたくなかった。|2014|流行|こんな世界，知りたくなかった。
+*|高橋李依|からかい上手の高木さん Cover Song Collection|2018|动漫歌曲|小さな恋のうた
+*|HoneyWorks|ねぇ、好きって痛いよ。〜告白実行委員会キャラクターソング集〜|2023|动漫歌曲|可愛くてごめん
+*|Tobu & Itro|Sunburst|2014|电子|Sunburst
+*|Tobu|Hope|2014|电子|Hope
+*|Tobu|Candyland|2015|电子|Candyland
+*|TheFatRat|Unity|2015|电子|Unity
+*|Hinkik|Outbreaker|2016|电子|Outbreaker
+*|Ahxello|Frisbee|2016|电子|Frisbee
+*|Elektronomia|Sky High|2016|电子|Sky High
+*|徐梦圆|Change|2015|电子、国风|Change
+*|徐梦圆|Alone|2016|电子、国风|Alone
+*|A L E X|Growing Up, Vol. 3|2019|Lo-Fi 嘻哈|
+*|Bob Dylan|Bringing It All Back Home|1965|民谣摇滚|
+*|Bob Dylan|Blonde on Blonde|1966|民谣摇滚|
+*|Bob Dylan|Nashville Skyline|1969|乡村摇滚|
+*|Bob Dylan|Planet Waves|1974|民谣摇滚|
+*|Bob Dylan|Blood on the Tracks|1975|民谣摇滚|
+*|Bob Dylan|Desire|1976|民谣摇滚|
+*|Bob Dylan|Street-Legal|1978|摇滚|
+*|Bob Dylan|Time Out of Mind|1997|民谣摇滚|
+*|Bob Dylan|“Love and Theft”|2001|民谣摇滚|
+*|Bob Dylan|Modern Times|2006|民谣摇滚|
+*|Jimi Hendrix|Are You Experienced|1967|迷幻摇滚|
+*|The Doors|The Doors|1967|迷幻摇滚|
+*|Janis Joplin|Pearl|1971|蓝调摇滚|
+*|Linkin Park|Minutes to Midnight|2007|另类摇滚|
+*|Linkin Park|A Thousand Suns|2010|另类摇滚|
+*|Linkin Park|Living Things|2012|另类摇滚、电子|
+*|Linkin Park|From Zero|2024|新金属|
+*|JAY-Z / Linkin Park|Collision Course|2004|说唱摇滚|
+*|Starley|Call on Me|2016|电子、流行|Call on Me
+*|The Chainsmokers|Collage|2016|电子、流行|Closer、Don't Let Me Down
+*|The Chainsmokers|Memories...Do Not Open|2017|电子、流行|Something Just Like This、Don't Say
+*|Avicii|TIM|2019|电子|SOS
+*|Avicii|Stories|2015|电子|Waiting for Love、The Nights
+*|DJ Snake|Encore|2016|电子|Let Me Love You
+*|Alan Walker|Different World|2018|电子|Faded、All Falls Down
+*|Martin Garrix & Troye Sivan|There for You|2017|电子、流行|There for You
+*|Martin Garrix & Bebe Rexha|In the Name of Love|2016|电子、流行|In the Name of Love
+*|Martin Garrix & Dua Lipa|Scared to Be Lonely|2017|电子、流行|Scared to Be Lonely
+*|Martin Garrix & David Guetta|So Far Away|2017|电子、流行|So Far Away
+*|Vicetone|Way Back|2018|电子|Way Back
+*|Martin Jensen|Solo Dance|2016|电子、流行|Solo Dance
+*|Calvin Harris|Motion|2014|电子|Outside
+*|Tiësto & Don Diablo|Chemicals|2015|电子|Chemicals
+*|Don Diablo|Cutting Shapes|2016|电子|Cutting Shapes
+*|Zedd|True Colors|2015|电子|I Want You to Know、Beautiful Now
+*|Zedd & Alessia Cara|Stay|2017|电子、流行|Stay
+*|Cash Cash|Blood, Sweat & 3 Years|2016|电子|Hero
+*|Cash Cash|All My Love|2017|电子、流行|All My Love
+*|Illenium|Awake|2017|电子|Fractures
+*|Jon Bellion|The Human Condition|2016|流行|All Time Low
+*|R3HAB X Mike Williams|Lullaby|2018|电子|Lullaby
+*|Headhunterz & Conro|Unique|2016|电子|Unique
+*|Panchiko|D>E>A>T>H>M>E>T>A>L|2000|另类摇滚|
+*|Daniel Caesar|Son of Spergy|2025|R&B|Who Knows
+*|Dominic Fike|Sunburn|2023|另类流行|Mama's Boy
+*|347aidan|TROUBLED MEMORIES!|2021|另类流行、说唱|MEMORIES!
+*|salem ilese|Unsponsored Content|2022|流行|Mad at Disney
+*|Troye Sivan|Something to Give Each Other|2023|流行|
+*|Corbon Amodio|lucy~|2024|独立流行|lucy~
+*|The Hellp|Vol. 1|2021|电子|Confluence
+*|Southpacific|Radar Road|2023|太空摇滚|Depths
+*|Sabrina Carpenter|Short n' Sweet|2024|流行|
+*|Bruno Mars|Doo-Wops & Hooligans|2010|流行|
+*|Doechii|Alligator Bites Never Heal|2024|说唱|
+*|Harry Styles|Harry's House|2022|流行|
+*|Chappell Roan|The Rise and Fall of a Midwest Princess|2023|流行|
+*|Joji|Ballads 1|2018|R&B|
+*|Post Malone|Beerbongs & Bentleys|2018|说唱|
+*|Adele|21|2011|灵魂乐、流行|
+*|Conan Gray|Superache|2022|流行|
