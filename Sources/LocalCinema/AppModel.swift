@@ -350,14 +350,15 @@ final class AppModel: ObservableObject {
     func play(_ item: PlayItem, fromStart: Bool = false) {
         guard let root, player == nil else { return }
         music.pause()
-        let start = fromStart ? 0 : (progress[item.id]?.position ?? 0)
+        let start = fromStart ? 0 : (progress[item.id]?.position ?? 0), asked = Date()
         Task {
             if let problem = await Self.check(item.file, root: root) {
                 notice = problem
                 refresh()
                 return
             }
-            guard player == nil else { return }
+            // 等硬盘的时候合上了盖子，醒来不要突然开始放。
+            guard player == nil, Date().timeIntervalSince(asked) < 30 else { return }
             player = PlayerController(model: self, root: root, item: item, startAt: start, fromStart: fromStart)
         }
     }
