@@ -140,9 +140,9 @@ private struct HeroPanel: View {
             let play = playAction(item)
             Group {
                 if let play {
-                    Button(action: play.run) { Label(play.name, systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42, isCapsule: true))
+                    Button(action: play.run) { Label(play.name, systemImage: "play.fill") }.buttonStyle(PlayButtonStyle(height: 42))
                 } else {
-                    Button("详情") { model.open(item.id) }.buttonStyle(GlassButtonStyle(isCapsule: true))
+                    Button("详情") { model.open(item.id) }.buttonStyle(GlassButtonStyle())
                 }
             }
             .frame(width: 150)

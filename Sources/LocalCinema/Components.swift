@@ -127,14 +127,11 @@ struct ProgressBar: View {
 /// 参考电视端的按钮：白色主按钮，半透明次要按钮。
 struct PlayButtonStyle: ButtonStyle {
     var height: CGFloat = 52
-    /// 两头是圆的，和详情页的按钮一样。
-    var isCapsule = false
     @Environment(\.isEnabled) private var enabled
-    func makeBody(configuration: Configuration) -> some View { Inner(configuration: configuration, height: height, isCapsule: isCapsule, enabled: enabled) }
+    func makeBody(configuration: Configuration) -> some View { Inner(configuration: configuration, height: height, enabled: enabled) }
     private struct Inner: View {
         let configuration: Configuration
         let height: CGFloat
-        let isCapsule: Bool
         let enabled: Bool
         @State private var hovering = false
         var body: some View {
@@ -142,7 +139,7 @@ struct PlayButtonStyle: ButtonStyle {
                 .font(.system(size: height > 44 ? 17 : 15, weight: .semibold))
                 .foregroundStyle(Color(white: 0.08))
                 .frame(maxWidth: .infinity).frame(height: height)
-                .background(.white.opacity(enabled ? (hovering ? 1 : 0.92) : 0.4), in: buttonShape(height, isCapsule: isCapsule))
+                .background(.white.opacity(enabled ? (hovering ? 1 : 0.92) : 0.4), in: buttonShape(height))
                 .scaleEffect(configuration.isPressed ? 0.98 : hovering && enabled ? 1.015 : 1)
                 .animation(.easeOut(duration: 0.15), value: hovering)
                 .onHover { hovering = $0 }
@@ -150,18 +147,15 @@ struct PlayButtonStyle: ButtonStyle {
     }
 }
 
-private func buttonShape(_ height: CGFloat, isCapsule: Bool) -> RoundedRectangle {
-    isCapsule ? RoundedRectangle(cornerRadius: height / 2, style: .circular) : RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
-}
+/// 两头是圆的，和详情页的按钮一样。
+private func buttonShape(_ height: CGFloat) -> RoundedRectangle { RoundedRectangle(cornerRadius: height / 2, style: .circular) }
 
 struct GlassButtonStyle: ButtonStyle {
     var height: CGFloat = 42
-    var isCapsule = false
-    func makeBody(configuration: Configuration) -> some View { Inner(configuration: configuration, height: height, isCapsule: isCapsule) }
+    func makeBody(configuration: Configuration) -> some View { Inner(configuration: configuration, height: height) }
     private struct Inner: View {
         let configuration: Configuration
         let height: CGFloat
-        let isCapsule: Bool
         @State private var hovering = false
         var body: some View {
             configuration.label
@@ -169,7 +163,7 @@ struct GlassButtonStyle: ButtonStyle {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14)
                 .frame(maxWidth: .infinity).frame(height: height)
-                .background(.white.opacity(configuration.isPressed ? 0.30 : hovering ? 0.24 : 0.14), in: buttonShape(height, isCapsule: isCapsule))
+                .background(.white.opacity(configuration.isPressed ? 0.30 : hovering ? 0.24 : 0.14), in: buttonShape(height))
                 .contentShape(Rectangle())
                 .onHover { hovering = $0 }
         }
