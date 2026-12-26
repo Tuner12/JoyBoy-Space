@@ -40,7 +40,13 @@ final class PlayerController: ObservableObject {
     /// 正按住画面或 → 键临时加速。
     @Published private(set) var isBoosting = false
     /// 打开着的列表，同一时间只有一个。打开时控制条不隐藏。
-    @Published var panel: Panel? { didSet { if panel != oldValue { react(to: .pointerMoved) } } }
+    @Published var panel: Panel? {
+        didSet {
+            guard panel != oldValue else { return }
+            episodeCursor = nil
+            react(to: .pointerMoved)
+        }
+    }
     var showsSpeeds: Bool {
         get { panel == .speeds }
         set { panel = newValue ? .speeds : nil }
@@ -104,15 +110,12 @@ final class PlayerController: ObservableObject {
         NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)
             .receive(on: DispatchQueue.main).sink { [weak self] _ in self?.explainFailureIfUnreachable() }.store(in: &observers)
 
-        // 按住加速时切到别的软件，就收不到松手的消息了。
+        // 按着键时切到别的软件，就收不到松手的消息了。
         NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)
-            .sink { [weak self] _ in
-                self?.endBoost()
-                self?.rightKeyDown = false
-            }.store(in: &observers)
+            .sink { [weak self] _ in self?.releaseKeys() }.store(in: &observers)
 
-        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] event in
-            MainActor.assumeIsolated { event.type == .keyUp ? self?.handleKeyUp(event) == true : self?.handle(event) == true } ? nil : event
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp, .flagsChanged]) { [weak self] event in
+            MainActor.assumeIsolated { self?.handle(event) == true } ? nil : event
         }
         surface.input = self
         watchFullScreen()
@@ -147,6 +150,7 @@ final class PlayerController: ObservableObject {
         awaitingExact = false
         resumeAfterScrub = false
         scrubOrigin = nil
+        returnPoint = nil
         preview.asset = nil
         tracks.reset()
         gain = 1
@@ -294,6 +298,12 @@ final class PlayerController: ObservableObject {
         play(next)
     }
 
+    func playPrevious() {
+        guard let previous = item.previous else { return }
+        if countdown == nil { saveProgress() }
+        play(previous)
+    }
+
     /// 从选集里挑了一集。
     func choose(_ next: PlayItem) {
         panel = nil
@@ -327,15 +337,16 @@ final class PlayerController: ObservableObject {
 
     /// 连按时提示里的秒数会累加，例如“+30 秒”。
     private var skipped = 0.0
-    private var lastSkip = Date.distantPast
+    private var skipStep = 0.0
 
+    /// `repeating` 表示按住不放连着跳，先显示关键帧，停手后再补准。
     func skip(_ seconds: Double, repeating: Bool = false) {
         endBoost()
         if countdown != nil, seconds < 0 { leaveCountdown() }
-        // 按住不放时系统每秒会发几十次，放慢一点才停得准。
-        guard canRecord, scrubOrigin == nil, !repeating || Date().timeIntervalSince(lastSkip) > 0.1 else { return }
-        if hint?.edge == nil || skipped * seconds < 0 { skipped = 0 }
-        lastSkip = Date()
+        guard canRecord, scrubOrigin == nil else { return }
+        if hint?.edge == nil || skipped * seconds < 0 || skipStep != abs(seconds) { skipped = 0 }
+        skipStep = abs(seconds)
+        if skipStep >= 60 { rememberPlace() }
         let before = position
         seek(to: before + seconds, exact: !repeating)
         skipped += position - before
@@ -344,6 +355,46 @@ final class PlayerController: ObservableObject {
         let text = amount == 0 ? (seconds > 0 ? "已到结尾" : "已到开头") : "\(seconds > 0 ? "+" : "−")\(amount) 秒"
         show(Hint(symbol: seconds > 0 ? "forward.fill" : "backward.fill", text: text, edge: edge))
         react(to: .skipped)
+    }
+
+    /// 大跳之前的位置，按 ⌫ 回去，再按一次又回来。
+    private var returnPoint: Double?
+    private var lastJump = Date.distantPast
+
+    private func rememberPlace(_ place: Double? = nil) {
+        // 连着跳的几下算一次。
+        if Date().timeIntervalSince(lastJump) > 2 { returnPoint = place ?? position }
+        lastJump = Date()
+    }
+
+    func jump(toFraction fraction: Double) {
+        endBoost()
+        if countdown != nil { leaveCountdown() }
+        guard canRecord, scrubOrigin == nil, duration > 0 else { return }
+        rememberPlace()
+        seek(to: duration * fraction)
+        react(to: .skipped)
+    }
+
+    func returnToPrevious() {
+        guard let place = returnPoint, canRecord, scrubOrigin == nil else { return }
+        returnPoint = position
+        lastJump = .distantPast
+        seek(to: place)
+        show(Hint(symbol: "arrow.uturn.backward", text: Format.clock(place)))
+        react(to: .skipped)
+    }
+
+    /// 一帧一帧地看，正在播放就先停下。
+    func stepFrame(_ count: Int) {
+        guard canRecord, scrubOrigin == nil, !isSeeking, !awaitingExact, let current = player.currentItem else { return }
+        if isPlaying {
+            endBoost()
+            player.pause()
+            saveProgress()
+        }
+        if count < 0 ? current.canStepBackward : current.canStepForward { current.step(byCount: count) } else { seek(to: position + Double(count) / 24) }
+        react(to: .paused)
     }
 
     private struct SeekTarget {
@@ -436,6 +487,7 @@ final class PlayerController: ObservableObject {
     func endScrub(at target: Double?) {
         guard let origin = scrubOrigin else { return }
         scrubOrigin = nil
+        if let target, abs(target - origin) > 10 { rememberPlace(origin) }
         // 从倒数状态点回来时，就算没拖动也要跳一次，才会接着播。
         if let target = target ?? (resumeAfterScrub ? origin : nil) { seek(to: target) }
         react(to: .scrubEnded)
@@ -477,6 +529,17 @@ final class PlayerController: ObservableObject {
         if player.rate != 0, !isBoosting { player.rate = Float(value) }
     }
 
+    func changeSpeed(by steps: Int) {
+        let slowToFast = Array(Self.speeds.reversed())
+        guard let i = slowToFast.firstIndex(of: speed) else { return }
+        changeSpeed(to: slowToFast[min(max(0, i + steps), slowToFast.count - 1)])
+    }
+
+    func changeSpeed(to value: Double) {
+        setSpeed(value)
+        show(Hint(symbol: "gauge.with.dots.needle.67percent", text: "\(PlayerControls.speedText(value))x"))
+    }
+
     /// 按住时临时加速。没在播放时不加速，返回 false。
     @discardableResult
     func beginBoost() -> Bool {
@@ -502,46 +565,32 @@ final class PlayerController: ObservableObject {
         } else { setVolume(volumeBeforeMute) }
     }
 
+    // MARK: 字幕和音轨
+
+    func toggleSubtitles() {
+        guard let now = tracks.toggleSubtitles() else { return }
+        show(Hint(symbol: "captions.bubble.fill", text: now.title))
+    }
+
+    func nextAudio() {
+        guard let now = tracks.nextAudio() else { return }
+        show(Hint(symbol: "waveform", text: now.title))
+    }
+
     func toggleFullScreen() { WindowControl.toggleFullScreen() }
 
     func exit() { if isFloating { endFloating() } else { model.closePlayer() } }
 
-    // MARK: 键盘
+    // MARK: 键盘和鼠标，处理在 PlayerInput.swift
 
-    private func handle(_ event: NSEvent) -> Bool {
-        // 在小窗里播放时，按键归片库。
-        guard event.modifierFlags.intersection([.command, .control, .option]).isEmpty, model.notice == nil, !isFloating else { return false }
-        switch event.keyCode {
-        case 49: if !event.isARepeat { togglePlay(from: "空格键") }
-        case 36, 76: if countdown != nil { playNext() }
-        case 123: skip(-10, repeating: event.isARepeat)
-        case 124:
-            // 和 B 站一样：点一下快进，按住是倍速。所以要等松手才知道是哪一种。
-            if event.isARepeat { if rightKeyDown, !isBoosting { beginBoost() } } else { rightKeyDown = true }
-        case 125: changeVolume(by: -0.05)
-        case 126: changeVolume(by: 0.05)
-        case 53: if !event.isARepeat { stepBack() }
-        case 46: if !event.isARepeat { toggleMute() }
-        case 45: if !event.isARepeat { playNext() }
-        case 3: if !event.isARepeat { toggleFullScreen() }
-        case 35: if !event.isARepeat { enterSmallWindow() }
-        default: return false
-        }
-        return true
-    }
-
-    private var rightKeyDown = false
-    private var clickToggles = false
-
-    private func handleKeyUp(_ event: NSEvent) -> Bool {
-        guard event.keyCode == 124, rightKeyDown else { return false }
-        rightKeyDown = false
-        if isBoosting { endBoost() } else { skip(10) }
-        return true
-    }
+    var keys = HeldKeys()
+    var clickToggles = false
+    /// 选集里用上下键挑到的那一集。
+    @Published var episodeCursor: String?
+    var acceptsKeys: Bool { model.notice == nil && !isFloating }
 
     /// 按 Esc 每次只退一层：先关面板，再放弃拖动，最后才退出播放。
-    private func stepBack() {
+    func stepBack() {
         if panel != nil { panel = nil } else if scrubOrigin != nil { cancelScrub() } else { exit() }
     }
 
@@ -627,7 +676,7 @@ final class PlayerController: ObservableObject {
             guard let self, model.player === self else { return }
             log.info("进入小窗")
             panel = nil
-            endBoost()
+            releaseKeys()
             cancelScrub()
             tracks.rendersInPlayer = true
             model.floating = self
@@ -756,6 +805,7 @@ final class PlayerController: ObservableObject {
         preview.asset = nil
         tracks.reset()
         smallWindow.stop()
+        releaseKeys()
         [loadTask, countdownTask, hideTask, hintTask, settleTask, sleepTask].forEach { $0?.cancel() }
         if let timeObserver { player.removeTimeObserver(timeObserver) }
         timeObserver = nil
@@ -769,22 +819,6 @@ final class PlayerController: ObservableObject {
         media = nil
         NSCursor.setHiddenUntilMouseMoves(false)
     }
-}
-
-extension PlayerController: SurfaceInput {
-    func surfaceClicked(_ count: Int) {
-        if count == 1 {
-            // 列表开着时，点画面只是把它收起来。
-            clickToggles = panel == nil
-            if clickToggles { togglePlay(from: "点击画面") } else { panel = nil }
-        } else if count == 2 {
-            // 双击的第一下已经切换过暂停，第二下切回来，再进出全屏。
-            if clickToggles { togglePlay(from: "点击画面") }
-            toggleFullScreen()
-        }
-    }
-    func surfaceHeld() -> Bool { beginBoost() }
-    func surfaceReleased() { endBoost() }
 }
 
 /// 播放时自动进入全屏，退出播放时恢复原样；用户本来就在全屏则不动。
@@ -828,6 +862,11 @@ enum WindowControl {
 }
 
 extension PlayItem {
+    var previous: PlayItem? {
+        guard case .episode(let s, let e) = self else { return nil }
+        return s.episode(before: e).map { .episode(s, $0) }
+    }
+
     /// 同一部剧的每一集共用一份选择。
     var collectionID: String {
         switch self {

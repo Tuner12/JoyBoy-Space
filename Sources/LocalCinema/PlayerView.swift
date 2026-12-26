@@ -22,7 +22,7 @@ struct PlayerView: View {
             if let failure = controller.failure { failureCard(failure) }
             if let countdown = controller.countdown, let next = controller.item.next { nextCard(next, countdown) }
             if controller.panel == .episodes, case .episode(let series, let episode) = controller.item {
-                EpisodePanel(series: series, current: episode, isPlaying: controller.isPlaying, choose: { controller.choose(.episode(series, $0)) }, close: { controller.panel = nil })
+                EpisodePanel(series: series, current: episode, isPlaying: controller.isPlaying, cursor: controller.episodeCursor, choose: { controller.choose(.episode(series, $0)) }, close: { controller.panel = nil })
                     .transition(.move(edge: .trailing))
             }
         }

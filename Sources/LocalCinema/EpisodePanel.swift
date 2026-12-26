@@ -6,6 +6,8 @@ struct EpisodePanel: View {
     let series: Series
     let current: Episode
     let isPlaying: Bool
+    /// 用上下键挑到的那一集。
+    let cursor: String?
     let choose: (Episode) -> Void
     let close: () -> Void
     @State private var selectedSeason: Int?
@@ -31,12 +33,17 @@ struct EpisodePanel: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 4) {
-                        ForEach(season.episodes) { e in EpisodeRow(episode: e, isCurrent: e.id == current.id, isPlaying: isPlaying) { choose(e) }.id(e.id) }
+                        ForEach(season.episodes) { e in EpisodeRow(episode: e, isCurrent: e.id == current.id, isPicked: e.id == cursor, isPlaying: isPlaying) { choose(e) }.id(e.id) }
                     }
                     .padding(.horizontal, 10).padding(.bottom, 14)
                 }
                 .id(season.number)
-                .onAppear { proxy.scrollTo(current.id, anchor: .center) }
+                .onAppear { proxy.scrollTo(cursor ?? current.id, anchor: .center) }
+                .onChange(of: cursor) { _, id in
+                    guard let id else { return }
+                    selectedSeason = series.seasons.first { $0.episodes.contains { $0.id == id } }?.number
+                    withAnimation(.spring(duration: 0.3, bounce: 0)) { proxy.scrollTo(id, anchor: .center) }
+                }
             }
         }
         .frame(width: Self.width)
@@ -61,6 +68,7 @@ private struct EpisodeRow: View {
     @EnvironmentObject private var model: AppModel
     let episode: Episode
     let isCurrent: Bool
+    let isPicked: Bool
     let isPlaying: Bool
     let action: () -> Void
     @State private var hovering = false
@@ -92,11 +100,11 @@ private struct EpisodeRow: View {
                 Spacer(minLength: 0)
             }
             .padding(8)
-            .background(.white.opacity(isCurrent ? 0.13 : hovering ? 0.08 : 0), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(.white.opacity(isPicked ? 0.24 : isCurrent ? 0.13 : hovering ? 0.08 : 0), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain).focusable(false).onHover { hovering = $0 }
-        .animation(.easeOut(duration: 0.15), value: hovering)
+        .animation(.easeOut(duration: 0.15), value: hovering).animation(.easeOut(duration: 0.15), value: isPicked)
         .accessibilityLabel("播放 \(episode.numberLabel) \(episode.title ?? "")").accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 }
