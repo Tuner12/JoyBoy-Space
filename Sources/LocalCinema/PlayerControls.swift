@@ -382,6 +382,8 @@ private struct MoreMenu: View {
                 row("pip.enter", "小窗播放") { controller.enterSmallWindow() }.modifier(Dimmed(!smallWindow.isPossible))
             }
             row("rectangle.arrowtriangle.2.outward", "铺满", on: controller.fills) { controller.setFill(!controller.fills) }
+            row("waveform.and.person.filled", "对白增强", on: controller.boostsDialogue && controller.canBoostDialogue) { controller.toggleDialogue() }.modifier(Dimmed(!controller.canBoostDialogue))
+            row("waveform.badge.minus", "降低响声", on: controller.evensLoudness) { controller.toggleEvened() }
             SleepRow(controller: controller)
         }
     }

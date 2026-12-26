@@ -58,6 +58,7 @@ final class PlayerController: ObservableObject {
     let tracks: PlayerTracks
     let smallWindow: SmallWindow
     private let remote = VideoRemote()
+    private let sound = DialogueBoost()
     /// 正在小窗里播放，主窗口是片库。
     var isFloating: Bool { model.floating === self }
 
@@ -93,6 +94,7 @@ final class PlayerController: ObservableObject {
         volume = model.settings.volume
         player.volume = Float(model.settings.volume)
         player.preventsDisplaySleepDuringVideoPlayback = true
+        sound.set(dialogue: boostsDialogue, evened: evensLoudness)
 
         timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 4), queue: .main) { [weak self] time in
             MainActor.assumeIsolated { self?.tick(time.seconds) }
@@ -191,6 +193,7 @@ final class PlayerController: ObservableObject {
                 let playerItem = AVPlayerItem(asset: media.asset)
                 observe(playerItem)
                 await tracks.prepare(playerItem, video: url, key: next.collectionID)
+                await sound.prepare(playerItem)
                 guard !Task.isCancelled else { return }
                 player.replaceCurrentItem(with: playerItem)
                 if startAt > 0 {
@@ -666,6 +669,29 @@ final class PlayerController: ObservableObject {
     func nextAudio() {
         guard let now = tracks.nextAudio() else { return }
         show(Hint(symbol: "waveform", text: now.title))
+    }
+
+    // MARK: 声音
+
+    var canBoostDialogue: Bool { sound.hasCenter }
+    var boostsDialogue: Bool { model.settings.boostsDialogue }
+    var evensLoudness: Bool { model.settings.evensLoudness }
+
+    func toggleDialogue() {
+        guard canBoostDialogue else { return }
+        model.settings.boostsDialogue.toggle()
+        applySound("waveform.and.person.filled", "对白增强", boostsDialogue)
+    }
+
+    func toggleEvened() {
+        model.settings.evensLoudness.toggle()
+        applySound("waveform.badge.minus", "降低响声", evensLoudness)
+    }
+
+    private func applySound(_ symbol: String, _ name: String, _ on: Bool) {
+        sound.set(dialogue: boostsDialogue, evened: evensLoudness)
+        show(Hint(symbol: symbol, text: on ? name : name + " 关"))
+        objectWillChange.send()
     }
 
     func toggleFullScreen() { WindowControl.toggleFullScreen() }

@@ -7,6 +7,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var volume: Double = 1
     /// 进度条右边显示几点放完，而不是还剩多久。
     public var showsEndTime = false
+    public var boostsDialogue = false
+    public var evensLoudness = false
 
     public init() {}
 
@@ -17,6 +19,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
         autoFullScreen = try c.decodeIfPresent(Bool.self, forKey: .autoFullScreen) ?? true
         volume = try c.decodeIfPresent(Double.self, forKey: .volume) ?? 1
         showsEndTime = try c.decodeIfPresent(Bool.self, forKey: .showsEndTime) ?? false
+        boostsDialogue = try c.decodeIfPresent(Bool.self, forKey: .boostsDialogue) ?? false
+        evensLoudness = try c.decodeIfPresent(Bool.self, forKey: .evensLoudness) ?? false
     }
 }
 

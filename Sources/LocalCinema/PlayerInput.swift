@@ -82,7 +82,8 @@ extension PlayerController {
         case .toggleEpisodes: if case .episode = item, countdown == nil { panel = panel == .episodes ? nil : .episodes }
         case .smallWindow: enterSmallWindow()
         case .toggleFill: setFill(!fills)
-        case .screenshot, .toggleDialogue, .ignored: break
+        case .toggleDialogue: toggleDialogue()
+        case .screenshot, .ignored: break
         }
     }
 
