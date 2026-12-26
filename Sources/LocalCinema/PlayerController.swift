@@ -113,6 +113,7 @@ final class PlayerController: ObservableObject {
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] event in
             MainActor.assumeIsolated { event.type == .keyUp ? self?.handleKeyUp(event) == true : self?.handle(event) == true } ? nil : event
         }
+        surface.input = self
         connectSmallWindow()
 
         // 小窗里还放着别的：先记好进度收掉。放的就是这一部时，从那里接着看。
@@ -510,7 +511,7 @@ final class PlayerController: ObservableObject {
             if event.isARepeat { if rightKeyDown, !isBoosting { beginBoost() } } else { rightKeyDown = true }
         case 125: changeVolume(by: -0.05)
         case 126: changeVolume(by: 0.05)
-        case 53: if !event.isARepeat { if scrubOrigin != nil { cancelScrub() } else if panel != nil { panel = nil } else { exit() } }
+        case 53: if !event.isARepeat { stepBack() }
         case 46: if !event.isARepeat { toggleMute() }
         case 45: if !event.isARepeat { playNext() }
         case 3: if !event.isARepeat { toggleFullScreen() }
@@ -521,6 +522,7 @@ final class PlayerController: ObservableObject {
     }
 
     private var rightKeyDown = false
+    private var clickToggles = false
 
     private func handleKeyUp(_ event: NSEvent) -> Bool {
         guard event.keyCode == 124, rightKeyDown else { return false }
@@ -529,10 +531,25 @@ final class PlayerController: ObservableObject {
         return true
     }
 
+    /// 按 Esc 每次只退一层：先关面板，再放弃拖动，最后才退出播放。
+    private func stepBack() {
+        if panel != nil { panel = nil } else if scrubOrigin != nil { cancelScrub() } else { exit() }
+    }
+
     // MARK: 控制条显隐
 
     /// 鼠标停在控制条上时多留一会儿，但不会一直不消失。
     var pointerOverControls = false
+
+    private var pointerAnchor: CGPoint?
+
+    /// 碰到桌子时指针也会动一两下，移开几点才算数。
+    func pointerMoved(to point: CGPoint) {
+        guard let anchor = pointerAnchor else { pointerAnchor = point; return }
+        guard hypot(point.x - anchor.x, point.y - anchor.y) > 4 else { return }
+        pointerAnchor = point
+        showControls()
+    }
 
     func showControls() {
         // 按住加速时手会抖，不要因此弹出控制条挡画面。
@@ -710,6 +727,22 @@ final class PlayerController: ObservableObject {
         media = nil
         NSCursor.setHiddenUntilMouseMoves(false)
     }
+}
+
+extension PlayerController: SurfaceInput {
+    func surfaceClicked(_ count: Int) {
+        if count == 1 {
+            // 列表开着时，点画面只是把它收起来。
+            clickToggles = panel == nil
+            if clickToggles { togglePlay(from: "点击画面") } else { panel = nil }
+        } else if count == 2 {
+            // 双击的第一下已经切换过暂停，第二下切回来，再进出全屏。
+            if clickToggles { togglePlay(from: "点击画面") }
+            toggleFullScreen()
+        }
+    }
+    func surfaceHeld() -> Bool { beginBoost() }
+    func surfaceReleased() { endBoost() }
 }
 
 /// 播放时自动进入全屏，退出播放时恢复原样；用户本来就在全屏则不动。

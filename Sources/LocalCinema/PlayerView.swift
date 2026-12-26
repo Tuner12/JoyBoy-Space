@@ -1,4 +1,3 @@
-import AVFoundation
 import LocalCinemaCore
 import SwiftUI
 
@@ -11,12 +10,7 @@ struct PlayerView: View {
     var body: some View {
         ZStack {
             Color.black
-            VideoSurface(surface: controller.surface, onClick: { clicks in
-                if controller.panel != nil { controller.panel = nil; return }
-                // 双击的第一下已经切换过暂停，第二下切回来，再进出全屏。
-                if clicks <= 2 { controller.togglePlay(from: "点击画面") }
-                if clicks == 2 { controller.toggleFullScreen() }
-            }, onHold: { controller.beginBoost() }, onRelease: { controller.endBoost() })
+            VideoSurface(surface: controller.surface)
             // 渐变垫在字幕下面，控件出现时字幕才不会变暗。
             if showsControls { shade.transition(.opacity) }
             SubtitleOverlay(tracks: controller.tracks, lift: showsControls ? PlayerControls.height : 0)
@@ -36,7 +30,7 @@ struct PlayerView: View {
         .animation(.spring(duration: 0.38, bounce: 0), value: controller.panel == .episodes)
         .animation(.easeOut(duration: 0.15), value: controller.hint)
         .animation(.easeOut(duration: 0.15), value: controller.isBoosting)
-        .onContinuousHover { if case .active = $0 { controller.showControls() } }
+        .onContinuousHover { if case .active(let p) = $0 { controller.pointerMoved(to: p) } }
         // 从小窗返回时，等它飞回来再进全屏。
         .onAppear { if !controller.smallWindow.isActive { WindowControl.playerAppeared() } }
         .onDisappear { WindowControl.playerDisappeared() }
@@ -100,68 +94,4 @@ struct PlayerView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         .padding(.trailing, Theme.margin).padding(.bottom, PlayerControls.height + 8)
     }
-}
-
-/// 把播放器自己的画面放进界面。画面同一时间只在一个地方，后放进去的那处拿走它。
-struct VideoSurface: NSViewRepresentable {
-    let surface: Surface
-    /// 参数是连续点击的次数。用 AppKit 收点击，单击不必为了等双击而延迟。
-    var onClick: (Int) -> Void = { _ in }
-    /// 按住超过 0.35 秒。返回 false 表示没有反应，松手时仍算一次点击。
-    var onHold: () -> Bool = { false }
-    var onRelease: () -> Void = {}
-
-    final class Surface: NSView {
-        let playerLayer = AVPlayerLayer()
-        var onClick: ((Int) -> Void)?
-        var onHold: (() -> Bool)?
-        var onRelease: (() -> Void)?
-        private var holdTimer: Timer?
-        private var pressed = false
-        private var held = false
-        override init(frame: NSRect) {
-            super.init(frame: frame)
-            wantsLayer = true
-            layer = playerLayer
-            playerLayer.videoGravity = .resizeAspect
-            playerLayer.backgroundColor = .black
-        }
-        required init?(coder: NSCoder) { fatalError("不从 nib 加载") }
-
-        override func mouseDown(with event: NSEvent) {
-            pressed = true
-            held = false
-            holdTimer?.invalidate()
-            let timer = Timer(timeInterval: 0.35, repeats: false) { [weak self] _ in
-                MainActor.assumeIsolated { if let self, self.pressed { self.held = self.onHold?() ?? false } }
-            }
-            // 按着鼠标时事件循环处在跟踪模式，要用 common 才会触发。
-            RunLoop.main.add(timer, forMode: .common)
-            holdTimer = timer
-        }
-
-        override func mouseUp(with event: NSEvent) {
-            holdTimer?.invalidate()
-            guard pressed else { return }
-            pressed = false
-            if held { onRelease?() } else if bounds.contains(convert(event.locationInWindow, from: nil)) { onClick?(max(1, event.clickCount)) }
-            held = false
-        }
-    }
-
-    func makeNSView(context: Context) -> NSView {
-        let holder = NSView()
-        surface.frame = holder.bounds
-        surface.autoresizingMask = [.width, .height]
-        holder.addSubview(surface)
-        updateNSView(holder, context: context)
-        return holder
-    }
-    func updateNSView(_ holder: NSView, context: Context) {
-        guard surface.superview === holder else { return }
-        surface.onClick = onClick
-        surface.onHold = onHold
-        surface.onRelease = onRelease
-    }
-    static func dismantleNSView(_ holder: NSView, coordinator: ()) { holder.subviews.forEach { $0.removeFromSuperview() } }
 }
