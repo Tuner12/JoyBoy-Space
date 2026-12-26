@@ -34,4 +34,21 @@ final class EndingPickTests: XCTestCase {
         XCTAssertFalse(EndingPick.isBlack(Array(repeating: 0, count: 2250) + Array(repeating: 230, count: 54)))
         XCTAssertFalse(EndingPick.isBlack([]))
     }
+
+    func testOnlyLooksWhereCreditsCouldBe() {
+        XCTAssertEqual(EndingPick.searchStart(duration: 2700), 2376, accuracy: 0.01)
+        XCTAssertEqual(EndingPick.searchStart(duration: 7200), 6720, accuracy: 0.01)
+    }
+
+    /// 片尾是猜的：在它那里换集，没到平时的看完标准就只存进度。
+    func testLeavingAtAGuessedEndingOnlySavesThePlace() {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let store = ProgressStore(fileURL: url)
+        store.record(id: "a", position: 372, duration: 420)
+        XCTAssertEqual(store.progress(for: "a")?.position, 372)
+        XCTAssertEqual(store.progress(for: "a")?.watched, false)
+        store.record(id: "b", position: 3526, duration: 3689)
+        XCTAssertEqual(store.progress(for: "b")?.watched, true)
+    }
 }

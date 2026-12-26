@@ -4,14 +4,12 @@ import LocalCinemaCore
 
 /// 只读本机这个文件，找出片尾从第几秒开始。
 enum EndingScan {
-    /// 只看最后这么多，片尾不会更长。
-    private static let tail = 0.12
     private static let step = 0.1
 
     /// `file` 用来读声音，`media` 用来取画面：改标读取的文件没法直接交给 AVAssetReader，好在声音不需要改标。
     static func find(file: URL, media: MediaAsset, duration: Double) async -> Double? {
         guard duration > 300 else { return nil }
-        let start = duration * (1 - tail)
+        let start = EndingPick.searchStart(duration: duration)
         guard let levels = await levels(of: file, from: start, duration: duration) else { return nil }
         let generator = AVAssetImageGenerator(asset: media.asset)
         generator.maximumSize = CGSize(width: 128, height: 128)

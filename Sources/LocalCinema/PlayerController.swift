@@ -398,22 +398,24 @@ final class PlayerController: ObservableObject {
 
     func playNext() {
         guard let next = item.next else { return }
-        // 从片尾跳走就是看完了，不用等到最后几秒。
-        if isAtEnding { model.setWatched(true, id: item.id, duration: duration) } else { saveProgress() }
-        play(next)
+        leave(for: next)
     }
 
     func playPrevious() {
         guard let previous = item.previous else { return }
-        if countdown == nil { saveProgress() }
-        play(previous)
+        leave(for: previous)
     }
 
     /// 从选集里挑了一集。
     func choose(_ next: PlayItem) {
         panel = nil
         guard next.id != item.id else { return }
-        if countdown == nil { saveProgress() }
+        leave(for: next)
+    }
+
+    /// 换到另一集。不管从哪里换，这一集都只按看到的位置记，片尾是猜的，不能拿它当看完。
+    private func leave(for next: PlayItem) {
+        saveProgress()
         play(next)
     }
 
