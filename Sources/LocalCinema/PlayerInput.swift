@@ -70,7 +70,7 @@ extension PlayerController {
         case .toggleMute: toggleMute()
         case .toggleFullScreen: toggleFullScreen()
         case .back: stepBack()
-        case .confirm: if countdown != nil { playNext() }
+        case .confirm: if countdown != nil || isAtEnding { playNext() }
         case .next: playNext()
         case .previous: playPrevious()
         case .speedStep(let n): changeSpeed(by: n)

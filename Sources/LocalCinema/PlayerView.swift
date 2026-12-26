@@ -19,6 +19,7 @@ struct PlayerView: View {
             if let hint = controller.hint { hintBadge(hint).transition(.opacity) }
             if controller.isBoosting { capsule("forward.fill", "\(PlayerControls.speedText(controller.boostSpeed))x").transition(.opacity) }
             PlayerControls(controller: controller, smallWindow: controller.smallWindow, tracks: controller.tracks, chrome: chrome)
+            if controller.isAtEnding, controller.panel == nil { NextButton(isAwake: chrome != .hidden) { controller.playNext() }.transition(.opacity) }
             if let failure = controller.failure { failureCard(failure) }
             if let countdown = controller.countdown, let next = controller.item.next { nextCard(next, countdown) }
             if controller.panel == .episodes, case .episode(let series, let episode) = controller.item {
@@ -29,6 +30,7 @@ struct PlayerView: View {
         .ignoresSafeArea()
         .animation(Self.fade(chrome != .hidden), value: chrome)
         .animation(.spring(duration: 0.38, bounce: 0), value: controller.panel == .episodes)
+        .animation(.easeOut(duration: 0.3), value: controller.isAtEnding)
         .animation(.easeOut(duration: 0.15), value: controller.hint)
         .animation(.easeOut(duration: 0.15), value: controller.isBoosting)
         .onContinuousHover { if case .active(let p) = $0 { controller.pointerMoved(to: p) } else { controller.pointerLeft() } }
@@ -101,5 +103,34 @@ struct PlayerView: View {
         .background(Color(white: 0.1).opacity(0.94), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         .padding(.trailing, Theme.margin).padding(.bottom, PlayerMetrics.clearance)
+    }
+}
+
+/// 片尾一直留在右下角，过一会儿淡下去，不催人。
+private struct NextButton: View {
+    /// 控件露出来时跟着亮起来。
+    let isAwake: Bool
+    let action: () -> Void
+    @State private var isFresh = true
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))
+                Text("下一集").font(.system(size: 15, weight: .semibold))
+            }
+            .foregroundStyle(Color(white: 0.08)).frame(width: 148, height: 44)
+            .background(.white, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).focusable(false).onHover { hovering = $0 }
+        .opacity(isFresh || isAwake || hovering ? 0.95 : 0.5)
+        .animation(.easeOut(duration: 0.3), value: isFresh || isAwake || hovering)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        .padding(.trailing, Theme.margin).padding(.bottom, PlayerMetrics.clearance)
+        .task {
+            try? await Task.sleep(for: .seconds(5))
+            isFresh = false
+        }
     }
 }

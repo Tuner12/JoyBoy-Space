@@ -158,6 +158,10 @@ final class PlayerController: ObservableObject {
         resumeAfterScrub = false
         scrubOrigin = nil
         returnPoint = nil
+        endingTask?.cancel()
+        endingTask = nil
+        ending = nil
+        media = nil
         heldPlace = nil
         paused = nil
         preview.asset = nil
@@ -265,6 +269,7 @@ final class PlayerController: ObservableObject {
         position = seconds
         if let heldPlace, seconds >= heldPlace { self.heldPlace = nil }
         fadeTowardsEnd()
+        findEnding()
         if isPlaying, Date().timeIntervalSince(lastRecorded) >= 5 { saveProgress() }
     }
 
@@ -304,11 +309,39 @@ final class PlayerController: ObservableObject {
         }
     }
 
+    // MARK: 片尾
+
+    /// 片尾从第几秒开始，找不到就是 nil。
+    @Published private(set) var ending: Double?
+    /// 正在放片尾，后面还有一集。
+    var isAtEnding: Bool { ending.map { position >= $0 } == true && item.next != nil && countdown == nil && failure == nil && !isLoading }
+    private var endingTask: Task<Void, Never>?
+    private static var endings: [String: Double?] = [:]
+
+    /// 快放完时才去找，结果只记在内存里。
+    private func findEnding() {
+        guard endingTask == nil, item.next != nil, duration > 0, position / duration >= 0.8, let media else { return }
+        let key = item.file.fingerprint, url = item.file.url(in: root), duration = duration
+        endingTask = Task {
+            var found = Self.endings[key]
+            if found == nil {
+                let scan = Task.detached(priority: .utility) { await EndingScan.find(file: url, media: media, duration: duration) }
+                let result = await withTaskCancellationHandler { await scan.value } onCancel: { scan.cancel() }
+                guard !Task.isCancelled else { return }
+                found = .some(result)
+                Self.endings[key] = .some(result)
+                log.info("片尾 \(result ?? -1, format: .fixed(precision: 1))")
+            }
+            ending = found ?? nil
+        }
+    }
+
     // MARK: 操作
 
     func playNext() {
         guard let next = item.next else { return }
-        saveProgress()
+        // 从片尾跳走就是看完了，不用等到最后几秒。
+        if isAtEnding { model.setWatched(true, id: item.id, duration: duration) } else { saveProgress() }
         play(next)
     }
 
@@ -859,7 +892,7 @@ final class PlayerController: ObservableObject {
         tracks.reset()
         smallWindow.stop()
         releaseKeys()
-        [loadTask, countdownTask, hideTask, hintTask, settleTask, sleepTask].forEach { $0?.cancel() }
+        [loadTask, countdownTask, hideTask, hintTask, settleTask, sleepTask, endingTask].forEach { $0?.cancel() }
         if let timeObserver { player.removeTimeObserver(timeObserver) }
         timeObserver = nil
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
