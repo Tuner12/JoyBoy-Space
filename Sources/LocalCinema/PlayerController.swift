@@ -94,7 +94,7 @@ final class PlayerController: ObservableObject {
     private var observers: [AnyCancellable] = []
     private var keyMonitor: Any?
 
-    init(model: AppModel, root: URL, item: PlayItem, startAt: Double) {
+    init(model: AppModel, root: URL, item: PlayItem, startAt: Double, fromStart: Bool = false) {
         self.model = model
         self.root = root
         self.item = item
@@ -145,9 +145,9 @@ final class PlayerController: ObservableObject {
         watchFullScreen()
         connectSmallWindow()
 
-        // 小窗里还放着别的：先记好进度收掉。放的就是这一部时，从那里接着看。
+        // 小窗里还放着别的：先记好进度收掉。放的就是这一部时，从那里接着看，除非说了从头放。
         if let old = model.floating {
-            let place = old.item == item && old.failure == nil && old.position > 0 ? old.position : nil
+            let place = !fromStart && old.item == item && old.failure == nil && old.position > 0 ? old.position : nil
             old.endFloating()
             remote.start(self)
             if let place { load(item, startAt: place); return }

@@ -353,7 +353,7 @@ final class AppModel: ObservableObject {
                 return
             }
             guard player == nil else { return }
-            player = PlayerController(model: self, root: root, item: item, startAt: start)
+            player = PlayerController(model: self, root: root, item: item, startAt: start, fromStart: fromStart)
         }
     }
 
