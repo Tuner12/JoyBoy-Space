@@ -114,6 +114,7 @@ final class MusicPlayer: ObservableObject {
     /// 写进系统的“正在播放”。看片时不写。
     func announce() {
         guard VideoRemote.isEnabled, !VideoRemote.isInCharge else { return }
+        VideoRemote.enable(.music)
         let center = MPNowPlayingInfoCenter.default()
         guard let track, let item else {
             center.nowPlayingInfo = nil
