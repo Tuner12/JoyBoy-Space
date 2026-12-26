@@ -122,15 +122,22 @@ final class PlayerController: ObservableObject {
         connectSmallWindow()
 
         // 小窗里还放着别的：先记好进度收掉。放的就是这一部时，从那里接着看。
-        var start = startAt
         if let old = model.floating {
-            if old.item == item, old.failure == nil, old.position > 0 { start = old.position }
+            let place = old.item == item && old.failure == nil && old.position > 0 ? old.position : nil
             old.endFloating()
+            if let place { load(item, startAt: place); return }
         }
-        load(item, startAt: start)
+        resume(item, at: startAt)
     }
 
     // MARK: 载入
+
+    /// 接着上次的地方看，往回退几秒。
+    private func resume(_ next: PlayItem, at place: Double) {
+        let rewind = model.progress[next.id].map { ResumePolicy.rewind(afterLeaving: Date().timeIntervalSince($0.updatedAt)) } ?? 0
+        load(next, startAt: max(0, place - rewind))
+        heldPlace = place
+    }
 
     private func load(_ next: PlayItem, startAt: Double) {
         loadTask?.cancel()
@@ -151,6 +158,8 @@ final class PlayerController: ObservableObject {
         resumeAfterScrub = false
         scrubOrigin = nil
         returnPoint = nil
+        heldPlace = nil
+        paused = nil
         preview.asset = nil
         tracks.reset()
         gain = 1
@@ -254,6 +263,7 @@ final class PlayerController: ObservableObject {
     private func tick(_ seconds: Double) {
         guard canRecord, !isSeeking, !awaitingExact, scrubOrigin == nil, seconds.isFinite else { return }
         position = seconds
+        if let heldPlace, seconds >= heldPlace { self.heldPlace = nil }
         fadeTowardsEnd()
         if isPlaying, Date().timeIntervalSince(lastRecorded) >= 5 { saveProgress() }
     }
@@ -261,8 +271,12 @@ final class PlayerController: ObservableObject {
     func saveProgress() {
         guard canRecord, duration > 0 else { return }
         lastRecorded = Date()
-        model.record(item, position: position, duration: duration)
+        model.record(item, position: max(position, heldPlace ?? 0), duration: duration)
     }
+
+    /// 自动往回退之前的位置。重新放到这里之前，进度仍记这个，不会越退越靠前。
+    private var heldPlace: Double?
+    private var paused: (at: Date, place: Double)?
 
     private func finished() {
         position = duration
@@ -312,7 +326,7 @@ final class PlayerController: ObservableObject {
         play(next)
     }
 
-    private func play(_ next: PlayItem) { load(next, startAt: model.progress[next.id]?.position ?? 0) }
+    private func play(_ next: PlayItem) { resume(next, at: model.progress[next.id]?.position ?? 0) }
 
     func togglePlay(from source: String) {
         log.info("播放/暂停，来自\(source, privacy: .public)")
@@ -328,11 +342,24 @@ final class PlayerController: ObservableObject {
         if isPlaying {
             player.pause()
             saveProgress()
+            paused = (Date(), position)
             react(to: .paused)
         } else {
-            player.play()
+            unpause()
             react(to: .resumed)
         }
+    }
+
+    private func unpause() {
+        // 停着的时候跳过、逐帧看过，就从看到的地方放。
+        let rewind = paused.map { abs($0.place - position) < 0.5 ? ResumePolicy.rewind(afterPause: Date().timeIntervalSince($0.at)) : 0 } ?? 0
+        paused = nil
+        guard rewind > 0, !isSeeking, !awaitingExact else { player.play(); return }
+        let place = position
+        resumeAfterScrub = true
+        isPlaying = true
+        seek(to: place - rewind)
+        heldPlace = place
     }
 
     /// 连按时提示里的秒数会累加，例如“+30 秒”。
@@ -397,6 +424,7 @@ final class PlayerController: ObservableObject {
             player.pause()
             saveProgress()
         }
+        paused = nil
         if count < 0 ? current.canStepBackward : current.canStepForward { current.step(byCount: count) } else { seek(to: position + Double(count) / 24) }
         react(to: .paused)
     }
@@ -420,6 +448,7 @@ final class PlayerController: ObservableObject {
         guard canRecord, duration > 0 else { return }
         let t = min(max(0, target), max(0, duration - 0.5))
         position = t
+        heldPlace = nil
         settleTask?.cancel()
         awaitingExact = !exact
         if !exact {
