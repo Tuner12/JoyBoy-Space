@@ -27,7 +27,15 @@ final class VideoRemote {
         on(remote.nextTrackCommand) { c, _ in c.playNext() }
         on(remote.previousTrackCommand) { c, _ in c.playPrevious() }
         on(remote.changePlaybackPositionCommand) { c, event in if let event = event as? MPChangePlaybackPositionCommandEvent { c.jump(to: event.positionTime) } }
-        remote.changePlaybackPositionCommand.isEnabled = true
+    }
+
+    /// 播放键换了主人就要重设一次，不然会留着上一个的。
+    static func enable(_ keys: MediaKeys) {
+        guard isEnabled else { return }
+        let remote = MPRemoteCommandCenter.shared()
+        remote.nextTrackCommand.isEnabled = keys.next
+        remote.previousTrackCommand.isEnabled = keys.previous
+        remote.changePlaybackPositionCommand.isEnabled = keys.seek
     }
 
     private func on(_ command: MPRemoteCommand, _ action: @escaping @MainActor (PlayerController, MPRemoteCommandEvent) -> Void) {
@@ -43,9 +51,8 @@ final class VideoRemote {
     /// 换集、暂停、跳转、变速之后调用，中间的时间由系统自己往前走。
     func update() {
         guard Self.isEnabled, Self.isInCharge, let controller else { return }
-        let remote = MPRemoteCommandCenter.shared(), center = MPNowPlayingInfoCenter.default()
-        remote.nextTrackCommand.isEnabled = controller.item.next != nil
-        remote.previousTrackCommand.isEnabled = controller.item.previous != nil
+        let center = MPNowPlayingInfoCenter.default()
+        Self.enable(.film(hasNext: controller.item.next != nil, hasPrevious: controller.item.previous != nil))
         var info = Self.info(controller)
         if let artwork, artwork.id == controller.item.id { info[MPMediaItemPropertyArtwork] = artwork.art } else { loadArtwork(controller.item) }
         center.nowPlayingInfo = info
@@ -89,10 +96,6 @@ final class VideoRemote {
         guard Self.isEnabled else { return }
         targets.forEach { $0.0.removeTarget($0.1) }
         targets = []
-        let remote = MPRemoteCommandCenter.shared()
-        remote.nextTrackCommand.isEnabled = true
-        remote.previousTrackCommand.isEnabled = true
-        remote.changePlaybackPositionCommand.isEnabled = false
         AppModel.shared.music.announce()
     }
 }

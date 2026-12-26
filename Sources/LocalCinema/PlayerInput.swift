@@ -45,6 +45,11 @@ extension PlayerController {
             return false
         }
         if event.type == .keyUp { return release(event.keyCode) }
+        // 选文件夹之类的窗口有自己的按键。
+        guard event.window === surface.window else {
+            PlayerCommands.standAside()
+            return false
+        }
         // 在小窗里播放时，按键归片库。
         guard acceptsKeys, flags.isDisjoint(with: [.command, .control]),
               let action = PlayerKeymap.action(keyCode: event.keyCode, shift: flags.contains(.shift), option: flags.contains(.option)) else { return false }
@@ -142,10 +147,10 @@ extension PlayerController: SurfaceInput {
         if count == 1 {
             // 列表开着时，点画面只是把它收起来。
             clickToggles = panel == nil
-            if clickToggles { togglePlay(from: "点击画面") } else { panel = nil }
+            if clickToggles { clickPicture() } else { panel = nil }
         } else if count == 2 {
             // 双击的第一下已经切换过暂停，第二下切回来，再进出全屏。
-            if clickToggles { togglePlay(from: "点击画面") }
+            if clickToggles { takeBackClick() }
             toggleFullScreen()
         }
     }
