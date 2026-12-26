@@ -27,6 +27,10 @@ final class PlayerController: ObservableObject {
     @Published private(set) var failure: Notice?
     /// 播完后倒数几秒自动播下一集；nil 表示没有在倒数。
     @Published private(set) var countdown: Int?
+    /// 放到头了，停在最后一帧，没有在倒数。
+    @Published private(set) var hasEnded = false
+    /// 这一部已经放到头，往回跳就接着放。
+    private var isOver: Bool { countdown != nil || hasEnded }
     /// 按键时短暂出现的提示：快退、快进在左右两侧，音量之类在上方，画面中间不放东西。
     @Published private(set) var hint: Hint?
 
@@ -108,6 +112,11 @@ final class PlayerController: ObservableObject {
             guard !resumeAfterScrub else { return }
             if isPlaying != (status != .paused) { log.info("状态 \(status.rawValue) 位置 \(self.position, format: .fixed(precision: 1))") }
             isPlaying = status != .paused
+            // 停在最后一帧时，在小窗里用系统的按钮又放了起来。
+            if player.timeControlStatus == .playing, hasEnded {
+                hasEnded = false
+                canRecord = true
+            }
             if status == .waitingToPlayAtSpecifiedRate { watchForStall() }
             if status == .playing { self.model.music.pause() }
             remote.update()
@@ -160,17 +169,15 @@ final class PlayerController: ObservableObject {
         itemObservers = []
         item = next
         countdown = nil
+        hasEnded = false
+        trail = JumpTrail()
         failure = nil
         canRecord = false
         isLoading = true
         position = startAt
         duration = model.duration(of: next.file, id: next.id) ?? 0
-        settleTask?.cancel()
         endBoost()
-        pendingSeek = nil
-        isSeeking = false
-        awaitingExact = false
-        resumeAfterScrub = false
+        stopSeeking()
         scrubOrigin = nil
         returnPoint = nil
         endingTask?.cancel()
@@ -282,6 +289,7 @@ final class PlayerController: ObservableObject {
 
     private func tick(_ seconds: Double) {
         guard canRecord, !isSeeking, !awaitingExact, scrubOrigin == nil, seconds.isFinite else { return }
+        trail.played(from: position, to: seconds, duration: duration, record: model.progress[item.id])
         position = seconds
         if let heldPlace, seconds >= heldPlace { self.heldPlace = nil }
         fadeTowardsEnd()
@@ -292,7 +300,17 @@ final class PlayerController: ObservableObject {
     func saveProgress() {
         guard canRecord, duration > 0 else { return }
         lastRecorded = Date()
-        model.record(item, position: max(position, heldPlace ?? 0), duration: duration)
+        let place = max(position, heldPlace ?? 0)
+        // 刚跳到片尾就走开，不算看完，记录还是跳之前的样子。
+        if let origin = trail.overshoot(at: place, duration: duration) { putBack(origin) } else { model.record(item, position: place, duration: duration) }
+    }
+
+    private var trail = JumpTrail()
+
+    private func putBack(_ origin: JumpTrail.Origin) {
+        model.restore(origin.record, id: item.id)
+        // 几秒存一次，原来的记录可能旧一点。
+        if origin.place >= WatchPolicy.minimumPosition { model.record(item, position: origin.place, duration: duration) }
     }
 
     /// 自动往回退之前的位置。重新放到这里之前，进度仍记这个，不会越退越靠前。
@@ -300,18 +318,36 @@ final class PlayerController: ObservableObject {
     private var paused: (at: Date, place: Double)?
 
     private func finished() {
+        let origin = trail.overshoot(at: duration, duration: duration)
+        endBoost()
+        stopSeeking()
+        scrubOrigin = nil
         position = duration
         saveProgress()
-        endBoost()
         canRecord = false
+        if let origin { returnPoint = origin }
         let stops = sleep?.mode == .endOfItem
-        if stops { setSleep(nil) }
-        guard let next = item.next, model.settings.autoPlayNext, !stops else {
-            exit()
-            return
+        // 跳过头的不算播完，定时还留着。
+        if stops, origin == nil { setSleep(nil) }
+        let next = model.settings.autoPlayNext && !stops ? item.next : nil
+        switch EndPolicy.step(jumped: origin != nil, hasNext: next != nil, floating: isFloating) {
+        case .leave: exit()
+        case .stay: stay()
+        case .count: if let next { count(to: next) }
+        case .next: if let next { play(next) }
         }
-        // 小窗里看不到倒数，直接接着放。
-        if isFloating { play(next); return }
+    }
+
+    /// 停在最后一帧。
+    private func stay() {
+        countdownTask?.cancel()
+        countdown = nil
+        hasEnded = true
+        isPlaying = false
+        react(to: .paused)
+    }
+
+    private func count(to next: PlayItem) {
         panel = nil
         countdown = 8
         hide()
@@ -330,7 +366,7 @@ final class PlayerController: ObservableObject {
     /// 片尾从第几秒开始，找不到就是 nil。
     @Published private(set) var ending: Double?
     /// 正在放片尾，后面还有一集。
-    var isAtEnding: Bool { ending.map { position >= $0 } == true && item.next != nil && countdown == nil && failure == nil && !isLoading }
+    var isAtEnding: Bool { (hasEnded || ending.map { position >= $0 } == true) && item.next != nil && countdown == nil && failure == nil && !isLoading }
     private var endingTask: Task<Void, Never>?
     private static var endings: [String: Double?] = [:]
 
@@ -379,7 +415,10 @@ final class PlayerController: ObservableObject {
 
     func togglePlay(from source: String) {
         log.info("播放/暂停，来自\(source, privacy: .public)")
-        if countdown != nil { playNext(); return }
+        if isOver {
+            if item.next != nil { playNext() } else { returnToPrevious() }
+            return
+        }
         guard canRecord, scrubOrigin == nil else { return }
         if resumeAfterScrub {
             // 刚松手、还没落到准确位置时按了暂停。
@@ -418,7 +457,7 @@ final class PlayerController: ObservableObject {
     /// `repeating` 表示按住不放连着跳，先显示关键帧，停手后再补准。
     func skip(_ seconds: Double, repeating: Bool = false) {
         endBoost()
-        if countdown != nil, seconds < 0 { leaveCountdown() }
+        if isOver, seconds < 0 { comeBack() }
         guard canRecord, scrubOrigin == nil else { return }
         if hint?.edge == nil || skipped * seconds < 0 || skipStep != abs(seconds) { skipped = 0 }
         skipStep = abs(seconds)
@@ -437,13 +476,13 @@ final class PlayerController: ObservableObject {
         show(Hint(symbol: forward ? "forward.fill" : "backward.fill", text: text, edge: forward ? .trailing : .leading))
     }
 
-    /// 大跳之前的位置，按 ⌫ 回去，再按一次又回来。
-    private var returnPoint: Double?
+    /// 大跳之前的样子，按 ⌫ 回去，再按一次又回来。
+    private var returnPoint: JumpTrail.Origin?
     private var lastJump = Date.distantPast
 
     private func rememberPlace(_ place: Double? = nil) {
         // 连着跳的几下算一次。
-        if Date().timeIntervalSince(lastJump) > 2 { returnPoint = place ?? position }
+        if Date().timeIntervalSince(lastJump) > 2 { returnPoint = JumpTrail.Origin(place: place ?? position, record: model.progress[item.id]) }
         lastJump = Date()
     }
 
@@ -451,7 +490,7 @@ final class PlayerController: ObservableObject {
 
     func jump(to seconds: Double) {
         endBoost()
-        if countdown != nil { leaveCountdown() }
+        if isOver { comeBack() }
         guard canRecord, scrubOrigin == nil, duration > 0 else { return }
         rememberPlace()
         seek(to: seconds)
@@ -459,11 +498,16 @@ final class PlayerController: ObservableObject {
     }
 
     func returnToPrevious() {
-        guard let place = returnPoint, canRecord, scrubOrigin == nil else { return }
-        returnPoint = position
+        guard let origin = returnPoint, canRecord || isOver, scrubOrigin == nil else { return }
+        // 跳过去以后才变成“看完”的，一起撤回。
+        if origin.record?.watched != true, model.progress[item.id]?.watched == true { putBack(origin) }
+        if isOver {
+            comeBack()
+            returnPoint = nil
+        } else { returnPoint = JumpTrail.Origin(place: position, record: model.progress[item.id]) }
         lastJump = .distantPast
-        seek(to: place)
-        show(Hint(symbol: "arrow.uturn.backward", text: Format.clock(place)))
+        seek(to: origin.place)
+        show(Hint(symbol: "arrow.uturn.backward", text: Format.clock(origin.place)))
         react(to: .skipped)
     }
 
@@ -495,9 +539,11 @@ final class PlayerController: ObservableObject {
     private static let settleDelay = Duration.milliseconds(140)
 
     /// `exact` 为 false 时先显示最近的关键帧，很快；手停下来后自动补一次准确的。
-    private func seek(to target: Double, exact: Bool = true) {
+    /// `origin` 是从哪里跳的，不写就是现在的位置。
+    private func seek(to target: Double, exact: Bool = true, from origin: Double? = nil) {
         guard canRecord, duration > 0 else { return }
         let t = min(max(0, target), max(0, duration - 0.5))
+        trail.jump(from: origin ?? scrubOrigin ?? position, to: t, duration: duration, record: model.progress[item.id])
         position = t
         heldPlace = nil
         settleTask?.cancel()
@@ -530,6 +576,16 @@ final class PlayerController: ObservableObject {
         }
     }
 
+    /// 放弃还没落地的跳转。
+    private func stopSeeking() {
+        settleTask?.cancel()
+        seekNumber += 1
+        pendingSeek = nil
+        isSeeking = false
+        awaitingExact = false
+        resumeAfterScrub = false
+    }
+
     private func landed(at time: Double) {
         guard canRecord else { return }
         log.info("落在 \(time, format: .fixed(precision: 1))，实际 \(self.player.currentTime().seconds, format: .fixed(precision: 1))")
@@ -550,7 +606,7 @@ final class PlayerController: ObservableObject {
     /// 按下鼠标。`target` 为 nil 表示按在圆点上，先不动。
     func beginScrub(at target: Double?) {
         endBoost()
-        if countdown != nil { leaveCountdown() }
+        if isOver { comeBack() }
         guard canRecord, duration > 0 else { return }
         scrubOrigin = position
         if let target { position = min(max(0, target), duration) }
@@ -574,7 +630,7 @@ final class PlayerController: ObservableObject {
         scrubOrigin = nil
         if let target, abs(target - origin) > 10 { rememberPlace(origin) }
         // 从倒数状态点回来时，就算没拖动也要跳一次，才会接着播。
-        if let target = target ?? (resumeAfterScrub ? origin : nil) { seek(to: target) }
+        if let target = target ?? (resumeAfterScrub ? origin : nil) { seek(to: target, from: origin) }
         react(to: .scrubEnded)
     }
 
@@ -584,10 +640,11 @@ final class PlayerController: ObservableObject {
         endScrub(at: origin)
     }
 
-    /// 倒数下一集时往回拖或快退：不跳下一集，从那里接着放。
-    private func leaveCountdown() {
+    /// 放到头以后往回拖或快退：不跳下一集，从那里接着放。
+    private func comeBack() {
         countdownTask?.cancel()
         countdown = nil
+        hasEnded = false
         canRecord = true
         resumeAfterScrub = true
         isPlaying = true
