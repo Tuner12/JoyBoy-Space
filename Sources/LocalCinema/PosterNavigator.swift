@@ -14,20 +14,27 @@ enum PosterScope: Hashable {
     /// 被方向键选中时有值，每次选中都是新的号。
     fileprivate var pick: Int?
     var isSelected: Bool { pick != nil }
+    /// 在鼠标下面。
+    fileprivate(set) var isHovered = false
     /// 图正在转场里飞，原位置先空着。
     var isLifted = false
 
     @ObservationIgnored var itemID = ""
     @ObservationIgnored var scope = PosterScope.page
     @ObservationIgnored var proxy: GeometryProxy?
+    @ObservationIgnored fileprivate var restingProxy: GeometryProxy?
+    /// 在哪一排的放大镜下面。
+    @ObservationIgnored fileprivate weak var lens: PosterLens?
     @ObservationIgnored var image: CGImage?
     /// 回车时做什么。
     @ObservationIgnored var open: () -> Void = {}
     /// 鼠标停上去或方向键选中时做什么。
     @ObservationIgnored var focus: () -> Void = {}
 
-    /// 图片在窗口里的位置，左上角为原点。用到时才算，滑动时没有开销。
+    /// 图片现在画在窗口里的位置，放大了的按放大的算，左上角为原点。用到时才算，滑动时没有开销。
     var frame: CGRect? { proxy.map { $0.frame(in: .global) }.flatMap { $0.width > 1 ? $0 : nil } }
+    /// 没有放大时的位置。方向键按这个找下一张。
+    fileprivate var resting: CGRect? { restingProxy.map { $0.frame(in: .global) }.flatMap { $0.width > 1 ? $0 : nil } }
 }
 
 /// 方向键选海报。卡片自己登记，按屏幕上的位置决定下一张是谁，所以任何排法的页面都能用。
@@ -43,7 +50,13 @@ enum PosterScope: Hashable {
     @ObservationIgnored private weak var selected: CardAnchor?
     @ObservationIgnored private var picks = 0
     @ObservationIgnored private var lost: (id: String, scope: PosterScope)?
-    @ObservationIgnored private weak var hovered: CardAnchor?
+    @ObservationIgnored private weak var hovered: CardAnchor? {
+        didSet {
+            guard oldValue !== hovered else { return }
+            oldValue?.isHovered = false
+            hovered?.isHovered = true
+        }
+    }
     /// 用鼠标打开的那张，返回后按方向键从它开始。
     @ObservationIgnored weak var lastOpened: CardAnchor?
     @ObservationIgnored private weak var pageScroll: NSScrollView?
@@ -74,10 +87,29 @@ enum PosterScope: Hashable {
     }
 
     func hover(_ card: CardAnchor, _ inside: Bool) {
+        guard card.lens == nil || Motion.isReduced else { return }
         if inside {
             hovered = card
             if !usingKeys { card.focus() }
         } else if hovered === card { hovered = nil }
+    }
+
+    /// 横排由放大镜来说鼠标下面是谁：鼠标在缝里时算最近的那张，手指拨动时鼠标没动也会换。`x` 是没有放大时的窗口横坐标。
+    func sweep(_ lens: PosterLens, at x: CGFloat) {
+        guard !usingKeys else { return }
+        var nearest: (card: CardAnchor, away: CGFloat)?
+        for card in active where card.lens === lens {
+            guard let f = card.resting else { continue }
+            let away = max(0, f.minX - x, x - f.maxX)
+            if away < nearest?.away ?? 24 { nearest = (card, away) }
+        }
+        guard nearest?.card !== hovered else { return }
+        hovered = nearest?.card
+        nearest?.card.focus()
+    }
+
+    func leave(_ lens: PosterLens) {
+        if hovered?.lens === lens { hovered = nil }
     }
 
     /// 某部片在某一页里看得见的那张卡片。
@@ -86,7 +118,7 @@ enum PosterScope: Hashable {
     }
 
     func isVisible(_ card: CardAnchor, least: CGFloat = 0.5) -> Bool {
-        guard cards[ObjectIdentifier(card)] != nil, let f = card.frame, let size = window?.contentView?.bounds.size else { return false }
+        guard cards[ObjectIdentifier(card)] != nil, let f = card.resting, let size = window?.contentView?.bounds.size else { return false }
         let seen = f.intersection(CGRect(x: 0, y: 48, width: size.width, height: size.height - 48))
         return !seen.isNull && seen.width * seen.height >= f.width * f.height * least
     }
@@ -113,16 +145,18 @@ enum PosterScope: Hashable {
 
     private func handle(_ event: NSEvent) -> Bool {
         guard event.type == .keyDown else {
+            var isTaken = false
             if event.type == .scrollWheel {
                 // 松手后的惯性不算在用鼠标，也不能和方向键抢；手真的又滑了才让开。
-                if event.momentumPhase != [] { return usingKeys }
-                ScrollGlide.shared.stop()
+                if event.momentumPhase != [], usingKeys { return true }
+                if event.momentumPhase == [] { ScrollGlide.shared.stop() }
+                isTaken = HeroSwipe.shared.take(event, isHome: model?.scope == .home && model?.player == nil && window?.attachedSheet == nil)
             }
-            guard usingKeys else { return false }
+            guard usingKeys else { return isTaken }
             if event.type == .mouseMoved, hypot(event.locationInWindow.x - mouseAt.x, event.locationInWindow.y - mouseAt.y) < 2 { return false }
             clear()
             hovered?.focus()
-            return false
+            return isTaken
         }
         guard let model, let window, event.window === window, window.attachedSheet == nil, model.player == nil,
               event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty else { return false }
@@ -181,7 +215,7 @@ enum PosterScope: Hashable {
 
     private func firstVisible() -> CardAnchor? {
         active.filter { isVisible($0) }.min { a, b in
-            guard let a = a.frame, let b = b.frame else { return false }
+            guard let a = a.resting, let b = b.resting else { return false }
             return abs(a.minY - b.minY) > 40 ? a.minY < b.minY : a.minX < b.minX
         }
     }
@@ -189,7 +223,7 @@ enum PosterScope: Hashable {
     private func move(_ move: Move) {
         guard let model else { return }
         // 正在滚过去的那张可能还没露出来，照样从它接着走。
-        let from = usingKeys && selected?.scope == model.scope && selected?.frame != nil ? selected
+        let from = usingKeys && selected?.scope == model.scope && selected?.resting != nil ? selected
             : [hovered, lastOpened].compactMap { $0 }.first { $0.scope == model.scope && isVisible($0) }
         guard let from else { return begin(at: firstVisible()) }
         lastMove = move
@@ -222,9 +256,9 @@ enum PosterScope: Hashable {
     }
 
     private func neighbor(of card: CardAnchor, _ move: Move) -> CardAnchor? {
-        guard let here = card.frame, let width = window?.contentView?.bounds.width else { return nil }
+        guard let here = card.resting, let width = window?.contentView?.bounds.width else { return nil }
         // 同一排的上沿差不多齐。
-        let others = active.compactMap { c in c === card ? nil : c.frame.map { (card: c, frame: $0) } }
+        let others = active.compactMap { c in c === card ? nil : c.resting.map { (card: c, frame: $0) } }
         switch move {
         case .left, .right:
             column = nil
@@ -343,10 +377,18 @@ private struct RevealProbe: NSViewRepresentable {
 /// 横排自己的滚动区，箭头翻页时用。
 @MainActor final class ScrollHandle {
     fileprivate weak var probe: NSView?
+    var scroll: NSScrollView? { probe?.enclosingScrollView }
+
+    /// 鼠标在不在这一排里，在的话是哪儿。
+    var pointer: CGFloat? {
+        guard let scroll, let window = scroll.window else { return nil }
+        let at = scroll.convert(window.mouseLocationOutsideOfEventStream, from: nil)
+        return scroll.bounds.contains(at) ? at.x : nil
+    }
 
     /// 从头算起滚到多远。
     func slide(to offset: CGFloat) {
-        guard let probe, let scroll = probe.enclosingScrollView, let doc = scroll.documentView else { return }
+        guard let probe, let scroll, let doc = scroll.documentView else { return }
         ScrollGlide.shared.move(scroll, x: doc.convert(probe.bounds, from: probe).minX - Theme.margin + offset, duration: 0.6)
     }
 }
@@ -373,23 +415,32 @@ extension EnvironmentValues {
 }
 
 /// 加在卡片的图片上：记下位置，选中时滚过去，转场时先藏起来。
+/// 图画在一个空位上面，放大时只重画图，外面的排版不用重算；所以大小要在这之后再定。
 struct CardPicture: ViewModifier {
     let anchor: CardAnchor
     @Environment(\.railPitch) private var pitch
+    @Environment(\.posterLens) private var lens
 
     func body(content: Content) -> some View {
-        content
-            .opacity(anchor.isLifted ? 0 : 1)
-            .background { GeometryReader { proxy in note(proxy) } }
+        let _ = anchor.lens = lens
+        Color.clear
+            .overlay {
+                content
+                    .opacity(anchor.isLifted ? 0 : 1)
+                    // 图飞走时原位置照样能点。
+                    .contentShape(Rectangle())
+                    .background { GeometryReader { proxy in note { anchor.proxy = proxy } } }
+                    .modifier(LensPicture())
+            }
+            .background { GeometryReader { proxy in note { anchor.restingProxy = proxy } } }
             // 很快地离开又回来时，也要换一个新的，不然不会再报到。
             .background { if let pick = anchor.pick { RevealProbe(card: anchor, pitch: pitch).id(pick).transition(.identity).allowsHitTesting(false) } }
-            // 图飞走时原位置照样能点。
-            .contentShape(Rectangle())
+            .background { if let lens, anchor.isSelected { LensPick(lens: lens, card: anchor) } }
     }
 
-    private func note(_ proxy: GeometryProxy) -> Color {
-        anchor.proxy = proxy
-        return .clear
+    private func note(_ write: () -> Void) -> some View {
+        write()
+        return Color.clear.allowsHitTesting(false)
     }
 }
 

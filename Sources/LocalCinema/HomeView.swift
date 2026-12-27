@@ -18,14 +18,14 @@ struct HomeView: View {
                     HeroPanel(hero: hero, continued: continued)
                         .frame(height: max(330, g.size.height - 372), alignment: .bottomLeading)
                         .padding(.horizontal, Theme.margin)
-                        .padding(.bottom, -14)
+                        .padding(.bottom, -6)
                     // 第一排永远是海报；正在看的那部已经在上面的大图里，“继续观看”排在后面。
                     let rails = rails
-                    ForEach(rails.prefix(1), id: \.title, content: row)
+                    ForEach(rails.prefix(1), id: \.title) { row($0, isLead: true) }
                     if !continued.isEmpty { ContinueRow(items: continued).transition(.opacity) }
                     let wanted = model.shelf.filter { $0.category != .music && model.state(of: $0).status == .want }
                     if !wanted.isEmpty { Rail(title: "想看", items: wanted).equatable() }
-                    ForEach(rails.dropFirst(), id: \.title, content: row)
+                    ForEach(rails.dropFirst(), id: \.title) { row($0) }
                 }
                 .frame(width: g.size.width, alignment: .leading)
                 .padding(.bottom, 110)
@@ -44,8 +44,8 @@ struct HomeView: View {
         .onChange(of: model.problem == nil) { hero.reload(in: model) }
     }
 
-    private func row(_ rail: RailContent) -> some View {
-        Rail(title: rail.title, items: rail.items, onTitle: rail.tab.map { tab in { model.show(tab, group: rail.group) } }).equatable()
+    private func row(_ rail: RailContent, isLead: Bool = false) -> some View {
+        Rail(title: rail.title, items: rail.items, onTitle: rail.tab.map { tab in { model.show(tab, group: rail.group) } }, isLead: isLead).equatable()
     }
 
     // MARK: 每一排
@@ -249,9 +249,11 @@ struct Rail: View, Equatable {
     let title: String
     let items: [ShelfItem]
     var onTitle: (() -> Void)?
+    /// 首页第一排：在上面的大图上左右拨，动的是它。
+    var isLead = false
 
     /// 首页别处变了，内容没变的排不用重画。
-    nonisolated static func == (a: Rail, b: Rail) -> Bool { a.title == b.title && a.items == b.items }
+    nonisolated static func == (a: Rail, b: Rail) -> Bool { a.title == b.title && a.isLead == b.isLead && a.items == b.items }
 
     /// 滑到哪儿了。只有箭头要变的时候才更新。
     private struct Place: Equatable {
@@ -261,15 +263,16 @@ struct Rail: View, Equatable {
     @State private var place = Place()
     @State private var width: CGFloat = 0
     @State private var scroller = ScrollHandle()
+    @State private var lens = PosterLens(peak: 0.34, reach: 330)
     private let spacing: CGFloat = 20
-    private var cardWidth: CGFloat { 162 }
+    private var cardWidth: CGFloat { 150 }
     private var pitch: CGFloat { cardWidth + spacing }
 
     private var perPage: Int { max(1, Int((width - Theme.margin * 2 + spacing) / pitch)) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 10) {
+            LensHeader { HStack(spacing: 10) {
                 if let onTitle {
                     Button(action: onTitle) {
                         HStack(spacing: 7) {
@@ -278,15 +281,14 @@ struct Rail: View, Equatable {
                         }
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain).accessibilityLabel("查看全部\(title)")
-                } else { Text(title).font(.system(size: 22, weight: .bold)) }
+                    .buttonStyle(.plain).accessibilityLabel("查看全部\(title)").modifier(heading)
+                } else { Text(title).font(.system(size: 22, weight: .bold)).modifier(heading) }
                 Spacer()
                 if items.count > perPage {
-                    arrow("chevron.left", "向左翻", enabled: place.first > 0) { turn(-1) }
-                    arrow("chevron.right", "向右翻", enabled: !place.atEnd) { turn(1) }
+                    arrow("chevron.left", "向左翻", enabled: place.first > 0) { turn(-1) }.modifier(heading)
+                    arrow("chevron.right", "向右翻", enabled: !place.atEnd) { turn(1) }.modifier(heading)
                 }
-            }
-            .padding(.horizontal, Theme.margin)
+            } }
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: spacing) {
                     ForEach(items) { item in
@@ -302,15 +304,21 @@ struct Rail: View, Equatable {
                     let f = content.frame(in: .scrollView)
                     return Place(first: max(0, Int(((Theme.margin - f.minX) / pitch).rounded())), atEnd: f.maxX < width - Theme.margin + 2)
                 } action: { place = $0 }
+                .modifier(LensContent(lens: lens))
             }
             .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
             .scrollTargetBehavior(.viewAligned(limitBehavior: .never))
             .scrollIndicators(.never)
             .scrollClipDisabled()
             .environment(\.railPitch, pitch)
+            .modifier(LensField(lens: lens))
         }
+        .modifier(LensRow(lens: lens, scroller: scroller))
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .onAppear { if isLead { HeroSwipe.shared.rail = scroller } }
     }
+
+    private var heading: LensHeading { LensHeading(lens: lens, height: cardWidth * (items.contains { $0.category != .music } ? 1.5 : 1)) }
 
     private func turn(_ direction: Int) {
         scroller.slide(to: CGFloat(max(0, place.first + direction * perPage)) * pitch)
@@ -324,20 +332,26 @@ struct Rail: View, Equatable {
 
 struct ContinueRow: View {
     let items: [ContinueItem]
+    @State private var lens = PosterLens(peak: 0.16, reach: 520)
+    @State private var scroller = ScrollHandle()
     private let spacing: CGFloat = 22
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("继续观看").font(.system(size: 22, weight: .bold)).padding(.horizontal, Theme.margin)
+            LensHeader { Text("继续观看").font(.system(size: 22, weight: .bold)).modifier(LensHeading(lens: lens, height: ContinueCard.width * 9 / 16)) }
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: spacing) {
                     // 按片子认，换到下一集时还是同一张卡片。
                     ForEach(items, id: \.ownerID) { ContinueCard(item: $0).transition(.opacity) }
                 }
+                .background { ScrollFinder(handle: scroller) }
+                .modifier(LensContent(lens: lens))
             }
             .contentMargins(.horizontal, Theme.margin, for: .scrollContent).scrollIndicators(.never).scrollClipDisabled()
             .environment(\.railPitch, ContinueCard.width + spacing)
+            .modifier(LensField(lens: lens))
         }
+        .modifier(LensRow(lens: lens, scroller: scroller))
     }
 }
 
@@ -371,7 +385,6 @@ struct ContinueCard: View {
         Button { model.play(playItem) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Artwork(request: art)
-                    .frame(width: Self.width, height: Self.width * 9 / 16)
                     .overlay(alignment: .bottom) {
                         if let p = model.progress[item.id], p.isInProgress {
                             ProgressBar(fraction: p.fraction).padding(12)
@@ -381,11 +394,8 @@ struct ContinueCard: View {
                     .overlay { PlayGlyph() }
                     .modifier(CardFrame())
                     .modifier(CardPicture(anchor: anchor))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(playItem.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-                    Text(status).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
-                }
-                .frame(width: Self.width, alignment: .leading)
+                    .frame(width: Self.width, height: Self.width * 9 / 16)
+                CardCaption(title: playItem.title, detail: status).frame(width: Self.width)
             }
         }
         .buttonStyle(CardButtonStyle())
@@ -478,16 +488,28 @@ private struct PosterFace: View, Equatable {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Artwork(request: .card(item)) { anchor.image = $0 }
-                .aspectRatio(item.category == .music ? 1 : 2 / 3, contentMode: .fit)
                 .overlay(alignment: .bottom) { if let fraction = state.fraction { ProgressBar(fraction: fraction).padding(10) } }
                 .overlay(alignment: .topTrailing) { StatusBadge(state: state).padding(8) }
                 .overlay(alignment: .bottomTrailing) { if item.isPlayable, state.fraction == nil { PlayableBadge().padding(9) } }
                 .modifier(CardFrame(dropTargeted: dropTargeted))
                 .modifier(CardPicture(anchor: anchor))
+                .aspectRatio(item.category == .music ? 1 : 2 / 3, contentMode: .fit)
+            CardCaption(title: item.title, detail: detail)
+        }
+    }
+}
+
+/// 图片下面的两行字。也画在空位上面，跟着让开时不影响排版。
+private struct CardCaption: View {
+    let title: String
+    let detail: String
+    var body: some View {
+        Color.clear.frame(height: 35).overlay(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                Text(title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
                 Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
             }
+            .modifier(LensCaption())
         }
     }
 }

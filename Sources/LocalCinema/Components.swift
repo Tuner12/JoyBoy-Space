@@ -177,12 +177,14 @@ struct CardButtonStyle: ButtonStyle {
         let configuration: Configuration
         @State private var hovering = false
         @Environment(\.cardAnchor) private var anchor
+        @Environment(\.posterLens) private var lens
         var body: some View {
             // 用键盘时，鼠标底下那张不亮。
-            let lit = anchor?.isSelected == true || hovering && !PosterNavigator.shared.usingKeys
+            let lit = anchor?.isSelected == true || (anchor?.isHovered ?? hovering) && !PosterNavigator.shared.usingKeys
             configuration.label
                 .environment(\.cardHovering, lit)
-                .scaleEffect(configuration.isPressed ? 0.985 : lit ? 1.03 : 1)
+                // 横排里由放大镜管大小。
+                .scaleEffect(configuration.isPressed ? 0.985 : lit && lens == nil ? 1.03 : 1)
                 .animation(.spring(duration: 0.28, bounce: 0), value: lit)
                 .onHover { hovering = $0 }
         }
